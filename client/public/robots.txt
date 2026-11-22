@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+# Prevent indexing authenticated and administrative workflows.
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /account
+Disallow: /api/
+
+# Preferred public website and sitemap (verify sitemap availability after deployment).
+Sitemap: https://selfmaidllc.com/sitemap.xml
