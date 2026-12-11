@@ -162,11 +162,11 @@ export default function Home() {
         <main id="main-content">
           <style>{`
             @keyframes sm-masterpiece-reveal {
-              from { clip-path: inset(0 100% 0 0); }
-              to { clip-path: inset(0 0 0 0); }
+              from { opacity: 0; }
+              to { opacity: 1; }
             }
             @media (prefers-reduced-motion: no-preference) {
-              .sm-masterpiece { animation: sm-masterpiece-reveal 1.2s steps(12, end) .2s both; }
+              .sm-masterpiece-letter { animation: sm-masterpiece-reveal 1ms step-end both; }
             }
             .sm-hero-paper {
               background-color: #fffcf5;
@@ -184,7 +184,9 @@ export default function Home() {
               </div>
               <h1 id="home-title" className="font-serif text-[clamp(2.35rem,6.3vw,5.35rem)] font-normal leading-[1.05] tracking-tight">
                 Your Mess is Our{' '}
-                <em className="sm-masterpiece block w-fit whitespace-nowrap py-1 pr-2 font-normal text-[#876126]">Masterpiece.</em>
+                <em className="sm-masterpiece block w-fit whitespace-nowrap py-1 pr-2 font-normal text-[#876126]"><span className="sr-only">Masterpiece.</span><span aria-hidden="true">{Array.from('Masterpiece.').map((letter, index) => (
+                  <span key={index} className="sm-masterpiece-letter" style={{ animationDelay: `${200 + index * 90}ms` }}>{letter}</span>
+                ))}</span></em>
               </h1>
               <p className="mt-5 max-w-lg text-base leading-relaxed text-[#37485a] sm:text-lg">Detail-driven cleaning for homes, offices and rentals. Serving Montgomery, Prattville, Selma, Clanton and the communities in between.</p>
               <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
