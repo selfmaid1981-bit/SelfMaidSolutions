@@ -241,12 +241,12 @@ export function Navigation() {
                 Book Now
               </button>
               <a 
-                href="tel:334-877-9513" 
+                href="tel:334-669-4824" 
                 className="premium-button text-white px-5 py-2.5 rounded-xl text-sm font-bold inline-flex items-center group"
                 data-testid="nav-phone"
               >
                 <Phone className="w-4 h-4 mr-2 group-hover:rotate-12 transition-transform" />
-                (334) 877-9513
+                (334) 669-4824
               </a>
           </div>
           
@@ -396,7 +396,7 @@ export function Navigation() {
               Book Now
             </button>
             <a 
-              href="tel:334-877-9513" 
+              href="tel:334-669-4824" 
               className="flex-1 bg-slate-900 hover:bg-slate-800 text-white flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-bold shadow-md transition-all"
               data-testid="mobile-nav-phone"
             >
