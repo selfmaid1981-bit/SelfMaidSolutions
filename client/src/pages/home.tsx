@@ -144,8 +144,8 @@ const homepageFaqs = [
   ['Can I book recurring cleaning?', 'Yes. Ask about weekly, biweekly, or monthly cleaning when you request your quote.'],
 ] as const;
 
-const primary = 'inline-flex min-h-12 items-center justify-center rounded-full bg-[#ddc28b] px-6 py-3 text-sm font-bold text-[#142638] hover:bg-[#e9d5a9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4';
-const secondary = 'inline-flex min-h-12 items-center justify-center rounded-full border border-[#817050] px-6 py-3 text-sm font-bold text-[#142638] hover:bg-[#efe6d5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4';
+const primary = 'inline-flex min-h-12 items-center justify-center rounded-full bg-[#ddc28b] px-6 py-3 text-sm font-bold text-[#422733] hover:bg-[#e9d5a9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4';
+const secondary = 'inline-flex min-h-12 items-center justify-center rounded-full border border-[#a16e78] px-6 py-3 text-sm font-bold text-[#422733] hover:bg-[#f9e4df] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4';
 
 export default function Home() {
   const [isMobileBookingOpen, setIsMobileBookingOpen] = useState(false);
@@ -157,7 +157,7 @@ export default function Home() {
         ogTitle="Self-Maid LLC | Your Mess is Our Masterpiece"
         structuredData={structuredData}
       />
-      <div className="min-h-screen bg-[#fffdf8] text-[#142638] pb-20 lg:pb-0">
+      <div className="sm-blush min-h-screen bg-[#fffafa] text-[#422733] pb-20 lg:pb-0">
         <Navigation />
         <main id="main-content">
           <style>{`
@@ -168,27 +168,38 @@ export default function Home() {
             @media (prefers-reduced-motion: no-preference) {
               .sm-masterpiece-letter { animation: sm-masterpiece-reveal 1ms step-end both; }
             }
+            .sm-blush .nav-top,
+            .sm-blush .nav-scrolled {
+              background: linear-gradient(115deg, #422733, #603b4b);
+              border-bottom-color: #caae75;
+            }
+            .sm-blush .marble-bg {
+              background: linear-gradient(125deg, #fffafa, #fcece7);
+            }
+            .sm-blush .deep-teal-bg {
+              background: linear-gradient(120deg, #422733, #5a3546);
+            }
             .sm-hero-paper {
-              background-color: #fffcf5;
-              background-image: radial-gradient(ellipse at 82% 12%, #f7eacb 0, transparent 55%),
-                radial-gradient(#b0844930 0.55px, transparent 0.55px);
+              background-color: #fff7f5;
+              background-image: radial-gradient(ellipse at 82% 12%, #f8d8c9 0, transparent 55%),
+                radial-gradient(#a9627420 0.55px, transparent 0.55px);
               background-size: auto, 22px 22px;
             }
           `}</style>
-          <section aria-labelledby="home-title" className="sm-hero-paper border-b border-[#e5d3a9]">
+          <section aria-labelledby="home-title" className="sm-hero-paper border-b border-[#ecd1cc]">
             <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,.95fr)] lg:gap-14 lg:py-20">
             <div className="min-w-0">
               <div className="mb-4 flex items-center gap-3">
-                <p className="text-xs font-bold uppercase tracking-[.18em] text-[#775724]">Professional cleaning in Central Alabama</p>
+                <p className="text-xs font-bold uppercase tracking-[.18em] text-[#7d4055]">Professional cleaning in Central Alabama</p>
                 <span aria-hidden="true" className="hidden h-px w-16 shrink-0 bg-[#c9aa6c] sm:block" />
               </div>
               <h1 id="home-title" className="font-serif text-[clamp(2.35rem,6.3vw,5.35rem)] font-normal leading-[1.05] tracking-tight">
                 Your Mess is Our{' '}
-                <em className="sm-masterpiece block w-fit whitespace-nowrap py-1 pr-2 font-normal text-[#876126]"><span className="sr-only">Masterpiece.</span><span aria-hidden="true">{Array.from('Masterpiece.').map((letter, index) => (
+                <em className="sm-masterpiece block w-fit whitespace-nowrap py-1 pr-2 font-normal text-[#9a5168]"><span className="sr-only">Masterpiece.</span><span aria-hidden="true">{Array.from('Masterpiece.').map((letter, index) => (
                   <span key={index} className="sm-masterpiece-letter" style={{ animationDelay: `${200 + index * 90}ms` }}>{letter}</span>
                 ))}</span></em>
               </h1>
-              <p className="mt-5 max-w-lg text-base leading-relaxed text-[#37485a] sm:text-lg">Detail-driven cleaning for homes, offices and rentals. Serving Montgomery, Prattville, Selma, Clanton and the communities in between.</p>
+              <p className="mt-5 max-w-lg text-base leading-relaxed text-[#624b55] sm:text-lg">Detail-driven cleaning for homes, offices and rentals. Serving Montgomery, Prattville, Selma, Clanton and the communities in between.</p>
               <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <Link href="/quote" className={primary}>Get a free quote</Link>
                 <a href={phoneHref} className={secondary}>Call {phone}</a>
@@ -196,41 +207,41 @@ export default function Home() {
             </div>
             <figure className="relative mr-1 min-w-0 pt-1 sm:mr-3 sm:mt-1">
               <div aria-hidden="true" className="pointer-events-none absolute -right-2 -top-2 bottom-4 left-2 rounded-[1.7rem] border border-[#b58d46] sm:-right-3 sm:-top-3 sm:bottom-5 sm:left-3" />
-              <div className="relative overflow-hidden rounded-[1.55rem] border border-[#d6bf89] bg-[#fffaf0] p-1.5 shadow-[0_24px_50px_-35px_#4b381f]">
+              <div className="relative overflow-hidden rounded-[1.55rem] border border-[#d6bf89] bg-[#fff2ee] p-1.5 shadow-[0_24px_50px_-35px_#663e4b]">
                 <img src={cover} onError={(event) => { if (event.currentTarget.getAttribute('src') !== heroFallback) event.currentTarget.src = heroFallback; }} alt="Sunlit kitchen with a marble island and brass fixtures" fetchPriority="high" width={1200} height={1400} className="aspect-[4/3] w-full rounded-[1.15rem] object-cover lg:aspect-[5/6]" />
               </div>
-              <figcaption className="relative ml-auto mt-2 w-fit rounded-full border border-[#e7d5ab] bg-[#fffdf8] px-3 py-1.5 text-xs font-semibold text-[#574321] sm:absolute sm:-bottom-3 sm:right-4 sm:mt-0 sm:px-4 sm:py-2">
+              <figcaption className="relative ml-auto mt-2 w-fit rounded-full border border-[#e7d5ab] bg-[#fffafa] px-3 py-1.5 text-xs font-semibold text-[#663e4b] sm:absolute sm:-bottom-3 sm:right-4 sm:mt-0 sm:px-4 sm:py-2">
                 Homes · Offices · Rentals
               </figcaption>
             </figure>
             </div>
           </section>
 
-          <aside aria-label="What to expect" className="border-b border-[#eadbb8] bg-[#fff8e8]">
+          <aside aria-label="What to expect" className="border-b border-[#eed4cf] bg-[#fcece7]">
             <div className="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-5 py-6 text-center font-serif text-base sm:grid-cols-4 sm:px-8 sm:text-lg">
               {['Free quotes', 'Flexible scheduling', 'Supplies included', 'Satisfaction guarantee'].map((label) => (
-                <span key={label} className="flex flex-col items-center gap-1"><span aria-hidden="true" className="text-[#876126]">✦</span>{label}</span>
+                <span key={label} className="flex flex-col items-center gap-1"><span aria-hidden="true" className="text-[#9a5168]">✦</span>{label}</span>
               ))}
             </div>
           </aside>
 
           <section id="services" aria-labelledby="services-title" className="mx-auto max-w-7xl scroll-mt-32 px-5 py-12 sm:px-8 sm:py-20">
-            <p className="mb-3 text-xs font-bold uppercase tracking-[.18em] text-[#775724]">What we clean</p>
+            <p className="mb-3 text-xs font-bold uppercase tracking-[.18em] text-[#7d4055]">What we clean</p>
             <h2 id="services-title" className="font-serif text-3xl font-normal sm:text-5xl">A cleaning service for every space</h2>
             <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {featureCards.map(([title, detail, image, href]) => (
-                <article key={title} className="flex min-w-0 flex-col overflow-hidden rounded-3xl border border-[#d9cda7] bg-[#fffdf8]">
-                  <div className="aspect-[4/3] bg-[#efe6d5]"><img src={image} alt="" loading="lazy" width={640} height={480} className="h-full w-full object-cover" /></div>
+                <article key={title} className="flex min-w-0 flex-col overflow-hidden rounded-3xl border border-[#eed4cf] bg-[#fffafa]">
+                  <div className="aspect-[4/3] bg-[#f9e4df]"><img src={image} alt="" loading="lazy" width={640} height={480} className="h-full w-full object-cover" /></div>
                   <div className="flex flex-1 flex-col p-5 sm:p-6">
                     <h3 className="font-serif text-2xl font-normal">{title}</h3>
-                    <p className="mb-5 mt-2 flex-1 leading-relaxed text-[#37485a]">{detail}</p>
+                    <p className="mb-5 mt-2 flex-1 leading-relaxed text-[#624b55]">{detail}</p>
                     <Link href={href} className="self-start border-b border-[#b18e50] pb-1 text-sm font-bold" aria-label={'Learn more about ' + title}>Learn more <span aria-hidden="true">→</span></Link>
                   </div>
                 </article>
               ))}
             </div>
-            <aside aria-label="Additional cleaning options" className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 rounded-2xl border border-[#eadbb8] bg-[#fff8e8] px-5 py-4">
-              <span className="text-xs font-bold uppercase tracking-[.16em] text-[#775724]">Also available</span>
+            <aside aria-label="Additional cleaning options" className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 rounded-2xl border border-[#eed4cf] bg-[#fcece7] px-5 py-4">
+              <span className="text-xs font-bold uppercase tracking-[.16em] text-[#7d4055]">Also available</span>
               <span className="text-sm">Weekly, biweekly &amp; monthly cleaning</span>
               <span className="text-sm">Student dorm turnovers</span>
               <span className="text-sm">Ask about oven, fridge &amp; other add-ons</span>
@@ -240,15 +251,15 @@ export default function Home() {
           <AboutSection />
           <section aria-labelledby="booking-steps" className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16">
             <div className="flex flex-wrap items-end justify-between gap-4">
-              <div><p className="mb-3 text-xs font-bold uppercase tracking-[.18em] text-[#775724]">How it works</p>
+              <div><p className="mb-3 text-xs font-bold uppercase tracking-[.18em] text-[#7d4055]">How it works</p>
               <h2 id="booking-steps" className="font-serif text-3xl font-normal sm:text-5xl">Three steps to a cleaner space</h2></div>
               <Link href="/booking" className={secondary}>Start a booking</Link>
             </div>
             <ol className="mt-7 grid gap-4 sm:grid-cols-3">
               {bookingSteps.map(([title, detail], i) => (
-                <li key={title} className="rounded-3xl border border-[#eadbb8] bg-[#fffaf0] p-5 sm:p-6">
-                  <span aria-hidden="true" className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#c9aa6c] font-serif text-[#775724]">{String(i + 1).padStart(2, '0')}</span>
-                  <h3 className="mt-3 font-serif text-xl">{title}</h3><p className="mt-2 text-sm leading-relaxed text-[#37485a]">{detail}</p>
+                <li key={title} className="rounded-3xl border border-[#eed4cf] bg-[#fff2ee] p-5 sm:p-6">
+                  <span aria-hidden="true" className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#c9aa6c] font-serif text-[#7d4055]">{String(i + 1).padStart(2, '0')}</span>
+                  <h3 className="mt-3 font-serif text-xl">{title}</h3><p className="mt-2 text-sm leading-relaxed text-[#624b55]">{detail}</p>
                 </li>
               ))}
             </ol>
@@ -258,32 +269,32 @@ export default function Home() {
           <VideoShowcase />
           <TestimonialsSection />
 
-          <section aria-labelledby="areas-title" className="border-y border-[#eadbb8] bg-[#fff8e8]">
+          <section aria-labelledby="areas-title" className="border-y border-[#eed4cf] bg-[#fcece7]">
             <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16">
-              <p className="mb-3 text-xs font-bold uppercase tracking-[.18em] text-[#775724]">Central Alabama</p>
+              <p className="mb-3 text-xs font-bold uppercase tracking-[.18em] text-[#7d4055]">Central Alabama</p>
               <h2 id="areas-title" className="font-serif text-3xl font-normal sm:text-5xl">Where we clean</h2>
               <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                {cityLinks.map(([label, slug]) => <li key={slug}><Link className="flex min-h-12 items-center justify-between gap-2 rounded-xl border border-[#eadbb8] bg-[#fffdf8] px-4 text-sm font-bold hover:border-[#b58d46]" href={'/services/' + slug}>{label}<span aria-hidden="true" className="text-[#876126]">→</span></Link></li>)}
+                {cityLinks.map(([label, slug]) => <li key={slug}><Link className="flex min-h-12 items-center justify-between gap-2 rounded-xl border border-[#eed4cf] bg-[#fffafa] px-4 text-sm font-bold hover:border-[#b58d46]" href={'/services/' + slug}>{label}<span aria-hidden="true" className="text-[#9a5168]">→</span></Link></li>)}
               </ul>
             </div>
           </section>
 
           <section aria-labelledby="home-faq-title" className="mx-auto grid max-w-7xl gap-6 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)]">
-            <div><p className="mb-3 text-xs font-bold uppercase tracking-[.18em] text-[#775724]">Good to know</p>
+            <div><p className="mb-3 text-xs font-bold uppercase tracking-[.18em] text-[#7d4055]">Good to know</p>
             <h2 id="home-faq-title" className="font-serif text-3xl sm:text-4xl">Before your first cleaning</h2>
             <Link className="mt-4 inline-block font-bold underline underline-offset-4" href="/faq">See all FAQs</Link></div>
-            <div className="divide-y divide-[#eadbb8] border-y border-[#eadbb8]">
+            <div className="divide-y divide-[#eed4cf] border-y border-[#eed4cf]">
               {homepageFaqs.map(([q, a]) => (
                 <details key={q} className="group py-4">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-serif text-xl [&::-webkit-details-marker]:hidden">
-                    {q}<span aria-hidden="true" className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#d6bf89] text-[#876126] group-open:rotate-45">+</span>
+                    {q}<span aria-hidden="true" className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#d6bf89] text-[#9a5168] group-open:rotate-45">+</span>
                   </summary>
-                  <p className="mt-3 pr-6 text-sm leading-relaxed text-[#37485a]">{a}</p>
+                  <p className="mt-3 pr-6 text-sm leading-relaxed text-[#624b55]">{a}</p>
                 </details>
               ))}
             </div>
           </section>
-          <section className="border-y border-[#eadbb8] bg-[#fff5dd] px-5 py-12 text-center text-[#142638] sm:py-16">
+          <section className="border-y border-[#eed4cf] bg-[#f9dfd4] px-5 py-12 text-center text-[#422733] sm:py-16">
             <h2 className="font-serif text-3xl font-normal sm:text-5xl">Ready for a cleaner space?</h2>
             <div className="mt-5 flex flex-wrap justify-center gap-3">
               <Link href="/quote" className={primary}>Get a free quote</Link>
@@ -293,7 +304,7 @@ export default function Home() {
           <ContactSection />
         </main>
         <Footer />
-        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#ddc28b]/30 bg-[#142638] px-3 pt-2 pb-[max(.5rem,env(safe-area-inset-bottom))] lg:hidden">
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#ddc28b]/30 bg-[#422733] px-3 pt-2 pb-[max(.5rem,env(safe-area-inset-bottom))] lg:hidden">
           <div className="mx-auto grid max-w-md grid-cols-2 gap-2">
             <a href={phoneHref} className={primary}><Phone className="mr-2 h-4 w-4" aria-hidden="true" />Call Now</a>
             <button type="button" onClick={() => setIsMobileBookingOpen(true)} className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#ddc28b] px-2 text-sm font-bold text-white">
