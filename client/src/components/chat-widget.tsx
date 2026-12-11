@@ -90,7 +90,7 @@ export function ChatWidget() {
         ...prev,
         {
           role: 'assistant',
-          content: "I'm sorry, I'm having trouble connecting. Please try again or call us at (334) 877-9513.",
+          content: "I'm sorry, I'm having trouble connecting. Please try again or call us at (334) 669-4824.",
         },
       ]);
     } finally {
@@ -186,7 +186,7 @@ export function ChatWidget() {
               </Button>
             </div>
             <p className="text-xs text-gray-400 text-center mt-2">
-              Or call us: (334) 877-9513
+              Or call us: (334) 669-4824
             </p>
           </div>
         </div>

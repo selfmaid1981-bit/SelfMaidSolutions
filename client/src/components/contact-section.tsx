@@ -93,8 +93,8 @@ export function ContactSection() {
     {
       icon: Phone,
       label: 'Phone',
-      value: '(334) 877-9513',
-      href: 'tel:334-877-9513'
+      value: '(334) 669-4824',
+      href: 'tel:334-669-4824'
     },
     {
       icon: Mail,
