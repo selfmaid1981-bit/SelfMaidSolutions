@@ -157,14 +157,14 @@ export function Footer() {
             <ul className="space-y-3.5">
               <li>
                 <a 
-                  href="tel:334-877-9513" 
+                  href="tel:334-669-4824" 
                   className="text-slate-400 hover:text-white transition-colors duration-200 flex items-center text-sm group"
                   data-testid="footer-phone"
                 >
                   <div className="w-8 h-8 bg-[#C6A969]/10 rounded-lg flex items-center justify-center mr-2.5 group-hover:bg-[#C6A969]/20 transition-colors">
                     <Phone className="w-3.5 h-3.5 text-[#C6A969]" />
                   </div>
-                  (334) 877-9513
+                  (334) 669-4824
                 </a>
               </li>
               <li>
