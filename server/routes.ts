@@ -34,7 +34,8 @@ import {
   setSpreadsheetId
 } from "./outreach-automation";
 
-import { OWNER_EMAILS, FROM_EMAIL } from "./config";
+import { OWNER_EMAILS, FROM_EMAIL, QUOTE_OWNER_EMAIL } from "./config";
+import { PUBLIC_BUSINESS_PHONE } from "@shared/business-contact";
 import { startDailyReportScheduler, sendDailyVisitorReport } from "./daily-visitor-report";
 import { startWeeklyScheduleEmailer, sendWeeklyScheduleEmail } from "./weekly-schedule-email";
 import {
@@ -896,6 +897,28 @@ Host: https://selfmaidllc.com`;
       // Save quote to database
       const quote = await storage.createQuote(validatedData);
       
+      let leadId: string | null = null;
+      try {
+        const nameParts = quote.name.trim().split(/\s+/);
+        const firstName = nameParts[0] || quote.name;
+        const lastName = nameParts.slice(1).join(" ") || "";
+        const lead = await storage.createLead({
+          firstName,
+          lastName,
+          email: quote.email,
+          phone: quote.phone || undefined,
+          source: "website",
+          serviceType: quote.serviceType,
+          pipelineStage: "quote_requested",
+          quoteId: quote.id,
+          followUpStatus: "pending",
+          notes: `Quote #${quote.id}: ${quote.estimatedPrice} — ${quote.serviceType}, ${quote.frequency}`,
+        });
+        leadId = lead.id;
+      } catch (leadErr: any) {
+        console.error("[Quote→Lead] Failed to create lead:", leadErr.message);
+      }
+
       // Format add-ons for display
       const addOnsText = quote.addOns && quote.addOns.length > 0 
         ? quote.addOns.join(', ') 
@@ -907,7 +930,7 @@ Host: https://selfmaidllc.com`;
         : quote.propertySize || 'Not specified';
       
       // Send email to customer with their quote
-      await sendEmail({
+      const customerEmailSent = await sendEmail({
         to: quote.email,
         from: "selfmaidclean@outlook.com",
         subject: "Your Cleaning Service Quote - Self-Maid Cleaning",
@@ -928,7 +951,7 @@ Host: https://selfmaidllc.com`;
           <p><em>This is an estimate. Final price may vary based on specific conditions.</em></p>
           <hr />
           <h4>Ready to Book?</h4>
-          <p>Call us at <strong>(334) 877-9513</strong> or reply to this email to schedule your cleaning service!</p>
+          <p>Call us at <strong>${PUBLIC_BUSINESS_PHONE}</strong> or reply to this email to schedule your cleaning service!</p>
           <p>We look forward to making your world shine!</p>
           <p>- The Self-Maid Cleaning Team</p>
         `,
@@ -950,7 +973,7 @@ Host: https://selfmaidllc.com`;
           This is an estimate. Final price may vary based on specific conditions.
           
           Ready to Book?
-          Call us at (334) 877-9513 or reply to this email to schedule your cleaning service!
+          Call us at ${PUBLIC_BUSINESS_PHONE} or reply to this email to schedule your cleaning service!
           
           We look forward to making your world shine!
           - The Self-Maid Cleaning Team
@@ -958,8 +981,8 @@ Host: https://selfmaidllc.com`;
       });
       
       // Send notification email to business owner
-      await sendEmail({
-        to: OWNER_EMAILS,
+      const ownerEmailSent = await sendEmail({
+        to: QUOTE_OWNER_EMAIL,
         from: FROM_EMAIL,
         subject: `New Quote Request - $${quote.estimatedPrice} - ${quote.serviceType}`,
         html: `
@@ -1010,31 +1033,14 @@ Host: https://selfmaidllc.com`;
         // Non-blocking: don't fail the quote submission
       }
       
-      let leadId: string | null = null;
-      try {
-        const nameParts = quote.name.trim().split(/\s+/);
-        const firstName = nameParts[0] || quote.name;
-        const lastName = nameParts.slice(1).join(" ") || "";
-        const lead = await storage.createLead({
-          firstName,
-          lastName,
-          email: quote.email,
-          phone: quote.phone || undefined,
-          source: "website",
-          serviceType: quote.serviceType,
-          pipelineStage: "quote_requested",
-          quoteId: quote.id,
-          followUpStatus: "pending",
-          notes: `Quote #${quote.id}: $${quote.estimatedPrice} — ${quote.serviceType}, ${quote.frequency}`,
-        });
-        leadId = lead.id;
-      } catch (leadErr: any) {
-        console.error("[Quote→Lead] Failed to create lead:", leadErr.message);
+      if (!ownerEmailSent) {
+        console.error("[Quote] Owner notification not sent; quote:", quote.id);
       }
 
-      res.json({ 
+      res.json({
         success: true, 
-        message: "Quote saved and sent to your email",
+        message: customerEmailSent ? "Quote saved and emailed." : "Quote saved. We couldn’t send the email copy.",
+        customerEmailSent,
         quoteId: quote.id,
         leadId,
       });
