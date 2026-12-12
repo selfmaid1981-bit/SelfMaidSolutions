@@ -1,3 +1,4 @@
+import { PUBLIC_BUSINESS_PHONE, PUBLIC_BUSINESS_TEL, PUBLIC_BUSINESS_PHONE_E164 } from "@shared/business-contact";
 import { useParams, Link } from 'wouter';
 import { SEOHead } from '@/components/ui/seo-head';
 import { Navigation } from '@/components/navigation';
@@ -162,7 +163,7 @@ export default function ServiceArea() {
     "@type": "LocalBusiness",
     "name": "Self-Maid Cleaning Solutions",
     "description": `Professional cleaning services in ${city.name}, Alabama. Residential, commercial, Airbnb, and move-in/out cleaning.`,
-    "telephone": "+1-334-877-9513",
+    "telephone": PUBLIC_BUSINESS_PHONE_E164,
     "email": "selfmaidclean@outlook.com",
     "url": `https://selfmaidllc.com/services/${city.slug}`,
     "areaServed": {
@@ -191,7 +192,7 @@ export default function ServiceArea() {
     <div className="min-h-screen bg-white dark:bg-gray-900">
       <SEOHead
         title={`Cleaning Services ${city.name} AL | House Cleaning & Maid Service | Self-Maid`}
-        description={`Top-rated cleaning services in ${city.name}, Alabama. Residential, commercial, Airbnb, move-in/out cleaning. Serving ${city.county} since 2009. Insured & bonded. Call (334) 877-9513.`}
+        description={`Top-rated cleaning services in ${city.name}, Alabama. Residential, commercial, Airbnb, move-in/out cleaning. Serving ${city.county} since 2009. Insured & bonded. Call ${PUBLIC_BUSINESS_PHONE}.`}
         keywords={`cleaning services ${city.name} AL, house cleaning ${city.name}, maid service ${city.name} Alabama, residential cleaning ${city.name}, commercial cleaning ${city.name}, Airbnb cleaning ${city.name}, move out cleaning ${city.name}, deep cleaning ${city.name} AL, cleaning company ${city.name}, ${city.neighborhoods.join(", ")}`}
         canonical={`https://selfmaidllc.com/services/${city.slug}`}
         structuredData={structuredData}
@@ -218,9 +219,9 @@ export default function ServiceArea() {
                 Get Instant Quote <ArrowRight className="w-5 h-5 ml-2" />
               </Button>
             </Link>
-            <a href="tel:3348779513">
+            <a href={PUBLIC_BUSINESS_TEL}>
               <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10 text-lg px-8 py-6">
-                <Phone className="w-5 h-5 mr-2" /> (334) 877-9513
+                <Phone className="w-5 h-5 mr-2" /> {PUBLIC_BUSINESS_PHONE}
               </Button>
             </a>
           </div>
