@@ -1,3 +1,4 @@
+import { PUBLIC_BUSINESS_PHONE, PUBLIC_BUSINESS_TEL } from "@shared/business-contact";
 import { useState, useEffect } from 'react';
 import { useLocation } from 'wouter';
 import { useMutation } from '@tanstack/react-query';
@@ -438,7 +439,7 @@ export default function Booking() {
             </Card>
 
             <div className="mt-8 text-center text-sm text-muted-foreground">
-              <p>Need help? Call us at <a href="tel:334-877-9513" className="text-primary hover:underline">(334) 877-9513</a></p>
+              <p>Need help? Call us at <a href={PUBLIC_BUSINESS_TEL} className="text-primary hover:underline">{PUBLIC_BUSINESS_PHONE}</a></p>
             </div>
           </div>
         </section>
