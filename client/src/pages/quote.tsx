@@ -1,3 +1,4 @@
+import { PUBLIC_BUSINESS_PHONE, PUBLIC_BUSINESS_TEL } from "@shared/business-contact";
 import { useState, useMemo, useEffect, useCallback, useRef } from 'react';
 import { useLocation } from 'wouter';
 import { useMutation, useQuery } from '@tanstack/react-query';
@@ -189,7 +190,9 @@ export default function Quote() {
     onSuccess: (data) => {
       toast({
         title: "Quote Saved!",
-        description: "Your quote request has been received. We will contact you to confirm the details.",
+        description: data.customerEmailSent === false
+          ? "Your request is saved, but we couldn’t email a copy. Keep your estimate here or call us for help."
+          : "Your quote request has been received.",
       });
       setSavedQuoteId(String(data.quoteId));
       setShowSaveForm(false);
@@ -547,12 +550,12 @@ export default function Quote() {
                                 Save My Quote
                               </Button>
                               <a
-                                href="tel:334-877-9513"
+                                href={PUBLIC_BUSINESS_TEL}
                                 className="w-full bg-primary text-primary-foreground px-6 py-3 rounded-lg font-semibold hover:bg-primary/90 transition-colors flex items-center justify-center"
                                 data-testid="quote-call-button"
                               >
                                 <Phone className="w-4 h-4 mr-2" />
-                                Call to Book: (334) 877-9513
+                                Call to Book: {PUBLIC_BUSINESS_PHONE}
                               </a>
                             </>
                           ) : showIncentive ? (
@@ -574,11 +577,11 @@ export default function Quote() {
                                 }
                               </Button>
                               <a
-                                href="tel:334-877-9513"
+                                href={PUBLIC_BUSINESS_TEL}
                                 className="w-full bg-primary text-primary-foreground px-4 py-2.5 rounded-lg font-medium hover:bg-primary/90 transition-colors flex items-center justify-center text-sm"
                               >
                                 <Phone className="w-4 h-4 mr-2" />
-                                Or call: (334) 877-9513
+                                Or call: {PUBLIC_BUSINESS_PHONE}
                               </a>
                             </div>
                           ) : (
