@@ -110,6 +110,7 @@ export const frequencyOptions = [
 
 export const homepageFrequencyOptions = [
   { value: 'onetime', label: 'One-Time Cleaning', discount: 0, badge: null },
+  { value: 'weekly', label: 'Weekly Cleaning', discount: 0.15, badge: null },
   { value: 'biweekly', label: 'Biweekly Cleaning', discount: 0.10, badge: 'Most Popular' as const },
   { value: 'monthly', label: 'Monthly Cleaning', discount: 0.05, badge: null },
 ];
@@ -133,6 +134,18 @@ export const addOnServices = [
 
 export const PET_SURCHARGE = 25;
 
+export const singleCleanerHourlyRates: Partial<Record<string, number>> = {
+  residential: 65,
+  deep: 85,
+};
+
+export function getSingleCleanerHourlyRate(serviceType: string, frequency: string): number | undefined {
+  const rate = singleCleanerHourlyRates[serviceType];
+  if (!rate) return undefined;
+  const discount = fullQuoteFrequencyOptions.find(option => option.value === frequency)?.discount ?? 0;
+  return Math.round(rate * (1 - discount) * 100) / 100;
+}
+
 export function estimateSqFt(bedrooms: number, bathrooms: number): number {
   if (bedrooms <= 0 && bathrooms <= 0) return 0;
   return Math.round(400 + (bedrooms * 250) + (bathrooms * 75));
@@ -154,6 +167,8 @@ export function calculateQuotePrice(config: {
   bedrooms?: string;
   bathrooms?: string;
   pets?: string;
+  hours?: string;
+  crew?: 'one' | 'custom';
 }): number {
   const {
     serviceType,
@@ -165,8 +180,10 @@ export function calculateQuotePrice(config: {
     bedrooms = '',
     bathrooms = '',
     pets = 'no',
+    hours = '',
+    crew = 'one',
   } = config;
-  if (!serviceType) return 0;
+  if (!serviceType || crew === 'custom') return 0;
 
   const service = quoteServiceTypes.find(s => s.value === serviceType);
   const freqList = [...frequencyOptions, ...fullQuoteFrequencyOptions];
@@ -183,7 +200,13 @@ export function calculateQuotePrice(config: {
 
   let basePrice = 0;
 
-  if (serviceType === 'dorm' && numberOfRooms) {
+  const hourlyRate = singleCleanerHourlyRates[serviceType];
+
+  if (hourlyRate !== undefined && config.hours !== undefined) {
+    const duration = Number(hours);
+    if (!Number.isFinite(duration) || duration < 0.5 || duration > 12 || !Number.isInteger(duration * 2)) return 0;
+    basePrice = Math.max(service.minCharge, hourlyRate * duration);
+  } else if (serviceType === 'dorm' && numberOfRooms) {
     const rooms = Math.max(0, parseInt(numberOfRooms) || 0);
     if (rooms > 0) {
       basePrice = rooms * ((service as any).perRoom || 45);
