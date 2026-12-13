@@ -20,6 +20,7 @@ import {
   addOnServices as addOns,
   estimateSqFt,
   calculateQuotePrice,
+  getSingleCleanerHourlyRate,
 } from '@/lib/services';
 
 const DISCOUNT_PERCENT = 10;
@@ -109,11 +110,15 @@ function CountdownTimer({ seconds, onExpire }: { seconds: number; onExpire: () =
 export default function Quote() {
   const { toast } = useToast();
   const [, setLocation] = useLocation();
-  const [serviceType, setServiceType] = useState('');
-  const [bedrooms, setBedrooms] = useState('');
-  const [bathrooms, setBathrooms] = useState('');
-  const [customSqFt, setCustomSqFt] = useState('');
-  const [frequency, setFrequency] = useState('onetime');
+  const [initial] = useState(() => new URLSearchParams(window.location.search));
+  const [serviceType, setServiceType] = useState(initial.get('service') ?? '');
+  const [bedrooms, setBedrooms] = useState(initial.get('beds') ?? '');
+  const [bathrooms, setBathrooms] = useState(initial.get('baths') ?? '');
+  const [customSqFt, setCustomSqFt] = useState(initial.get('sqft') ?? '');
+  const [frequency, setFrequency] = useState(initial.get('frequency') ?? 'onetime');
+  const [crew, setCrew] = useState<'one' | 'custom'>(initial.get('crew') === 'custom' ? 'custom' : 'one');
+  const [hours, setHours] = useState(initial.get('hours') ?? '');
+  const hourlyRate = getSingleCleanerHourlyRate(serviceType, frequency);
   const [selectedAddOns, setSelectedAddOns] = useState<string[]>([]);
   const [customerName, setCustomerName] = useState('');
   const [customerEmail, setCustomerEmail] = useState('');
@@ -142,8 +147,10 @@ export default function Quote() {
       selectedAddOns,
       bedrooms,
       bathrooms,
+      hours,
+      crew,
     });
-  }, [serviceType, customSqFt, estimatedSqFt, frequency, selectedAddOns, bedrooms, bathrooms]);
+  }, [serviceType, customSqFt, estimatedSqFt, frequency, selectedAddOns, bedrooms, bathrooms, hours, crew]);
 
   const discountedPrice = useMemo(() => {
     if (!quote) return 0;
@@ -175,7 +182,7 @@ export default function Quote() {
         email: customerEmail,
         phone: customerPhone || null,
         serviceType: selectedService?.label || serviceType,
-        propertySize: sizeLabel,
+        propertySize: hourlyRate !== undefined ? [sizeLabel, `One cleaner · ${hours} hours on site`].filter(Boolean).join(' · ') : sizeLabel,
         customSqFt: estimatedSqFt || null,
         frequency: freq?.label || frequency,
         addOns: selectedAddOns.map(id => addOns.find(a => a.id === id)?.label || id),
@@ -206,6 +213,7 @@ export default function Quote() {
   });
 
   const handleSaveQuote = () => {
+    if (crew !== 'one' || quote <= 0) return;
     if (!customerName || !customerEmail || !contactAllowed) {
       toast({ title: "Missing Information", description: "Provide your name, email and permission to contact you about this request.", variant: "destructive" });
       return;
@@ -219,6 +227,7 @@ export default function Quote() {
   };
 
   const handleBookWithDiscount = () => {
+    if (crew !== 'one' || quote <= 0) return;
     if (!savedQuoteId) {
       setShowSaveForm(true);
       toast({ title: 'Save estimate first', description: 'Save the estimate and consent to follow-up before requesting an appointment.', variant: 'destructive' });
@@ -258,7 +267,14 @@ export default function Quote() {
     setDiscountExpired(true);
   }, []);
 
-  const hasInput = serviceType && estimatedSqFt > 0;
+  const hasInput = quote > 0;
+
+  useEffect(() => {
+    setSavedQuoteId(null);
+    setShowIncentive(false);
+    setDiscountExpired(false);
+    setSelectedSlot(null);
+  }, [serviceType, frequency, crew, hours, bedrooms, bathrooms, customSqFt, selectedAddOns]);
 
   return (
     <>
@@ -390,6 +406,29 @@ export default function Quote() {
                       </Select>
                     </div>
 
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      <div className="space-y-2">
+                        <label htmlFor="quote-crew" className="block text-sm font-medium">Crew size</label>
+                        <select id="quote-crew" data-testid="quote-crew" className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm" value={crew}
+                          onChange={e => setCrew(e.target.value === 'one' ? 'one' : 'custom')}>
+                          <option value="one">One cleaner</option>
+                          <option value="custom">Two or more / not sure</option>
+                        </select>
+                      </div>
+                      {hourlyRate !== undefined && crew === 'one' && (
+                        <div className="space-y-2">
+                          <label htmlFor="quote-hours" className="block text-sm font-medium">Estimated hours on site</label>
+                          <input id="quote-hours" data-testid="quote-hours" type="number" min="0.5" max="12" step="0.5"
+                            inputMode="decimal" placeholder="e.g. 3" className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm" value={hours}
+                            onChange={e => setHours(e.target.value)} />
+                        </div>
+                      )}
+                      {hourlyRate !== undefined && crew === 'one' && (
+                        <p className="text-xs text-muted-foreground sm:col-span-2">
+                          ${hourlyRate.toFixed(2)}/hr after any recurring discount. Existing service minimums and extras apply. Estimates are rounded to whole dollars.
+                        </p>
+                      )}
+                    </div>
                     <div className="space-y-2">
                       <Label>Additional Services (Optional)</Label>
                       <div className="space-y-2">
@@ -424,7 +463,13 @@ export default function Quote() {
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    {hasInput ? (
+                    {crew === 'custom' && serviceType ? (
+                      <div className="rounded-xl border p-4 text-center" data-testid="quote-custom">
+                      <p className="font-semibold">Custom crew quote</p>
+                      <p className="my-2 text-sm">We’ll confirm the crew size, time on site, and price with you. No automatic price or booking.</p>
+                      <a className="font-semibold underline" href="tel:+13346694824">Call (334) 669-4824</a>
+                    </div>
+                    ) : hasInput ? (
                       <div className="space-y-6">
                         <div className="text-center py-8 bg-gradient-to-br from-[#1F2A37] to-[#2D3F52] rounded-2xl -mx-2 relative overflow-hidden shadow-lg">
                           <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, white 1px, transparent 0)', backgroundSize: '20px 20px' }} />
@@ -547,12 +592,12 @@ export default function Quote() {
                                 Save My Quote
                               </Button>
                               <a
-                                href="tel:334-877-9513"
+                                href="tel:+13346694824"
                                 className="w-full bg-primary text-primary-foreground px-6 py-3 rounded-lg font-semibold hover:bg-primary/90 transition-colors flex items-center justify-center"
                                 data-testid="quote-call-button"
                               >
                                 <Phone className="w-4 h-4 mr-2" />
-                                Call to Book: (334) 877-9513
+                                Call to Book: (334) 669-4824
                               </a>
                             </>
                           ) : showIncentive ? (
@@ -574,11 +619,11 @@ export default function Quote() {
                                 }
                               </Button>
                               <a
-                                href="tel:334-877-9513"
+                                href="tel:+13346694824"
                                 className="w-full bg-primary text-primary-foreground px-4 py-2.5 rounded-lg font-medium hover:bg-primary/90 transition-colors flex items-center justify-center text-sm"
                               >
                                 <Phone className="w-4 h-4 mr-2" />
-                                Or call: (334) 877-9513
+                                Or call: (334) 669-4824
                               </a>
                             </div>
                           ) : (
@@ -663,7 +708,7 @@ export default function Quote() {
                           <Calculator className="w-10 h-10 text-slate-300 dark:text-slate-500" />
                         </div>
                         <p className="text-muted-foreground max-w-xs mx-auto leading-relaxed">
-                          Select a service and enter your bedrooms, bathrooms, or square footage to see your price instantly
+                          {hourlyRate !== undefined ? 'Enter estimated hours on site to see a one-cleaner estimate.' : 'Select a service and enter your bedrooms, bathrooms, or square footage to see your estimate.'}
                         </p>
                       </div>
                     )}

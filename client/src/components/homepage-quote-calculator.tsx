@@ -9,6 +9,7 @@ import {
   homepageFrequencyOptions as frequencyOptions,
   estimateSqFt,
   calculateQuotePrice,
+  getSingleCleanerHourlyRate,
 } from '@/lib/services';
 
 export function HomepageQuoteCalculator() {
@@ -20,6 +21,9 @@ export function HomepageQuoteCalculator() {
   const [sqft, setSqft] = useState('');
   const [pets, setPets] = useState('no');
   const [frequency, setFrequency] = useState('onetime');
+  const [crew, setCrew] = useState<'one' | 'custom'>('one');
+  const [hours, setHours] = useState('');
+  const hourlyRate = getSingleCleanerHourlyRate(serviceType, frequency);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -43,20 +47,10 @@ export function HomepageQuoteCalculator() {
       bedrooms,
       bathrooms,
       pets,
+      hours,
+      crew,
     });
-  }, [serviceType, sqft, estimatedSqFt, frequency, bedrooms, bathrooms, pets]);
-
-  const basePrice = useMemo(() => {
-    return calculateQuotePrice({
-      serviceType,
-      customSqFt: sqft || (estimatedSqFt > 0 ? String(estimatedSqFt) : ''),
-      frequency: 'onetime',
-      selectedAddOns: [],
-      bedrooms,
-      bathrooms,
-      pets: 'no',
-    });
-  }, [serviceType, sqft, estimatedSqFt, bedrooms, bathrooms]);
+  }, [serviceType, sqft, estimatedSqFt, frequency, bedrooms, bathrooms, pets, hours, crew]);
 
   const sizeLabel = sqft
     ? `${sqft} sq ft`
@@ -71,7 +65,7 @@ export function HomepageQuoteCalculator() {
         email,
         phone: phone || null,
         serviceType: selectedService?.label || serviceType,
-        propertySize: sizeLabel,
+        propertySize: hourlyRate !== undefined ? [sizeLabel, `One cleaner · ${hours} hours on site`].filter(Boolean).join(' · ') : sizeLabel,
         customSqFt: estimatedSqFt || null,
         frequency: selectedFrequency.label,
         addOns: pets === 'yes' ? ['Pet Surcharge'] : [],
@@ -104,14 +98,15 @@ export function HomepageQuoteCalculator() {
   });
 
   const handleContinue = () => {
-    if (!serviceType || estimatedSqFt <= 0) {
-      toast({ title: "Missing Details", description: "Please select a service and enter your home size.", variant: "destructive" });
+    if (crew !== 'one' || price <= 0) {
+      toast({ title: "Missing Details", description: "Enter an estimated duration or property size for your service.", variant: "destructive" });
       return;
     }
     setStep('info');
   };
 
   const handleSubmit = () => {
+    if (crew !== 'one' || price <= 0) return;
     if (!name || !email) {
       toast({ title: "Missing Info", description: "Please provide your name and email.", variant: "destructive" });
       return;
@@ -130,6 +125,9 @@ export function HomepageQuoteCalculator() {
     if (bedrooms) params.set('beds', bedrooms);
     if (bathrooms) params.set('baths', bathrooms);
     if (sqft) params.set('sqft', sqft);
+    if (hours) params.set('hours', hours);
+    params.set('crew', crew);
+    params.set('frequency', frequency);
     setLocation(`/quote?${params.toString()}`);
   };
 
@@ -248,6 +246,36 @@ export function HomepageQuoteCalculator() {
                   </div>
                 </div>
 
+                <div className="grid gap-3 sm:grid-cols-2">
+                      <div className="space-y-2">
+                        <label htmlFor="home-quote-crew" className="block text-sm font-medium">Crew size</label>
+                        <select id="home-quote-crew" data-testid="home-quote-crew" className={inputClass} value={crew}
+                          onChange={e => setCrew(e.target.value === 'one' ? 'one' : 'custom')}>
+                          <option value="one">One cleaner</option>
+                          <option value="custom">Two or more / not sure</option>
+                        </select>
+                      </div>
+                      {hourlyRate !== undefined && crew === 'one' && (
+                        <div className="space-y-2">
+                          <label htmlFor="home-quote-hours" className="block text-sm font-medium">Estimated hours on site</label>
+                          <input id="home-quote-hours" data-testid="home-quote-hours" type="number" min="0.5" max="12" step="0.5"
+                            inputMode="decimal" placeholder="e.g. 3" className={inputClass} value={hours}
+                            onChange={e => setHours(e.target.value)} />
+                        </div>
+                      )}
+                      {hourlyRate !== undefined && crew === 'one' && (
+                        <p className="text-xs text-muted-foreground sm:col-span-2">
+                          ${hourlyRate.toFixed(2)}/hr after any recurring discount. Existing service minimums and extras apply. Estimates are rounded to whole dollars.
+                        </p>
+                      )}
+                    </div>
+
+                {crew === 'custom' && <div className="rounded-xl border p-4 text-center" data-testid="home-quote-custom">
+                      <p className="font-semibold">Custom crew quote</p>
+                      <p className="my-2 text-sm">We’ll confirm the crew size, time on site, and price with you. No automatic price or booking.</p>
+                      <a className="font-semibold underline" href="tel:+13346694824">Call (334) 669-4824</a>
+                    </div>}
+
                 {price > 0 && (
                   <div className="bg-[#C6A969]/10 border border-[#C6A969]/20 rounded-xl p-4 text-center" data-testid="home-quote-result">
                     <p className="text-gray-500 text-xs uppercase tracking-wider mb-1">Your Estimated Price</p>
@@ -258,7 +286,7 @@ export function HomepageQuoteCalculator() {
 
                 <button
                   onClick={handleContinue}
-                  disabled={!serviceType || estimatedSqFt <= 0}
+                  disabled={crew !== 'one' || price <= 0}
                   className="w-full bg-gradient-to-r from-[#C6A969] to-[#B8985A] hover:from-[#B8985A] hover:to-[#A88A4D] disabled:bg-gray-200 disabled:from-gray-200 disabled:to-gray-200 disabled:text-gray-400 text-[#1F2A37] font-bold py-4 rounded-xl text-base shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2"
                   data-testid="home-quote-continue"
                 >
