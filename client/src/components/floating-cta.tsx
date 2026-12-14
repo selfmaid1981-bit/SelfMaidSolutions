@@ -28,11 +28,11 @@ export function FloatingCTA() {
         {expanded && (
           <div className="flex flex-col gap-2 items-end animate-in slide-in-from-bottom-4 duration-200">
             <a
-              href="tel:334-877-9513"
+              href="tel:334-669-4824"
               className="flex items-center gap-2.5 bg-white dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-600 px-5 py-3 rounded-2xl shadow-xl font-semibold text-sm hover:bg-[#C6A969]/5 hover:border-[#C6A969]/30 transition-all whitespace-nowrap"
             >
               <Phone className="w-4 h-4 text-[#C6A969]" />
-              Call (334) 877-9513
+              Call (334) 669-4824
             </a>
             <button
               onClick={() => { setIsBookingModalOpen(true); setExpanded(false); }}

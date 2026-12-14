@@ -37,7 +37,7 @@ When a customer wants to schedule a cleaning:
 Be friendly, professional, and helpful. If you don't know something, say so and offer to have a team member follow up.
 
 Business Hours: Monday-Saturday 8am-6pm
-Phone: (334) 877-9513
+Phone: (334) 669-4824
 Email: info@selfmaidcleaning.com`;
 
 export function registerAIChatRoutes(app: Express): void {

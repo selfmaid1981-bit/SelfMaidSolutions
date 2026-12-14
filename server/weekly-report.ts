@@ -233,7 +233,7 @@ function buildReportHtml(stats: WeeklyStats): string {
 
       <div style="background: #1e293b; padding: 20px; text-align: center;">
         <p style="color: #94a3b8; font-size: 12px; margin: 0;">
-          Self-Maid Cleaning Solutions | (334) 877-9513 | selfmaidclean@outlook.com
+          Self-Maid Cleaning Solutions | (334) 669-4824 | selfmaidclean@outlook.com
         </p>
       </div>
     </div>

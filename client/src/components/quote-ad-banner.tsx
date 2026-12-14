@@ -83,10 +83,10 @@ export function QuoteAdBanner() {
                 <ArrowRight className="w-5 h-5" />
               </a>
               <a
-                href="tel:334-877-9513"
+                href="tel:334-669-4824"
                 className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/25 text-white font-semibold px-8 py-4 rounded-2xl text-lg transition-all duration-200"
               >
-                Or Call (334) 877-9513
+                Or Call (334) 669-4824
               </a>
             </div>
           </div>

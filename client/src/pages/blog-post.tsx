@@ -62,7 +62,7 @@ const blogContent: Record<string, any> = {
       <h3>How to Get an Accurate Quote</h3>
       <p>The fastest way to get an exact price for your Montgomery home is to use an instant quote calculator that factors in your bedrooms, bathrooms, service type, and frequency. Reputable companies provide upfront pricing with no surprise fees.</p>
 
-      <p class="mt-6"><strong>Get your free instant quote from Self-Maid Cleaning Solutions — serving Montgomery, Prattville, Millbrook, and Central Alabama. Call (334) 877-9513 or use our online quote tool.</strong></p>
+      <p class="mt-6"><strong>Get your free instant quote from Self-Maid Cleaning Solutions — serving Montgomery, Prattville, Millbrook, and Central Alabama. Call (334) 669-4824 or use our online quote tool.</strong></p>
     `
   },
   'deep-clean-alabama-humidity': {
@@ -126,7 +126,7 @@ const blogContent: Record<string, any> = {
       <h3>When to Call a Professional in Montgomery</h3>
       <p>A rule of thumb for Central Alabama homeowners: if you're maintaining regularly, a professional deep clean every 4 months will keep humidity and allergens in check. If you're starting fresh or haven't deep cleaned in 6+ months, book a one-time deep clean first to reset, then move to a recurring maintenance schedule.</p>
 
-      <p class="mt-6"><strong>Self-Maid Cleaning Solutions specializes in deep cleaning for Montgomery, Prattville, and surrounding Alabama homes. Call (334) 877-9513 or get an instant quote online.</strong></p>
+      <p class="mt-6"><strong>Self-Maid Cleaning Solutions specializes in deep cleaning for Montgomery, Prattville, and surrounding Alabama homes. Call (334) 669-4824 or get an instant quote online.</strong></p>
     `
   },
   'airbnb-cleaning-montgomery-hosts': {
@@ -226,7 +226,7 @@ const blogContent: Record<string, any> = {
         <li>Linen service or linen-change protocol</li>
       </ul>
 
-      <p class="mt-6"><strong>Self-Maid Cleaning Solutions offers dedicated Airbnb turnover service in Montgomery, Prattville, and surrounding areas. We sync with your calendar and deliver inspection reports after every clean. Call (334) 877-9513 or visit selfmaidllc.com/airbnb-cleaning to get started.</strong></p>
+      <p class="mt-6"><strong>Self-Maid Cleaning Solutions offers dedicated Airbnb turnover service in Montgomery, Prattville, and surrounding areas. We sync with your calendar and deliver inspection reports after every clean. Call (334) 669-4824 or visit selfmaidllc.com/airbnb-cleaning to get started.</strong></p>
     `
   },
   'montgomery-cleaning-guide': {
@@ -332,7 +332,7 @@ const blogContent: Record<string, any> = {
         <li><strong>pH-Neutral Cleaners:</strong> Safe for Alabama's hardwood floors</li>
       </ul>
 
-      <p class="mt-6"><strong>Need professional help keeping your Montgomery home spotless? Call Self-Maid Cleaning Solutions at (334) 877-9513 for a free quote!</strong></p>
+      <p class="mt-6"><strong>Need professional help keeping your Montgomery home spotless? Call Self-Maid Cleaning Solutions at (334) 669-4824 for a free quote!</strong></p>
     `
   },
   'airbnb-cleaning-checklist': {
@@ -443,7 +443,7 @@ const blogContent: Record<string, any> = {
         <li>Emergency cleaning availability</li>
       </ul>
 
-      <p class="mt-6"><strong>Self-Maid Cleaning Solutions specializes in Airbnb turnover cleaning in Prattville. Call (334) 877-9513 to discuss your hosting needs!</strong></p>
+      <p class="mt-6"><strong>Self-Maid Cleaning Solutions specializes in Airbnb turnover cleaning in Prattville. Call (334) 669-4824 to discuss your hosting needs!</strong></p>
     `
   }
 };
@@ -559,11 +559,11 @@ export default function BlogPost() {
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <a 
-                    href="tel:334-877-9513" 
+                    href="tel:334-669-4824"
                     className="bg-primary text-primary-foreground px-8 py-3 rounded-lg font-semibold hover:bg-primary/90 transition-colors inline-flex items-center justify-center"
                   >
                     <Phone className="w-4 h-4 mr-2" />
-                    Call (334) 877-9513
+                    Call (334) 669-4824
                   </a>
                   <Link 
                     href="/quote" 

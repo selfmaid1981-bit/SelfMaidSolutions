@@ -13,10 +13,10 @@
    - Business name: Self-Maid Cleaning Solutions
    - Category: Cleaning Service
    - Add service area: Montgomery, Prattville, Millbrook, Wetumpka, Pike Road
-   - Phone: (334) 877-9513
+   - Phone: (334) 669-4824
    - Website: [Your Replit website URL]
    - Hours: Add your operating hours
-   - Description: "Professional cleaning services in Montgomery & Prattville, AL. Residential, commercial, Airbnb, and move-in/out cleaning. 16 years experience. Insured & bonded. Call (334) 877-9513 for free quote!"
+   - Description: "Professional cleaning services in Montgomery & Prattville, AL. Residential, commercial, Airbnb, and move-in/out cleaning. 16 years experience. Insured & bonded. Call (334) 669-4824 for free quote!"
 
 5. Add photos (at least 10):
    - Logo
@@ -41,7 +41,7 @@
    - Name: Self-Maid Cleaning Solutions
    - Category: Cleaning Service
    - Address: Your service area
-   - Phone: (334) 877-9513
+   - Phone: (334) 669-4824
    - Website: [Your website]
    - Hours: Your operating hours
 
@@ -50,7 +50,7 @@
 6. Create your first post:
    "🧽 Professional Cleaning Services in Montgomery & Prattville! ✨
    
-   We make your world shine! Call (334) 877-9513 for a FREE quote.
+   We make your world shine! Call (334) 669-4824 for a FREE quote.
    
    ✅ Residential & Commercial Cleaning
    ✅ Airbnb Turnover
@@ -90,7 +90,7 @@ Need your home sparkling clean? We're a local family-owned cleaning business wit
 • Student Dorm Cleaning
 
 🎯 Get instant quote: [Your website]
-📞 Call/Text: (334) 877-9513
+📞 Call/Text: (334) 669-4824
 📧 selfmaidclean@outlook.com
 
 Fully insured & bonded. Serving Montgomery, Prattville, Millbrook, Wetumpka & surrounding areas.
@@ -120,7 +120,7 @@ Fully insured & bonded. Serving Montgomery, Prattville, Millbrook, Wetumpka & su
    
    As a neighbor-exclusive offer, mention "Nextdoor" when booking and get 10% off your first cleaning.
    
-   Call (334) 877-9513 or visit [website]
+   Call (334) 669-4824 or visit [website]
    
    Looking forward to serving you!"
 
@@ -192,7 +192,7 @@ AREAS SERVED:
 Montgomery, Prattville, Millbrook, Wetumpka, Pike Road & surrounding areas
 
 CONTACT:
-Phone/Text: (334) 877-9513
+Phone/Text: (334) 669-4824
 Email: selfmaidclean@outlook.com
 Website: [Your website] - Get instant quote!
 
@@ -210,7 +210,7 @@ Call now for a FREE estimate!
 
 **Setup:**
 1. Create business account: @SelfMaidCleaningAL
-2. Bio: "Making Montgomery & Prattville sparkle ✨ | 16 Years Experience | Same-Day Service 📞 (334) 877-9513 | Free Quote 👇"
+2. Bio: "Making Montgomery & Prattville sparkle ✨ | 16 Years Experience | Same-Day Service 📞 (334) 669-4824 | Free Quote 👇"
 3. Link to your website
 4. Use location tags: Montgomery, AL and Prattville, AL on every post
 
@@ -272,7 +272,7 @@ Call now for a FREE estimate!
 3. Add your services
 4. Upload company logo
 5. Create first post targeting local businesses:
-   "Professional commercial cleaning services for Montgomery & Prattville businesses. Keep your workplace spotless and productive. Call (334) 877-9513 for a free commercial cleaning quote. #MontgomeryBusiness #PrattvilleAL"
+   "Professional commercial cleaning services for Montgomery & Prattville businesses. Keep your workplace spotless and productive. Call (334) 669-4824 for a free commercial cleaning quote. #MontgomeryBusiness #PrattvilleAL"
 
 6. Connect with:
    - Local real estate agents

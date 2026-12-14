@@ -1,5 +1,5 @@
 export const BUSINESS_NAME = "Self-Maid Cleaning Solutions";
-export const BUSINESS_PHONE = "(334) 877-9513";
+export const BUSINESS_PHONE = "(334) 669-4824";
 export const BUSINESS_EMAIL = "selfmaidclean@outlook.com";
 export const FROM_EMAIL = "selfmaidclean@outlook.com";
 export const OWNER_EMAILS = ["selfmaid1981@gmail.com", "selfmaidclean@outlook.com"];

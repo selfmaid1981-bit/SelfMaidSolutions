@@ -39,7 +39,7 @@ Our team transformed:
 The homeowner literally cried happy tears. This is why we do what we do. 🥹
 
 📍 Serving Montgomery, Prattville, Selma & surrounding areas
-📞 (334) 877-9513
+📞 (334) 669-4824
 🌐 selfmaidllc.com
 
 #MontgomeryCleaning #PrattvilleCleaner #DeepCleaning #BeforeAndAfter #CleaningTransformation #SatisfyingClean #AlabamaCleaningService #HomeCleaning #CleanHome #SelfMaid`,
@@ -74,7 +74,7 @@ We deep cleaned her entire 3BR home while she took the babies to the park. She c
 Mama, if you need permission to ask for help - THIS IS IT. 
 
 $20 OFF your first clean → Link in bio
-📞 (334) 877-9513
+📞 (334) 669-4824
 
 #MomLife #NewMom #SelfCare #MontgomeryMoms #CleaningService #MomSupport #AskForHelp #SelfMaid`,
     type: "Story/Post"
@@ -107,7 +107,7 @@ Tag someone who stress-cleans before company comes over 😂
 
 Pro tip: Skip the stress. Book us 48 hours before your next event. We'll handle it. 
 
-Link in bio | (334) 877-9513
+Link in bio | (334) 669-4824
 
 #CleaningReels #Relatable #GuestsAreComing #MontgomeryLife #StressClean #CleaningMotivation`,
     type: "Trending Reel"
@@ -132,7 +132,7 @@ Result: One very happy mama
 📸 Swipe through to see the before/after photos!
 
 🎁 NEW CUSTOMERS: Get $20 OFF your first cleaning!
-📞 Call/Text: (334) 877-9513
+📞 Call/Text: (334) 669-4824
 🌐 Book online: selfmaidllc.com
 
 We serve Montgomery, Prattville, Selma, Homewood, Clanton & all surrounding areas!
@@ -156,7 +156,7 @@ Comment your answer below! 👇
 Fun fact: Most families benefit from a professional deep clean every 3-4 months, with regular maintenance in between.
 
 Need help getting caught up? We've got $20 OFF for new customers!
-📞 (334) 877-9513 | selfmaidllc.com`,
+📞 (334) 669-4824 | selfmaidllc.com`,
     type: "Poll/Engagement"
   },
   {
@@ -176,7 +176,7 @@ We're a LOCAL, family-owned business that's been serving Central Alabama for ove
 🎁 SPRING SPECIAL: $20 OFF your first service!
 
 📅 Book now before we fill up:
-📞 (334) 877-9513
+📞 (334) 669-4824
 🌐 selfmaidllc.com
 📧 selfmaidclean@outlook.com
 
@@ -201,7 +201,7 @@ If you or someone you know is going through a hard time - whether it's surgery r
 
 No judgment. Just clean.
 
-📞 (334) 877-9513
+📞 (334) 669-4824
 🌐 selfmaidllc.com
 
 Tag someone who might need to hear this. 💙`,

@@ -16,7 +16,7 @@ const structuredData = {
   "provider": {
     "@type": "LocalBusiness",
     "name": "Self-Maid Cleaning Solutions",
-    "telephone": "+1-334-877-9513",
+    "telephone": "+1-334-669-4824",
     "url": "https://selfmaidllc.com"
   },
   "description": "Professional Airbnb and vacation rental cleaning in Montgomery, Prattville, and Central Alabama. Same-day turnovers, inspection reports, and 5-star ready every time.",
@@ -125,7 +125,7 @@ export default function AirbnbCleaning() {
     <>
       <SEOHead
         title="Airbnb Cleaning Service Montgomery AL | Same-Day Turnover | Self-Maid"
-        description="Professional Airbnb and vacation rental cleaning in Montgomery, Prattville & Central Alabama. Same-day turnovers, 5-star ready, inspection reports. Starting at $65. Call (334) 877-9513."
+        description="Professional Airbnb and vacation rental cleaning in Montgomery, Prattville & Central Alabama. Same-day turnovers, 5-star ready, inspection reports. Starting at $65. Call (334) 669-4824."
         keywords="Airbnb cleaning Montgomery AL, vacation rental cleaning Prattville, VRBO cleaning Alabama, short term rental cleaning Montgomery, Airbnb turnover service Prattville, STR cleaning Alabama, Airbnb host cleaning service Montgomery, rental property cleaning Prattville AL, same day Airbnb cleaning Montgomery, Airbnb cleaner Montgomery Alabama"
         canonical="https://selfmaidllc.com/airbnb-cleaning"
         structuredData={structuredData}
@@ -173,9 +173,9 @@ export default function AirbnbCleaning() {
                   Get Airbnb Quote <ArrowRight className="w-5 h-5 ml-2" />
                 </Button>
               </Link>
-              <a href="tel:3348779513">
+              <a href="tel:+13346694824">
                 <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10 text-lg px-8 py-6">
-                  <Phone className="w-5 h-5 mr-2" /> (334) 877-9513
+                  <Phone className="w-5 h-5 mr-2" /> (334) 669-4824
                 </Button>
               </a>
             </div>
@@ -255,7 +255,7 @@ export default function AirbnbCleaning() {
 
             <p className="text-center text-sm text-muted-foreground mt-6">
               Prices may vary based on property condition. Deep cleaning and add-ons available.{' '}
-              <a href="tel:3348779513" className="text-[#C6A969] font-semibold hover:underline">Call for a custom quote.</a>
+              <a href="tel:+13346694824" className="text-[#C6A969] font-semibold hover:underline">Call for a custom quote.</a>
             </p>
           </div>
         </section>
@@ -278,7 +278,7 @@ export default function AirbnbCleaning() {
                       Book Your First Turnover
                     </Button>
                   </Link>
-                  <a href="tel:3348779513">
+                  <a href="tel:+13346694824">
                     <Button variant="outline">
                       <Phone className="w-4 h-4 mr-2" /> Talk to Us
                     </Button>
@@ -349,9 +349,9 @@ export default function AirbnbCleaning() {
                   Get My Airbnb Quote <ArrowRight className="w-5 h-5 ml-2" />
                 </Button>
               </Link>
-              <a href="tel:3348779513">
+              <a href="tel:+13346694824">
                 <Button size="lg" variant="outline" className="text-lg px-8 py-6">
-                  <Phone className="w-5 h-5 mr-2" /> (334) 877-9513
+                  <Phone className="w-5 h-5 mr-2" /> (334) 669-4824
                 </Button>
               </a>
             </div>

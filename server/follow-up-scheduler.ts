@@ -33,7 +33,7 @@ function buildWelcomeEmail(lead: LeadInfo): string {
           </ul>
         </div>
         <p style="color:#6b7280;font-size:14px;">Can't wait? Call or text us right now:</p>
-        <a href="tel:334-877-9513" style="display:inline-block;background:linear-gradient(135deg,#1e40af,#0ea5e9);color:white;padding:12px 24px;border-radius:8px;font-weight:700;font-size:16px;text-decoration:none;">
+        <a href="tel:334-669-4824" style="display:inline-block;background:linear-gradient(135deg,#1e40af,#0ea5e9);color:white;padding:12px 24px;border-radius:8px;font-weight:700;font-size:16px;text-decoration:none;">
           ${BUSINESS_PHONE}
         </a>
         <p style="color:#9ca3af;font-size:12px;margin-top:24px;">
@@ -62,7 +62,7 @@ function buildFollowUp24hEmail(lead: LeadInfo): string {
           <p style="margin:8px 0 0;color:#3b82f6;font-size:15px;">Save <strong>15% on your first cleaning</strong> when you book this week</p>
         </div>
         <p style="color:#6b7280;font-size:14px;">Ready to book? Reply to this email or call us:</p>
-        <a href="tel:334-877-9513" style="display:inline-block;background:linear-gradient(135deg,#059669,#0ea5e9);color:white;padding:12px 24px;border-radius:8px;font-weight:700;font-size:16px;text-decoration:none;margin-bottom:12px;">
+        <a href="tel:334-669-4824" style="display:inline-block;background:linear-gradient(135deg,#059669,#0ea5e9);color:white;padding:12px 24px;border-radius:8px;font-weight:700;font-size:16px;text-decoration:none;margin-bottom:12px;">
           ${BUSINESS_PHONE}
         </a>
         <br />
@@ -96,7 +96,7 @@ function buildFollowUp72hEmail(lead: LeadInfo): string {
           <p style="margin:6px 0 0;color:#78350f;font-size:14px;">Once they're gone, next availability may be 1-2 weeks out.</p>
         </div>
         <p style="color:#374151;font-size:15px;">If you're still interested, we'd love to make your home spotless. If your needs have changed, no worries at all — just let us know!</p>
-        <a href="tel:334-877-9513" style="display:inline-block;background:linear-gradient(135deg,#7c3aed,#1e40af);color:white;padding:12px 24px;border-radius:8px;font-weight:700;font-size:16px;text-decoration:none;margin-top:12px;">
+        <a href="tel:334-669-4824" style="display:inline-block;background:linear-gradient(135deg,#7c3aed,#1e40af);color:white;padding:12px 24px;border-radius:8px;font-weight:700;font-size:16px;text-decoration:none;margin-top:12px;">
           Book Now — ${BUSINESS_PHONE}
         </a>
         <p style="color:#9ca3af;font-size:12px;margin-top:24px;">

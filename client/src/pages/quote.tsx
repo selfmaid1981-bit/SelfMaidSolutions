@@ -547,12 +547,12 @@ export default function Quote() {
                                 Save My Quote
                               </Button>
                               <a
-                                href="tel:334-877-9513"
+                                href="tel:334-669-4824"
                                 className="w-full bg-primary text-primary-foreground px-6 py-3 rounded-lg font-semibold hover:bg-primary/90 transition-colors flex items-center justify-center"
                                 data-testid="quote-call-button"
                               >
                                 <Phone className="w-4 h-4 mr-2" />
-                                Call to Book: (334) 877-9513
+                                Call to Book: (334) 669-4824
                               </a>
                             </>
                           ) : showIncentive ? (
@@ -574,11 +574,11 @@ export default function Quote() {
                                 }
                               </Button>
                               <a
-                                href="tel:334-877-9513"
+                                href="tel:334-669-4824"
                                 className="w-full bg-primary text-primary-foreground px-4 py-2.5 rounded-lg font-medium hover:bg-primary/90 transition-colors flex items-center justify-center text-sm"
                               >
                                 <Phone className="w-4 h-4 mr-2" />
-                                Or call: (334) 877-9513
+                                Or call: (334) 669-4824
                               </a>
                             </div>
                           ) : (

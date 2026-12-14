@@ -66,7 +66,7 @@ export async function sendJobCompletionSms(
   customerName: string,
   serviceType: string
 ): Promise<boolean> {
-  const body = `Hi ${customerName}! Your ${serviceType} service with Self-Maid Cleaning Solutions is complete. We hope everything looks amazing!\n\nWe'd love your feedback — reply to this message or call us at (334) 877-9513.\n\nThank you for choosing Self-Maid!`;
+  const body = `Hi ${customerName}! Your ${serviceType} service with Self-Maid Cleaning Solutions is complete. We hope everything looks amazing!\n\nWe'd love your feedback — reply to this message or call us at (334) 669-4824.\n\nThank you for choosing Self-Maid!`;
 
   return sendSMS(formatPhoneNumber(customerPhone), body);
 }
@@ -78,7 +78,7 @@ export async function sendAppointmentReminderSms(
   scheduledDate: string,
   scheduledTime: string
 ): Promise<boolean> {
-  const body = `Hi ${customerName}! Reminder: Your ${serviceType} cleaning with Self-Maid is scheduled for ${scheduledDate} at ${scheduledTime}.\n\nNeed to reschedule? Call (334) 877-9513.\n\nSee you soon!`;
+  const body = `Hi ${customerName}! Reminder: Your ${serviceType} cleaning with Self-Maid is scheduled for ${scheduledDate} at ${scheduledTime}.\n\nNeed to reschedule? Call (334) 669-4824.\n\nSee you soon!`;
 
   return sendSMS(formatPhoneNumber(customerPhone), body);
 }

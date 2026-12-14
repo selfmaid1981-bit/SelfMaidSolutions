@@ -5,7 +5,7 @@
 Self-Maid Cleaning Solutions is a family-owned professional cleaning company serving Montgomery, Prattville, Selma, Homewood, Clanton, and surrounding communities in Central Alabama since 2009.
 
 ## Contact Information
-- Phone: (334) 877-9513
+- Phone: (334) 669-4824
 - Email: selfmaidclean@outlook.com
 - Website: https://selfmaidllc.com
 - Hours: Monday-Sunday, 7:00 AM - 8:00 PM
@@ -58,7 +58,7 @@ Q: What cleaning products do you use?
 A: We use professional-grade, eco-friendly products that are safe for families and pets.
 
 Q: How much does house cleaning cost in Montgomery?
-A: Residential cleaning starts at $80. Get an exact quote at selfmaidllc.com/quote or call (334) 877-9513.
+A: Residential cleaning starts at $80. Get an exact quote at selfmaidllc.com/quote or call (334) 669-4824.
 
 Q: Do you offer same-day cleaning?
 A: Yes, same-day service is available in most service areas, subject to availability.
@@ -70,7 +70,7 @@ Q: Do you bring your own supplies?
 A: Yes, we bring all cleaning supplies and equipment. We can also use your preferred products upon request.
 
 Q: How do I book a cleaning?
-A: Book online at selfmaidllc.com/booking, get a quote at selfmaidllc.com/quote, or call (334) 877-9513.
+A: Book online at selfmaidllc.com/booking, get a quote at selfmaidllc.com/quote, or call (334) 669-4824.
 
 ## Structured Data
 For JSON-LD structured data, visit: https://selfmaidllc.com (view source)

@@ -32,7 +32,7 @@ const EMAIL_TEMPLATES = {
           <h2 style="color: #92400e;">Special Offer This Month</h2>
           <p><strong>15% OFF your next cleaning!</strong> Book before the end of the month and mention this email.</p>
           <p style="text-align: center; margin-top: 20px;">
-            <a href="tel:3348779513" style="background-color: #0369a1; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; display: inline-block;">Call (334) 877-9513</a>
+            <a href="tel:+13346694824" style="background-color: #0369a1; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; display: inline-block;">Call (334) 669-4824</a>
           </p>
         </div>
 
@@ -40,7 +40,7 @@ const EMAIL_TEMPLATES = {
         <p>Best regards,<br>Self-Maid Cleaning Solutions</p>
         <p style="color: #64748b; font-size: 12px; margin-top: 30px;">
           Montgomery, Prattville & Selma, Alabama<br>
-          (334) 877-9513 | selfmaidclean@outlook.com
+          (334) 669-4824 | selfmaidclean@outlook.com
         </p>
       </div>
     `,
@@ -68,7 +68,7 @@ const EMAIL_TEMPLATES = {
           <p><strong>Book now and get 20% OFF</strong> your spring deep cleaning!</p>
           <p>Available for a limited time only.</p>
           <p style="text-align: center; margin-top: 20px;">
-            <a href="tel:3348779513" style="background-color: #16a34a; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; display: inline-block;">Schedule Now</a>
+            <a href="tel:+13346694824" style="background-color: #16a34a; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; display: inline-block;">Schedule Now</a>
           </p>
         </div>
 
@@ -76,7 +76,7 @@ const EMAIL_TEMPLATES = {
         <p>Best regards,<br>Self-Maid Cleaning Solutions</p>
         <p style="color: #64748b; font-size: 12px; margin-top: 30px;">
           Montgomery, Prattville & Selma, Alabama<br>
-          (334) 877-9513 | selfmaidclean@outlook.com
+          (334) 669-4824 | selfmaidclean@outlook.com
         </p>
       </div>
     `,
@@ -95,7 +95,7 @@ const EMAIL_TEMPLATES = {
           <p><strong>Get 25% OFF</strong> your next cleaning as our welcome back gift!</p>
           <p>We'd love to have you back and show you the same great service you remember.</p>
           <p style="text-align: center; margin-top: 20px;">
-            <a href="tel:3348779513" style="background-color: #0369a1; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; display: inline-block;">Book Your Cleaning</a>
+            <a href="tel:+13346694824" style="background-color: #0369a1; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; display: inline-block;">Book Your Cleaning</a>
           </p>
         </div>
 
@@ -110,7 +110,7 @@ const EMAIL_TEMPLATES = {
         <p>Best regards,<br>Self-Maid Cleaning Solutions</p>
         <p style="color: #64748b; font-size: 12px; margin-top: 30px;">
           Montgomery, Prattville & Selma, Alabama<br>
-          (334) 877-9513 | selfmaidclean@outlook.com
+          (334) 669-4824 | selfmaidclean@outlook.com
         </p>
       </div>
     `,
@@ -141,7 +141,7 @@ const EMAIL_TEMPLATES = {
           2. Have them mention your name when they call<br>
           3. After they book, you both get $20 off!</p>
           <p style="text-align: center; margin-top: 20px;">
-            <a href="tel:3348779513" style="background-color: #16a34a; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; display: inline-block;">Call (334) 877-9513</a>
+            <a href="tel:+13346694824" style="background-color: #16a34a; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; display: inline-block;">Call (334) 669-4824</a>
           </p>
         </div>
 
@@ -149,7 +149,7 @@ const EMAIL_TEMPLATES = {
         <p>Best regards,<br>Self-Maid Cleaning Solutions</p>
         <p style="color: #64748b; font-size: 12px; margin-top: 30px;">
           Montgomery, Prattville & Selma, Alabama<br>
-          (334) 877-9513 | selfmaidclean@outlook.com
+          (334) 669-4824 | selfmaidclean@outlook.com
         </p>
       </div>
     `,
@@ -186,7 +186,7 @@ const EMAIL_TEMPLATES = {
         <p>Best regards,<br>Self-Maid Cleaning Solutions</p>
         <p style="color: #64748b; font-size: 12px; margin-top: 30px;">
           Montgomery, Prattville & Selma, Alabama<br>
-          (334) 877-9513 | selfmaidclean@outlook.com
+          (334) 669-4824 | selfmaidclean@outlook.com
         </p>
       </div>
     `,

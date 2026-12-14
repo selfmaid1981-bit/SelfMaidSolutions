@@ -17,7 +17,7 @@
 ```
 Business Name: Self-Maid Cleaning Solutions, LLC
 Category (Primary): Cleaning Service
-Phone: (334) 877-9513
+Phone: (334) 669-4824
 Website: [Your Replit URL]
 Address: [Your Montgomery, AL address]
 Service Areas: Montgomery, Prattville, Selma, Millbrook, Wetumpka, Alabama
@@ -53,7 +53,7 @@ Hours: Monday-Sunday 7:00 AM - 7:00 PM (adjust to your actual hours)
 
 **Optimized Description:**
 ```
-Self-Maid Cleaning Solutions provides professional cleaning services in Montgomery, Prattville, and Selma, Alabama. We specialize in residential cleaning, commercial office cleaning, Airbnb turnover, move-in/out services, and deep cleaning. With 16 years of experience, our fully insured and background-checked team delivers spotless results using eco-friendly products. Serving the River Region with same-day availability and 100% satisfaction guarantee. Call (334) 877-9513 for a free quote!
+Self-Maid Cleaning Solutions provides professional cleaning services in Montgomery, Prattville, and Selma, Alabama. We specialize in residential cleaning, commercial office cleaning, Airbnb turnover, move-in/out services, and deep cleaning. With 16 years of experience, our fully insured and background-checked team delivers spotless results using eco-friendly products. Serving the River Region with same-day availability and 100% satisfaction guarantee. Call (334) 669-4824 for a free quote!
 ```
 
 **Keywords Included:**
@@ -136,7 +136,7 @@ Photo: Before/after spring cleaning
 #### **Event Post**
 ```
 Title: Same-Day Cleaning Available This Week
-Description: Need emergency cleaning? We're offering same-day service all week for residential and commercial clients in the Montgomery area. Call (334) 877-9513!
+Description: Need emergency cleaning? We're offering same-day service all week for residential and commercial clients in the Montgomery area. Call (334) 669-4824!
 CTA Button: Call Now
 ```
 
@@ -192,7 +192,7 @@ families find quality cleaning services.
 Thank you for supporting our local Alabama business!
 
 - The Self-Maid Team
-(334) 877-9513
+(334) 669-4824
 ```
 
 #### **Step 4: Response Templates**
@@ -210,14 +210,14 @@ forward to serving you again soon! - Self-Maid Team 🧹✨
 Thank you for your feedback, [Name]! We're glad you're happy with 
 our cleaning service in [location]. We're always looking to improve - 
 is there anything we could have done better? Please call us at 
-(334) 877-9513. - Self-Maid Team
+(334) 669-4824. - Self-Maid Team
 ```
 
 **Negative Review Response:**
 ```
 We sincerely apologize for not meeting your expectations, [Name]. 
 This isn't the level of service we strive for in Montgomery. We'd 
-like to make this right - please contact us at (334) 877-9513 so 
+like to make this right - please contact us at (334) 669-4824 so
 we can resolve this immediately. - Self-Maid Management
 ```
 
@@ -230,7 +230,7 @@ we can resolve this immediately. - Self-Maid Management
 ### Pre-Seed Your Q&A Section (Answer These Yourself!)
 
 **Q: Do you serve Montgomery, Prattville, and Selma?**
-A: Yes! Self-Maid Cleaning Solutions proudly serves Montgomery, Prattville, Selma, Millbrook, Wetumpka, and surrounding River Region communities. We offer same-day service in most areas. Call (334) 877-9513 to confirm availability in your neighborhood!
+A: Yes! Self-Maid Cleaning Solutions proudly serves Montgomery, Prattville, Selma, Millbrook, Wetumpka, and surrounding River Region communities. We offer same-day service in most areas. Call (334) 669-4824 to confirm availability in your neighborhood!
 
 **Q: What cleaning services do you offer?**
 A: We specialize in residential house cleaning, commercial office cleaning, Airbnb/vacation rental turnover, move-in/move-out cleaning, deep cleaning, apartment turnover, and student dorm cleaning. We customize our services to your specific needs!
@@ -239,7 +239,7 @@ A: We specialize in residential house cleaning, commercial office cleaning, Airb
 A: Absolutely! Self-Maid Cleaning Solutions is fully licensed, insured, and bonded. All our team members are background-checked for your peace of mind. We've been serving Alabama families and businesses for over 16 years.
 
 **Q: How much does cleaning cost?**
-A: Prices start at $45 for basic residential cleaning. Final cost depends on square footage, service type, and frequency. Use our instant quote calculator at [your website] or call (334) 877-9513 for a free personalized estimate!
+A: Prices start at $45 for basic residential cleaning. Final cost depends on square footage, service type, and frequency. Use our instant quote calculator at [your website] or call (334) 669-4824 for a free personalized estimate!
 
 **Q: Do I need to provide cleaning supplies?**
 A: No! We bring all professional-grade cleaning supplies and equipment. We use eco-friendly, non-toxic products safe for children and pets. If you have preferred products, we're happy to use those instead!
@@ -248,7 +248,7 @@ A: No! We bring all professional-grade cleaning supplies and equipment. We use e
 A: Yes! We offer flexible scheduling including evenings and weekends to accommodate your busy schedule. We work around YOUR availability.
 
 **Q: Do you offer same-day cleaning?**
-A: Yes! We offer same-day cleaning service in Montgomery and Prattville based on availability. Call (334) 877-9513 before noon for potential same-day scheduling.
+A: Yes! We offer same-day cleaning service in Montgomery and Prattville based on availability. Call (334) 669-4824 before noon for potential same-day scheduling.
 
 **Q: What makes you different from other cleaning companies?**
 A: 16 years of local experience, background-checked team, eco-friendly products, 100% satisfaction guarantee, same-day availability, and transparent pricing with no hidden fees. We're a family-owned Alabama business that treats your home like our own!

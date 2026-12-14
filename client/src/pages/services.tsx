@@ -200,7 +200,7 @@ export default function Services() {
     <>
       <SEOHead
         title="Cleaning Services Montgomery, Prattville, Selma, Homewood & Clanton AL | Self-Maid"
-        description="Professional cleaning services in Montgomery, Prattville, Selma, Homewood, and Clanton, AL. Transparent pricing for residential, commercial, Airbnb, move-in/out cleaning. Free quotes. Call (334) 877-9513."
+        description="Professional cleaning services in Montgomery, Prattville, Selma, Homewood, and Clanton, AL. Transparent pricing for residential, commercial, Airbnb, move-in/out cleaning. Free quotes. Call (334) 669-4824."
         keywords="cleaning services Montgomery AL, Prattville cleaning prices, Selma cleaning company, Homewood house cleaning, Clanton cleaning service, residential cleaning cost Montgomery, commercial cleaning Prattville, Airbnb cleaning rates Alabama, move out cleaning Montgomery pricing, move in cleaning cost Prattville, deep cleaning prices Montgomery, apartment cleaning rates Prattville AL, office cleaning cost Montgomery, house cleaning prices Alabama, maid service rates Montgomery, cleaning service cost Prattville, affordable cleaning Montgomery AL, same day cleaning rates Prattville, recurring cleaning discounts Montgomery, weekly cleaning service Prattville, bi-weekly cleaning Montgomery, monthly cleaning rates Alabama, vacation rental cleaning Montgomery, short term rental cleaning Prattville, student dorm cleaning Montgomery AL, post construction cleaning Prattville, spring cleaning rates Montgomery, apartment turnover cleaning Alabama, Selma maid service, Homewood office cleaning, Clanton residential cleaning, how much does house cleaning cost Montgomery, cleaning service pricing per square foot Prattville, hourly cleaning rates Alabama, flat rate cleaning Montgomery, per room cleaning prices Prattville, 3 bedroom house cleaning cost Montgomery, 2 bathroom cleaning price Alabama, kitchen cleaning rates Montgomery AL, move out cleaning deposit back Prattville, landlord cleaning services Montgomery, tenant move out cleaning Alabama, realtor cleaning service Prattville, open house cleaning Montgomery, staging cleaning service Alabama"
       />
       
@@ -332,7 +332,7 @@ export default function Services() {
                     What areas do you serve in Alabama?
                   </h3>
                   <p className="text-muted-foreground">
-                    We proudly serve Montgomery, Prattville, and surrounding areas in central Alabama. Our cleaning teams are familiar with local neighborhoods and can provide same-day or next-day service in most locations. Call us at (334) 877-9513 to confirm service availability in your specific area.
+                    We proudly serve Montgomery, Prattville, and surrounding areas in central Alabama. Our cleaning teams are familiar with local neighborhoods and can provide same-day or next-day service in most locations. Call us at (334) 669-4824 to confirm service availability in your specific area.
                   </p>
                 </CardContent>
               </Card>
@@ -365,7 +365,7 @@ export default function Services() {
                     How do I get a quote for my property in Montgomery or Prattville?
                   </h3>
                   <p className="text-muted-foreground">
-                    Getting a quote is easy! Use our online quote calculator for instant pricing based on your property size and service needs. You can also call us at (334) 877-9513 for a free phone estimate, or schedule an in-person assessment for larger commercial properties or special projects.
+                    Getting a quote is easy! Use our online quote calculator for instant pricing based on your property size and service needs. You can also call us at (334) 669-4824 for a free phone estimate, or schedule an in-person assessment for larger commercial properties or special projects.
                   </p>
                 </CardContent>
               </Card>
@@ -484,7 +484,7 @@ export default function Services() {
                     Millbrook, Wetumpka, Pike Road, and all communities in Autauga, Montgomery, Chilton, Dallas, and Jefferson counties.
                   </p>
                   <p className="text-sm text-muted-foreground">
-                    <strong>Call to confirm:</strong> (334) 877-9513
+                    <strong>Call to confirm:</strong> (334) 669-4824
                   </p>
                 </CardContent>
               </Card>
@@ -512,11 +512,11 @@ export default function Services() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a 
-                href="tel:334-877-9513" 
+                href="tel:334-669-4824"
                 className="bg-white text-primary px-8 py-4 rounded-lg text-lg font-semibold hover:bg-gray-50 transition-colors"
                 data-testid="services-cta-phone"
               >
-                Call (334) 877-9513
+                Call (334) 669-4824
               </a>
               <a 
                 href="/quote" 

@@ -26,7 +26,7 @@ This plan requires **1-2 hours per day** but costs **$0**. Every action below is
    - Service areas: Montgomery, Prattville, Selma, Millbrook, Wetumpka, Pike Road
    - Hours: When you're available
    - Website: [Your Replit site URL]
-   - Phone: (334) 877-9513
+   - Phone: (334) 669-4824
    - Email: selfmaidclean@outlook.com
 
 4. Write your business description:
@@ -34,7 +34,7 @@ This plan requires **1-2 hours per day** but costs **$0**. Every action below is
 Professional cleaning services in Montgomery and Prattville, Alabama. 
 Family-owned with 16 years of experience serving 500+ satisfied customers. 
 Residential, commercial, Airbnb turnover, move-in/out, and apartment cleaning. 
-Same-day service available. Call (334) 877-9513 for a free quote!
+Same-day service available. Call (334) 669-4824 for a free quote!
 ```
 
 **Expected Result:** Complete profile = Better Google rankings starting Day 3
@@ -109,7 +109,7 @@ Services:
 ✓ Apartment make-ready
 ✓ Commercial cleaning
 
-Call/text: (334) 877-9513
+Call/text: (334) 669-4824
 Website: [Your URL]
 
 Licensed, insured, and family-owned. Let us help you get your time back!
@@ -142,7 +142,7 @@ What we do:
 
 First-time customers: 15% OFF this weekend only!
 
-Book now: (334) 877-9513
+Book now: (334) 669-4824
 Or visit: [Your Website]
 
 #MontgomeryAL #PrattvilleAL #CleaningService #WeekendCleaning
@@ -173,7 +173,7 @@ Perfect for:
 • Spring cleaning
 • Monthly maintenance
 
-Call/Text: (334) 877-9513
+Call/Text: (334) 669-4824
 selfmaidclean@outlook.com
 
 Licensed & Insured
@@ -271,7 +271,7 @@ Can we schedule a walkthrough to show you our quality?
 Best regards,
 [Your Name]
 Self-Maid Cleaning Solutions
-(334) 877-9513
+(334) 669-4824
 selfmaidclean@outlook.com
 [Your Website]
 ```
@@ -289,7 +289,7 @@ selfmaidclean@outlook.com
 ```
 🧽 Professional Cleaning | Montgomery & Prattville, AL
 ✨ 16 Years Experience | 500+ Happy Customers
-📞 (334) 877-9513
+📞 (334) 669-4824
 👇 Book online or call for FREE quote
 [Link to your website]
 ```
@@ -386,7 +386,7 @@ how we could support your business?
 
 Best,
 [Your Name]
-(334) 877-9513
+(334) 669-4824
 ```
 
 **Expected Result:** 2-3 agents interested = 5-10 jobs/month
@@ -413,7 +413,7 @@ What's included:
 
 Available Saturday & Sunday in Montgomery/Prattville
 
-Call now: (334) 877-9513
+Call now: (334) 669-4824
 Book online: [Your Website]
 
 Offer ends Sunday 11/3!
@@ -453,7 +453,7 @@ references from other hosts we work with.
 Best,
 [Your Name]
 Self-Maid Cleaning Solutions
-(334) 877-9513
+(334) 669-4824
 ```
 
 **Expected Result:** 2-3 Airbnb hosts = 20-40 turnovers/month
@@ -556,7 +556,7 @@ Perfect every time!" - Mike T.
 deposit back!" - Jessica L.
 
 Book your cleaning today!
-(334) 877-9513
+(334) 669-4824
 [Your Website]
 ```
 
