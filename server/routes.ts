@@ -217,47 +217,47 @@ ${urls}
   const serviceAreaMeta: Record<string, { title: string; description: string; canonical: string }> = {
     "montgomery-al": {
       title: "Cleaning Services Montgomery AL | House Cleaning & Maid Service | Self-Maid",
-      description: "Top-rated cleaning services in Montgomery, Alabama. Residential, commercial, Airbnb, move-in/out cleaning. Serving Montgomery County since 2009. Insured & bonded. Call (334) 877-9513.",
+      description: "Top-rated cleaning services in Montgomery, Alabama. Residential, commercial, Airbnb, move-in/out cleaning. Serving Montgomery County since 2009. Insured & bonded. Call (334) 669-4824.",
       canonical: "https://selfmaidllc.com/services/montgomery-al"
     },
     "prattville-al": {
       title: "Cleaning Services Prattville AL | House Cleaning & Maid Service | Self-Maid",
-      description: "Professional cleaning services in Prattville, Alabama. Residential, commercial, Airbnb cleaning. Serving Autauga County since 2009. Insured & bonded. Call (334) 877-9513.",
+      description: "Professional cleaning services in Prattville, Alabama. Residential, commercial, Airbnb cleaning. Serving Autauga County since 2009. Insured & bonded. Call (334) 669-4824.",
       canonical: "https://selfmaidllc.com/services/prattville-al"
     },
     "millbrook-al": {
       title: "Cleaning Services Millbrook AL | House Cleaning & Maid Service | Self-Maid",
-      description: "Professional cleaning services in Millbrook, Alabama. Residential, commercial cleaning. Serving Elmore County since 2009. Fully insured. Call (334) 877-9513.",
+      description: "Professional cleaning services in Millbrook, Alabama. Residential, commercial cleaning. Serving Elmore County since 2009. Fully insured. Call (334) 669-4824.",
       canonical: "https://selfmaidllc.com/services/millbrook-al"
     },
     "wetumpka-al": {
       title: "Cleaning Services Wetumpka AL | House Cleaning & Maid Service | Self-Maid",
-      description: "Professional cleaning services in Wetumpka, Alabama. Residential, commercial cleaning. Serving Elmore County since 2009. Fully insured. Call (334) 877-9513.",
+      description: "Professional cleaning services in Wetumpka, Alabama. Residential, commercial cleaning. Serving Elmore County since 2009. Fully insured. Call (334) 669-4824.",
       canonical: "https://selfmaidllc.com/services/wetumpka-al"
     },
     "selma-al": {
       title: "Cleaning Services Selma AL | House Cleaning & Maid Service | Self-Maid",
-      description: "Professional cleaning services in Selma, Alabama. Residential, commercial, move-in/out cleaning. Serving Dallas County since 2009. Fully insured. Call (334) 877-9513.",
+      description: "Professional cleaning services in Selma, Alabama. Residential, commercial, move-in/out cleaning. Serving Dallas County since 2009. Fully insured. Call (334) 669-4824.",
       canonical: "https://selfmaidllc.com/services/selma-al"
     },
     "homewood-al": {
       title: "Cleaning Services Homewood AL | House Cleaning & Maid Service | Self-Maid",
-      description: "Professional cleaning services in Homewood, Alabama. Residential, commercial cleaning. Serving Jefferson County since 2009. Fully insured. Call (334) 877-9513.",
+      description: "Professional cleaning services in Homewood, Alabama. Residential, commercial cleaning. Serving Jefferson County since 2009. Fully insured. Call (334) 669-4824.",
       canonical: "https://selfmaidllc.com/services/homewood-al"
     },
     "clanton-al": {
       title: "Cleaning Services Clanton AL | House Cleaning & Maid Service | Self-Maid",
-      description: "Professional cleaning services in Clanton, Alabama. Residential, commercial cleaning. Serving Chilton County since 2009. Fully insured. Call (334) 877-9513.",
+      description: "Professional cleaning services in Clanton, Alabama. Residential, commercial cleaning. Serving Chilton County since 2009. Fully insured. Call (334) 669-4824.",
       canonical: "https://selfmaidllc.com/services/clanton-al"
     },
     "pike-road-al": {
       title: "Cleaning Services Pike Road AL | House Cleaning & Maid Service | Self-Maid",
-      description: "Professional cleaning services in Pike Road, Alabama. Residential cleaning for premium homes. Serving Montgomery County since 2009. Call (334) 877-9513.",
+      description: "Professional cleaning services in Pike Road, Alabama. Residential cleaning for premium homes. Serving Montgomery County since 2009. Call (334) 669-4824.",
       canonical: "https://selfmaidllc.com/services/pike-road-al"
     },
     "alabaster-al": {
       title: "Cleaning Services Alabaster AL | House Cleaning & Maid Service | Self-Maid",
-      description: "Professional cleaning services in Alabaster, Alabama. Residential, commercial cleaning. Serving Shelby County since 2009. Fully insured. Call (334) 877-9513.",
+      description: "Professional cleaning services in Alabaster, Alabama. Residential, commercial cleaning. Serving Shelby County since 2009. Fully insured. Call (334) 669-4824.",
       canonical: "https://selfmaidllc.com/services/alabaster-al"
     }
   };
@@ -276,7 +276,7 @@ ${urls}
     },
     "/booking": {
       title: "Book Cleaning Service Online | Self-Maid Cleaning Solutions",
-      description: "Book your professional cleaning service online. Easy scheduling, flexible payment options. Serving Montgomery, Prattville & Central Alabama. Call (334) 877-9513.",
+      description: "Book your professional cleaning service online. Easy scheduling, flexible payment options. Serving Montgomery, Prattville & Central Alabama. Call (334) 669-4824.",
       canonical: "https://selfmaidllc.com/booking"
     },
     "/about": {
@@ -286,7 +286,7 @@ ${urls}
     },
     "/faq": {
       title: "FAQ | Cleaning Services Questions | Self-Maid Cleaning Solutions",
-      description: "Common questions about Self-Maid cleaning services: pricing, scheduling, what's included, areas served. Montgomery, Prattville & Central Alabama. Call (334) 877-9513.",
+      description: "Common questions about Self-Maid cleaning services: pricing, scheduling, what's included, areas served. Montgomery, Prattville & Central Alabama. Call (334) 669-4824.",
       canonical: "https://selfmaidllc.com/faq"
     },
     "/blog": {
@@ -296,7 +296,7 @@ ${urls}
     },
     "/airbnb-cleaning": {
       title: "Airbnb Cleaning Service Montgomery AL | Same-Day Turnover | Self-Maid",
-      description: "Professional Airbnb and vacation rental cleaning in Montgomery, Prattville & Central Alabama. Same-day turnovers, 5-star ready, inspection reports. Starting at $65. Call (334) 877-9513.",
+      description: "Professional Airbnb and vacation rental cleaning in Montgomery, Prattville & Central Alabama. Same-day turnovers, 5-star ready, inspection reports. Starting at $65. Call (334) 669-4824.",
       canonical: "https://selfmaidllc.com/airbnb-cleaning"
     },
     "/get-started": {
@@ -335,7 +335,7 @@ ${urls}
       if (svc && cityName) {
         meta = {
           title: `${svc.title} ${cityName} | Maid Service | Self-Maid`,
-          description: `${svc.description} in ${cityName}. Licensed, insured, 16 years experience. Starting prices from $65. Call (334) 877-9513 for a free quote.`,
+          description: `${svc.description} in ${cityName}. Licensed, insured, 16 years experience. Starting prices from $65. Call (334) 669-4824 for a free quote.`,
           canonical: `https://selfmaidllc.com${url}`
         };
       }
@@ -798,7 +798,7 @@ Host: https://selfmaidllc.com`;
             ${quoteInfo}
             <p><strong>Important:</strong> This booking request must be approved by Self-Maid. We will contact you within 24 hours to confirm availability and discuss any final details. Booking is not guaranteed until we confirm with you directly.</p>
             <p><strong>Next Steps:</strong> We'll contact you within 24 hours to confirm your booking and discuss payment options.</p>
-            <p>Questions? Call us at (334) 877-9513 or reply to this email.</p>
+            <p>Questions? Call us at (334) 669-4824 or reply to this email.</p>
             <p>Thank you for choosing Self-Maid Cleaning!</p>
           `,
         });
@@ -928,7 +928,7 @@ Host: https://selfmaidllc.com`;
           <p><em>This is an estimate. Final price may vary based on specific conditions.</em></p>
           <hr />
           <h4>Ready to Book?</h4>
-          <p>Call us at <strong>(334) 877-9513</strong> or reply to this email to schedule your cleaning service!</p>
+          <p>Call us at <strong>(334) 669-4824</strong> or reply to this email to schedule your cleaning service!</p>
           <p>We look forward to making your world shine!</p>
           <p>- The Self-Maid Cleaning Team</p>
         `,
@@ -950,7 +950,7 @@ Host: https://selfmaidllc.com`;
           This is an estimate. Final price may vary based on specific conditions.
           
           Ready to Book?
-          Call us at (334) 877-9513 or reply to this email to schedule your cleaning service!
+          Call us at (334) 669-4824 or reply to this email to schedule your cleaning service!
           
           We look forward to making your world shine!
           - The Self-Maid Cleaning Team

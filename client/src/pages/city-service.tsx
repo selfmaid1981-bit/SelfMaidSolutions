@@ -326,7 +326,7 @@ export default function CityServicePage() {
       "provider": {
         "@type": "LocalBusiness",
         "name": "Self-Maid Cleaning Solutions",
-        "telephone": "+1-334-877-9513",
+        "telephone": "+1-334-669-4824",
         "email": "selfmaidclean@outlook.com",
         "url": "https://selfmaidllc.com",
         "priceRange": "$65-$400",
@@ -366,7 +366,7 @@ export default function CityServicePage() {
     <div className="min-h-screen bg-white dark:bg-gray-900">
       <SEOHead
         title={`${service.name} ${city.name} AL | Professional ${service.shortName} | Self-Maid`}
-        description={`Top-rated ${service.name.toLowerCase()} in ${city.name}, Alabama. Starting at ${service.startingPrice}. Insured, bonded & background-checked. Serving ${city.county} since 2009. Call (334) 877-9513.`}
+        description={`Top-rated ${service.name.toLowerCase()} in ${city.name}, Alabama. Starting at ${service.startingPrice}. Insured, bonded & background-checked. Serving ${city.county} since 2009. Call (334) 669-4824.`}
         keywords={`${service.name.toLowerCase()} ${city.name} AL, ${service.shortName.toLowerCase()} ${city.name}, ${service.shortName.toLowerCase()} ${city.name} Alabama, professional ${service.shortName.toLowerCase()} ${city.name}, best ${service.shortName.toLowerCase()} ${city.name} AL, affordable ${service.shortName.toLowerCase()} near me, ${city.neighborhoods.slice(0, 4).join(", ")} cleaning`}
         canonical={`https://selfmaidllc.com/${match.slug}`}
         structuredData={structuredData}
@@ -393,9 +393,9 @@ export default function CityServicePage() {
                 Get Instant Quote <ArrowRight className="w-5 h-5 ml-2" />
               </Button>
             </Link>
-            <a href="tel:3348779513">
+            <a href="tel:+13346694824">
               <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10 text-lg px-8 py-6">
-                <Phone className="w-5 h-5 mr-2" /> (334) 877-9513
+                <Phone className="w-5 h-5 mr-2" /> (334) 669-4824
               </Button>
             </a>
           </div>

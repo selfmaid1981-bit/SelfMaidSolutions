@@ -38,7 +38,7 @@ This document outlines a comprehensive strategy to maximize visibility and traff
 2. Complete 100% of profile information:
    - Business name: Self-Maid Cleaning Solutions
    - Category: Cleaning Service
-   - Phone: (334) 877-9513
+   - Phone: (334) 669-4824
    - Email: selfmaidclean@outlook.com
    - Service areas: Montgomery, Prattville, Millbrook, Wetumpka, Pike Road
    - Hours: Add your operating hours
@@ -92,7 +92,7 @@ This document outlines a comprehensive strategy to maximize visibility and traff
 - Use EXACT same business information everywhere (NAP consistency)
 - Name: Self-Maid Cleaning Solutions
 - Address: Montgomery & Prattville, AL (or your specific address)
-- Phone: (334) 877-9513
+- Phone: (334) 669-4824
 
 ### 3. Content Marketing for Backlinks
 

@@ -144,7 +144,7 @@ export function QuickBookingForm() {
                       <FormControl>
                         <Input 
                           type="tel" 
-                          placeholder="(334) 877-9513" 
+                          placeholder="(334) 669-4824"
                           {...field} 
                           data-testid="quick-booking-phone"
                         />

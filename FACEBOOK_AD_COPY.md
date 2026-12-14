@@ -24,7 +24,7 @@ Serving Montgomery & Prattville families since 2009.
 
 👉 Get your FREE quote today!
 
-📞 (334) 877-9513
+📞 (334) 669-4824
 ```
 
 **Image**: Before/after kitchen photos side by side
@@ -54,7 +54,7 @@ Too busy to scrub? We've got you covered.
 
 Montgomery & Prattville's trusted cleaning service since 2009.
 
-Book online or call: (334) 877-9513
+Book online or call: (334) 669-4824
 
 $20 OFF your first cleaning! 🎁
 ```
@@ -85,7 +85,7 @@ Let us handle it while you handle what matters.
 
 Get your weekends back!
 
-Call (334) 877-9513 for a FREE quote
+Call (334) 669-4824 for a FREE quote
 
 Serving Montgomery & Prattville families
 ```
@@ -119,7 +119,7 @@ Then you can enjoy your sparkling home!
 
 Same-day cleaning available in Montgomery & Prattville
 
-📞 (334) 877-9513
+📞 (334) 669-4824
 
 Because your time is valuable ❤️
 ```
@@ -147,7 +147,7 @@ We understand the short-term rental game.
 
 Fast. Reliable. Thorough.
 
-Montgomery & Prattville turnover cleaning: (334) 877-9513
+Montgomery & Prattville turnover cleaning: (334) 669-4824
 
 Starting at $95 per turnover
 ```
@@ -180,7 +180,7 @@ We clean:
 
 Deposit-back guarantee!
 
-📞 (334) 877-9513
+📞 (334) 669-4824
 
 Montgomery & Prattville move-out specialists
 Starting at $180
@@ -214,7 +214,7 @@ Professional house cleaning in Montgomery & Prattville
 ✨ Same-day service available
 ✨ 500+ happy customers
 
-Book today: (334) 877-9513
+Book today: (334) 669-4824
 
 *New customers only. Mention this ad!*
 ```
@@ -239,7 +239,7 @@ We specialize in pre-holiday emergencies!
 Same-day service available
 Montgomery & Prattville
 
-Call NOW: (334) 877-9513
+Call NOW: (334) 669-4824
 
 Make the holidays sparkle ✨
 ```
@@ -267,7 +267,7 @@ We clean Montgomery & Prattville businesses:
 
 Professional cleaning for professional businesses.
 
-FREE quote: (334) 877-9513
+FREE quote: (334) 669-4824
 
 Starting at $150
 ```
@@ -290,7 +290,7 @@ VISUAL                           | AUDIO/TEXT
 Messy kitchen                    | "Ugh. Who has time for this?"
 Fade to sparkling clean kitchen  | "We do!"
 Logo appears                     | "Self-Maid Cleaning"
-Phone number                     | "(334) 877-9513"
+Phone number                     | "(334) 669-4824"
 ```
 
 **Call-to-Action**: "Get Your Free Quote"
@@ -421,7 +421,7 @@ We'd love to clean for you!
 ✨ $30 OFF if you book this week
 
 Montgomery & Prattville
-(334) 877-9513
+(334) 669-4824
 
 Offer expires [date]!
 ```

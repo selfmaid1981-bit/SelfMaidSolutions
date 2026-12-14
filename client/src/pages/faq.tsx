@@ -25,7 +25,7 @@ const faqs = [
   },
   {
     question: "How do I schedule a cleaning service?",
-    answer: "Scheduling is easy! You can book online through our website, call us at (334) 877-9513, or fill out our contact form. We offer flexible scheduling including evenings and weekends to work around your busy schedule."
+    answer: "Scheduling is easy! You can book online through our website, call us at (334) 669-4824, or fill out our contact form. We offer flexible scheduling including evenings and weekends to work around your busy schedule."
   },
   {
     question: "What should I do to prepare for a cleaning service?",
@@ -145,12 +145,12 @@ export default function FAQ() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a 
-                href="tel:334-877-9513" 
+                href="tel:334-669-4824"
                 className="bg-[#C6A969] hover:bg-[#B8985A] text-[#1F2A37] px-6 py-3 rounded-lg font-bold transition-colors inline-flex items-center justify-center shadow-lg"
                 data-testid="faq-cta-phone"
               >
                 <Phone className="w-5 h-5 mr-2" />
-                Call (334) 877-9513
+                Call (334) 669-4824
               </a>
               <a 
                 href="/#contact" 

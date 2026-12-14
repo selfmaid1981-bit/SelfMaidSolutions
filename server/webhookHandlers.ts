@@ -66,7 +66,7 @@ export class WebhookHandlers {
             <li><strong>Amount:</strong> $${booking.amount}.00</li>
           </ul>
           <p>We'll contact you 24 hours before your appointment to confirm the details.</p>
-          <p>Questions? Call us at (334) 877-9513</p>
+          <p>Questions? Call us at (334) 669-4824</p>
           <p>Thank you for choosing Self-Maid Cleaning!</p>
         `,
       });

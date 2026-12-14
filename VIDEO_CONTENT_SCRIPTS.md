@@ -23,7 +23,7 @@
 
 [End screen]
 "Professional cleaning in Montgomery & Prattville
-📞 (334) 877-9513
+📞 (334) 669-4824
 Get quote: [Website]"
 ```
 
@@ -56,7 +56,7 @@ Get quote: [Website]"
 
 [On-screen text]: "Pro tip from 16 years of cleaning Montgomery homes!"
 
-[End screen]: "Want us to do it for you? (334) 877-9513"
+[End screen]: "Want us to do it for you? (334) 669-4824"
 ```
 
 **Music:** Trending satisfying sound
@@ -94,7 +94,7 @@ Get quote: [Website]"
 
 [End screen]
 "Want this for YOUR home?
-📞 (334) 877-9513
+📞 (334) 669-4824
 Montgomery & Prattville"
 ```
 
@@ -131,7 +131,7 @@ That's dinner for two!"
 [Show sparkling clean home]
 
 "Give yourself the gift of time
-📞 (334) 877-9513
+📞 (334) 669-4824
 Serving Montgomery & Prattville"
 ```
 
@@ -163,7 +163,7 @@ Pick up first, THEN vacuum"
 
 [End screen]
 "Want it done right? Call the pros!
-(334) 877-9513"
+(334) 669-4824"
 ```
 
 **Music:** Quick, informational beat
@@ -188,7 +188,7 @@ Pick up first, THEN vacuum"
 7:00 - Alabama-Specific Tips
 8:30 - Call to Action
 
-📞 Don't have time? We can help! Call (334) 877-9513 or visit [website]
+📞 Don't have time? We can help! Call (334) 669-4824 or visit [website]
 
 #Montgomery #ProfessionalCleaning #DeepClean #HomeCleaning"
 
@@ -197,7 +197,7 @@ Pick up first, THEN vacuum"
 [INTRO - 0:00-1:00]
 "Hey everyone! I'm [Name] from Self-Maid Cleaning Solutions here in Montgomery, Alabama. Over the past 16 years, we've deep cleaned over 5,000 local homes, and today I'm going to show you exactly how we do it.
 
-If you're in Montgomery or Prattville and don't want to tackle this yourself, call us at (334) 877-9513 - but if you're ready to roll up your sleeves, let's get started!
+If you're in Montgomery or Prattville and don't want to tackle this yourself, call us at (334) 669-4824 - but if you're ready to roll up your sleeves, let's get started!
 
 [Show supplies]
 Here's everything you'll need..."
@@ -257,7 +257,7 @@ These are things we deal with every day serving Montgomery and Prattville..."
 
 Realistically, this takes most people 8-12 hours. Our team can do it in 4-6 hours with better results.
 
-If you'd rather spend your weekend enjoying Alabama's beautiful weather instead of scrubbing, give us a call at (334) 877-9513 or check out our instant quote tool at [website].
+If you'd rather spend your weekend enjoying Alabama's beautiful weather instead of scrubbing, give us a call at (334) 669-4824 or check out our instant quote tool at [website].
 
 We serve Montgomery, Prattville, Millbrook, and the entire River Region.
 
@@ -279,7 +279,7 @@ Subscribe button + Suggested videos + Contact info
 🏠 FREE CHECKLIST DOWNLOAD: [Link]
 
 📞 Need turnover cleaning? Same-day available!
-Call (334) 877-9513 | [Website]
+Call (334) 669-4824 | [Website]
 
 #Airbnb #STR #PrattvilleAL #ShortTermRental #CleaningBusiness"
 
@@ -290,7 +290,7 @@ Call (334) 877-9513 | [Website]
 
 We clean 50+ Airbnb properties every month in Prattville and Montgomery, and our hosts have an average 4.9-star cleanliness rating.
 
-I'm going to show you our exact checklist - and if you don't have time to do this between guests, call us at (334) 877-9513.
+I'm going to show you our exact checklist - and if you don't have time to do this between guests, call us at (334) 669-4824.
 
 Let's walk through this Prattville property..."
 
@@ -305,7 +305,7 @@ Let's walk through this Prattville property..."
 
 [CLOSE]
 "Want us to handle your turnovers? We offer same-day service!
-Call (334) 877-9513 or visit [website]"
+Call (334) 669-4824 or visit [website]"
 ```
 
 ---
@@ -387,7 +387,7 @@ Call (334) 877-9513 or visit [website]"
 
 **Description:**
 ✅ First 2 lines include keywords + CTA
-✅ Include phone number: (334) 877-9513
+✅ Include phone number: (334) 669-4824
 ✅ Include website link
 ✅ Add timestamps (YouTube)
 ✅ Include location keywords: Montgomery, Prattville, Alabama
@@ -415,7 +415,7 @@ Call (334) 877-9513 or visit [website]"
 ✅ Subscribe button
 ✅ Suggested videos
 ✅ Contact info overlay
-✅ CTA: "Call (334) 877-9513"
+✅ CTA: "Call (334) 669-4824"
 
 ---
 

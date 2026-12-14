@@ -117,7 +117,7 @@ export async function generateOutreachEmail(params: {
   if (!jsonMatch) {
     return {
       subject: `Professional Cleaning Services for ${params.businessName}`,
-      body: `Hi,\n\nI'm reaching out from Self-Maid Cleaning Solutions. We provide professional ${params.serviceOffered} services in ${params.city} and would love to discuss how we can help ${params.businessName}.\n\nWould you have time for a quick call this week?\n\nBest,\nSelf-Maid Cleaning Solutions\n(334) 877-9513`,
+      body: `Hi,\n\nI'm reaching out from Self-Maid Cleaning Solutions. We provide professional ${params.serviceOffered} services in ${params.city} and would love to discuss how we can help ${params.businessName}.\n\nWould you have time for a quick call this week?\n\nBest,\nSelf-Maid Cleaning Solutions\n(334) 669-4824`,
     };
   }
 

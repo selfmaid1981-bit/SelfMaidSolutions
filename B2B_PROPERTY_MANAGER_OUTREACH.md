@@ -102,7 +102,7 @@ Would a 10-minute call this week make sense to see if we could help with your pr
 
 Best,
 [Your Name]
-(334) 877-9513
+(334) 669-4824
 ```
 
 **Message 2 (Day 3 - If No Response):**
@@ -134,7 +134,7 @@ No strings attached—just want to show you the quality and speed we bring.
 Interested? Just reply with the property address and we'll schedule it.
 
 [Your Name]
-(334) 877-9513
+(334) 669-4824
 ```
 
 ---
@@ -182,7 +182,7 @@ Best regards,
 
 [Your Name]
 Owner, Self-Maid Cleaning Solutions
-📞 (334) 877-9513
+📞 (334) 669-4824
 📧 selfmaidclean@outlook.com
 🌐 [Website]
 
@@ -225,7 +225,7 @@ Best,
 
 [Your Name]
 Self-Maid Cleaning Solutions
-(334) 877-9513
+(334) 669-4824
 selfmaidclean@outlook.com
 ```
 
@@ -266,7 +266,7 @@ Are you open to a brief call this week to discuss?
 Best regards,
 
 [Your Name]
-(334) 877-9513
+(334) 669-4824
 selfmaidclean@outlook.com
 ```
 
@@ -309,7 +309,7 @@ Open for a quick call this week?
 
 [Your Name]
 Self-Maid Cleaning Solutions
-(334) 877-9513
+(334) 669-4824
 selfmaidclean@outlook.com
 [Website]
 ```
@@ -526,7 +526,7 @@ Self-Maid Cleaning Solutions has served Montgomery, Prattville, and the River Re
 **Contact Information:**
 
 **Self-Maid Cleaning Solutions**
-📞 Phone: (334) 877-9513
+📞 Phone: (334) 669-4824
 📧 Email: selfmaidclean@outlook.com
 🌐 Website: [Your Website]
 
@@ -539,7 +539,7 @@ Sunday: By appointment
 
 **Ready to Get Started?**
 
-Call (334) 877-9513 or email selfmaidclean@outlook.com to schedule your FREE trial turnover.
+Call (334) 669-4824 or email selfmaidclean@outlook.com to schedule your FREE trial turnover.
 
 *Licensed, Insured & Bonded | Serving the River Region Since [Year]*
 

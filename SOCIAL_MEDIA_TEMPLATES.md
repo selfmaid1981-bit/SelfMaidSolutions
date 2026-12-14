@@ -12,7 +12,7 @@ Look at this kitchen transformation! From grimy to gleaming in just 2 hours.
 
 We serve Montgomery, Prattville, and Selma with the same attention to detail every single time.
 
-📞 Call (334) 877-9513 for your free quote
+📞 Call (334) 669-4824 for your free quote
 💻 Book online: [your website]
 
 #MontgomeryAL #PrattvilleAL #CleaningServices #BeforeAndAfter #ProfessionalCleaning #SelfMaidCleaning
@@ -28,7 +28,7 @@ Swipe to see the difference professional cleaning makes!
 
 Same-day service available!
 
-Call (334) 877-9513 or book at [website]
+Call (334) 669-4824 or book at [website]
 
 #MontgomeryCleaning #BathroomCleaning #DeepCleaning #AlabamaSmallBusiness #LocalBusiness
 ```
@@ -47,7 +47,7 @@ Mix equal parts white vinegar + water in a spray bottle. Spray, let sit 5 minute
 
 For tough stains, we've got the heavy-duty tools 😉
 
-Need help? We're just a call away: (334) 877-9513
+Need help? We're just a call away: (334) 669-4824
 
 #CleaningTips #MontgomeryAL #HomeCleaning #CleaningHacks
 ```
@@ -62,7 +62,7 @@ Put doormats at EVERY entrance (inside AND outside). They trap 80% of dirt befor
 
 We clean floors in Montgomery & Prattville homes every day - trust us, this works!
 
-📞 (334) 877-9513 for professional floor cleaning
+📞 (334) 669-4824 for professional floor cleaning
 
 #CleaningTips #HomeHacks #MontgomeryHomes #PrattvilleCleaning
 ```
@@ -76,7 +76,7 @@ Microwave dirty? Heat a bowl of water + lemon slices for 3 minutes. The steam lo
 Too busy for cleaning tricks? Let us handle it!
 
 Same-day cleaning available in Montgomery & Prattville
-Call: (334) 877-9513
+Call: (334) 669-4824
 
 #CleaningTips #KitchenCleaning #MontgomeryAL #TimeSaver
 ```
@@ -100,7 +100,7 @@ Perfect timing to get your home fresh for spring.
 
 Montgomery • Prattville • Selma
 
-Call (334) 877-9513 or book online: [website]
+Call (334) 669-4824 or book online: [website]
 
 *New customers only. Mention this post!*
 
@@ -120,7 +120,7 @@ Refer a friend and BOTH of you get $20 off!
 
 Unlimited referrals = unlimited savings!
 
-Call (334) 877-9513 to refer friends today
+Call (334) 669-4824 to refer friends today
 
 #ReferralBonus #MontgomeryAL #SupportLocal #CleaningServices
 ```
@@ -139,7 +139,7 @@ Let us handle the cleaning while you enjoy summer!
 
 Pool parties, BBQs, lake trips - we'll keep your home spotless so you can make memories.
 
-Book your summer cleaning: (334) 877-9513
+Book your summer cleaning: (334) 669-4824
 
 #SummerCleaning #MontgomeryAL #PrattvilleCleaning #FamilyTime
 ```
@@ -154,7 +154,7 @@ We clean Montgomery & Prattville homes so you can focus on what matters.
 
 One less thing on your to-do list!
 
-Call (334) 877-9513 for weekly, bi-weekly, or monthly service
+Call (334) 669-4824 for weekly, bi-weekly, or monthly service
 
 #FallCleaning #BackToSchool #MontgomeryMoms #PrattvilleFamilies
 ```
@@ -169,7 +169,7 @@ Last-minute cleaning emergencies are our specialty!
 
 Same-day service available in Montgomery & Prattville
 
-Make your home guest-ready: (334) 877-9513
+Make your home guest-ready: (334) 669-4824
 
 #HolidayCleaning #MontgomeryAL #ThanksgivingCleaning #ChristmasCleaning
 ```
@@ -188,7 +188,7 @@ Make your home guest-ready: (334) 877-9513
 We're honored to serve amazing families across Alabama!
 
 Ready to experience the difference?
-📞 (334) 877-9513
+📞 (334) 669-4824
 💻 [website]
 
 #CustomerReview #MontgomeryCleaning #5Stars #HappyCustomers #LocalBusiness
@@ -210,7 +210,7 @@ Same-day turnover cleaning in Montgomery & Prattville!
 
 Never lose a booking due to cleaning delays again!
 
-Call (334) 877-9513 for host pricing
+Call (334) 669-4824 for host pricing
 
 #AirbnbHost #VacationRental #MontgomeryAL #TurnoverCleaning #ShortTermRental
 ```
@@ -232,7 +232,7 @@ We clean Montgomery & Prattville businesses:
 
 Professional cleaning for professional businesses.
 
-Get your free quote: (334) 877-9513
+Get your free quote: (334) 669-4824
 
 #CommercialCleaning #OfficeCleaning #MontgomeryBusiness #PrattvilleAL
 ```
@@ -266,7 +266,7 @@ D) Kitchen
 
 Comment below! 👇
 
-(Psst... we love doing all of them! Call (334) 877-9513)
+(Psst... we love doing all of them! Call (334) 669-4824)
 
 #MontgomeryAL #CleaningServices
 ```
@@ -289,7 +289,7 @@ If anyone needs help with:
 
 I'd love to help! 
 
-Call (334) 877-9513 or DM me for a free quote.
+Call (334) 669-4824 or DM me for a free quote.
 
 Fully insured & background checked. Same-day service available!
 ```

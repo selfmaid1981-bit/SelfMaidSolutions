@@ -40,7 +40,7 @@ function BusinessCard() {
           <div className="space-y-2 text-gray-700">
             <div className="flex items-center gap-2">
               <Phone className="w-4 h-4 text-emerald-600" />
-              <span className="font-semibold">(334) 877-9513</span>
+              <span className="font-semibold">(334) 669-4824</span>
             </div>
             <div className="flex items-center gap-2">
               <Mail className="w-4 h-4 text-emerald-600" />
@@ -131,7 +131,7 @@ function Flyer() {
         <div className="flex justify-center items-center gap-6">
           <div className="flex items-center gap-2">
             <Phone className="w-5 h-5 text-emerald-600" />
-            <span className="font-bold text-xl">(334) 877-9513</span>
+            <span className="font-bold text-xl">(334) 669-4824</span>
           </div>
         </div>
         <p className="text-emerald-600 font-semibold">selfmaidllc.com</p>
@@ -188,7 +188,7 @@ function DoorHanger() {
       </div>
       
       <div className="bg-white text-emerald-800 rounded-lg p-3 text-center">
-        <p className="font-bold text-lg">(334) 877-9513</p>
+        <p className="font-bold text-lg">(334) 669-4824</p>
         <p className="text-sm">selfmaidllc.com</p>
       </div>
     </div>
@@ -249,7 +249,7 @@ function RackCard() {
       
       <div className="border-t pt-3 mt-3">
         <div className="text-center">
-          <p className="font-bold text-emerald-600 text-lg">(334) 877-9513</p>
+          <p className="font-bold text-emerald-600 text-lg">(334) 669-4824</p>
           <p className="text-sm text-gray-600">selfmaidllc.com</p>
           <p className="text-xs text-gray-500 mt-1">Montgomery • Prattville • Selma</p>
         </div>
@@ -293,7 +293,7 @@ function ReferralCard() {
       </div>
       
       <div className="text-center space-y-1">
-        <p className="font-bold text-lg">(334) 877-9513</p>
+        <p className="font-bold text-lg">(334) 669-4824</p>
         <p className="text-sm">selfmaidllc.com</p>
       </div>
     </div>

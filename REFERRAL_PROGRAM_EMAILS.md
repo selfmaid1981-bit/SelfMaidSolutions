@@ -33,7 +33,7 @@ Here's how it works:
 • Unlimited referrals = unlimited savings!
 
 Just have them mention your name when they book:
-📞 Call (334) 877-9513
+📞 Call (334) 669-4824
 💻 Book online: [website link]
 
 ---
@@ -43,7 +43,7 @@ Thank you for being an amazing customer!
 Best,
 [Your Name]
 Self-Maid Cleaning Solutions
-(334) 877-9513
+(334) 669-4824
 selfmaidclean@outlook.com
 ```
 
@@ -74,7 +74,7 @@ Perfect for:
 • Airbnb host friends who need turnover cleaning
 
 Have them mention YOUR NAME when booking:
-📞 (334) 877-9513
+📞 (334) 669-4824
 💻 [website]
 
 Already referred someone? THANK YOU! Your $20 credit is automatically applied to your next clean.
@@ -118,7 +118,7 @@ We appreciate you spreading the word about Self-Maid Cleaning!
 Best,
 [Your Name]
 Self-Maid Cleaning Solutions
-(334) 877-9513
+(334) 669-4824
 ```
 
 ---
@@ -151,7 +151,7 @@ Why [Customer Name] (and 500+ others) trust us:
 
 BOOK YOUR FIRST CLEAN:
 
-📞 Call (334) 877-9513 (mention [Customer Name])
+📞 Call (334) 669-4824 (mention [Customer Name])
 💻 Book online: [website] (use code: REF20)
 
 We can't wait to make your home sparkle!
@@ -196,7 +196,7 @@ Perfect timing for:
 • Post-party cleanup
 • Last-minute guest emergencies
 
-Have them call: (334) 877-9513
+Have them call: (334) 669-4824
 Mention YOUR name for the discount!
 
 ---
@@ -232,7 +232,7 @@ Book your next cleaning + refer a friend = $40 OFF total!
 
 ---
 
-Call us: (334) 877-9513
+Call us: (334) 669-4824
 Book online: [website]
 
 We've missed making your home sparkle!
@@ -295,7 +295,7 @@ You already have this system! Just need to:
 │   Refer 5 friends = $100 in credits  │
 │                                      │
 │   Have friends call:                 │
-│   📞 (334) 877-9513                 │
+│   📞 (334) 669-4824                 │
 │                                      │
 │   Or book online:                    │
 │   [QR CODE]                          │
@@ -326,7 +326,7 @@ Everybody wins!
 
 No limit on referrals. Refer 10 friends = $200 in credits!
 
-Have your friends call (334) 877-9513 and mention YOUR name.
+Have your friends call (334) 669-4824 and mention YOUR name.
 
 #ReferralProgram #MontgomeryAL #PrattvilleCleaning
 ```
@@ -336,7 +336,7 @@ Have your friends call (334) 877-9513 and mention YOUR name.
 ## FAQ FOR CUSTOMERS
 
 **Q: How do I refer someone?**
-A: Just have them mention your name when they book! Call (334) 877-9513 or book online.
+A: Just have them mention your name when they book! Call (334) 669-4824 or book online.
 
 **Q: When do I get my $20?**
 A: After your friend's first cleaning is complete, we'll credit your account $20. It automatically applies to your next service!

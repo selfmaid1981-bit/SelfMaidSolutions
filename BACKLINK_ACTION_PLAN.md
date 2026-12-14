@@ -34,7 +34,7 @@ Copy/paste your business info into these sites:
 **Your NAP Info (copy this exactly everywhere):**
 ```
 Business Name: Self-Maid Cleaning Solutions
-Phone: (334) 877-9513
+Phone: (334) 669-4824
 Email: selfmaidclean@outlook.com
 Service Areas: Montgomery, Prattville, Selma, Millbrook, Wetumpka, Alabama
 Website: [Your Replit URL]
@@ -122,7 +122,7 @@ Can we set up a quick 10-minute call to discuss a partnership?
 Best regards,
 [Your Name]
 Self-Maid Cleaning Solutions
-(334) 877-9513
+(334) 669-4824
 selfmaidclean@outlook.com
 [Your Website]
 ```
@@ -185,12 +185,12 @@ Since 2009, Self-Maid has served over 500+ satisfied customers with residential,
 
 Self-Maid recently launched a new online booking system, making it easier than ever for busy families and property managers to schedule cleaning services.
 
-For more information or to book a cleaning, visit [Your Website] or call (334) 877-9513.
+For more information or to book a cleaning, visit [Your Website] or call (334) 669-4824.
 
 Contact:
 [Your Name]
 Self-Maid Cleaning Solutions
-(334) 877-9513
+(334) 669-4824
 selfmaidclean@outlook.com
 [Your Website]
 ```

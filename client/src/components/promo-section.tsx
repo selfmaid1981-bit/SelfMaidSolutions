@@ -31,7 +31,7 @@ export function PromoSection() {
                 <ArrowRight className="w-4 h-4" />
               </button>
               <a
-                href="tel:334-877-9513"
+                href="tel:334-669-4824"
                 className="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-white font-semibold px-5 py-3 rounded-xl hover:bg-white/20 transition-all duration-200 text-sm"
               >
                 <Phone className="w-4 h-4" />

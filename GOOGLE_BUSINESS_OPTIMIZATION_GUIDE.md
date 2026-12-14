@@ -32,7 +32,7 @@ Your Google Business Profile is **THE #1 way** local customers find cleaning ser
   - House cleaning service
   - Commercial cleaning service
   - Vacation rental cleaning service
-- ✅ Phone: **(334) 877-9513**
+- ✅ Phone: **(334) 669-4824**
 - ✅ Website: **[Your Replit website URL]**
 - ✅ Email: **selfmaidclean@outlook.com**
 
@@ -70,7 +70,7 @@ Services:
 • Apartment make-ready cleaning
 • Student dorm cleaning
 
-Same-day service available. Licensed & insured. Call (334) 877-9513 
+Same-day service available. Licensed & insured. Call (334) 669-4824
 for a FREE quote!
 ```
 
@@ -199,7 +199,7 @@ Thank you so much for your support!
 Best regards,
 [Your Name]
 Self-Maid Cleaning Solutions
-(334) 877-9513
+(334) 669-4824
 ```
 
 ### **Step 3: Make It Easy**
@@ -221,7 +221,7 @@ service. Can't wait to help you again! 🧽✨
 ```
 Thank you for your feedback, [Name]! We're glad you were 
 happy with our service. If there's anything we can improve, 
-please don't hesitate to reach out at (334) 877-9513.
+please don't hesitate to reach out at (334) 669-4824.
 
 - Self-Maid Cleaning Solutions
 ```
@@ -230,7 +230,7 @@ please don't hesitate to reach out at (334) 877-9513.
 ```
 We're so sorry to hear about your experience, [Name]. This 
 isn't the standard we hold ourselves to. Please call us at 
-(334) 877-9513 so we can make this right.
+(334) 669-4824 so we can make this right.
 
 - Self-Maid Cleaning Solutions
 ```
@@ -295,7 +295,7 @@ in Montgomery/Prattville!
 
 First-time customers: 15% OFF
 
-Call now: (334) 877-9513
+Call now: (334) 669-4824
 ```
 [Attach before/after photo]
 
@@ -307,7 +307,7 @@ Get 20% OFF deep cleaning services booked this month!
 
 Perfect time to refresh your home after winter.
 
-Book now: (334) 877-9513
+Book now: (334) 669-4824
 ```
 [Attach cleaning photo]
 
@@ -319,7 +319,7 @@ We offer same-day turnover cleaning between guests!
 
 Fast, thorough, professional.
 
-Call: (334) 877-9513
+Call: (334) 669-4824
 ```
 [Attach photo of clean Airbnb]
 
@@ -331,7 +331,7 @@ We're so grateful for our amazing customers and your
 5-star reviews! Your support means everything to our 
 family business.
 
-Need a clean home? Call: (334) 877-9513
+Need a clean home? Call: (334) 669-4824
 ```
 [Attach team photo]
 
@@ -375,7 +375,7 @@ Answer common questions proactively!
 **Questions to Add:**
 
 **Q: Do you offer same-day cleaning services?**
-A: Yes! We offer same-day cleaning in Montgomery, Prattville, and Selma areas based on availability. Call (334) 877-9513 to check today's openings.
+A: Yes! We offer same-day cleaning in Montgomery, Prattville, and Selma areas based on availability. Call (334) 669-4824 to check today's openings.
 
 **Q: Are you licensed and insured?**
 A: Absolutely! Self-Maid Cleaning Solutions is fully licensed and insured for your peace of mind.
@@ -387,7 +387,7 @@ A: We serve Montgomery, Prattville, Selma, Millbrook, Wetumpka, Pike Road, and s
 A: Yes! We bring all professional-grade cleaning supplies and equipment.
 
 **Q: How much does house cleaning cost?**
-A: Residential cleaning starts at $120. Call (334) 877-9513 for a free, customized quote based on your home size and needs.
+A: Residential cleaning starts at $120. Call (334) 669-4824 for a free, customized quote based on your home size and needs.
 
 ---
 

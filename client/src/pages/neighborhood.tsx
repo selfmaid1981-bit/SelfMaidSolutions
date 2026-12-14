@@ -110,7 +110,7 @@ export default function NeighborhoodPage() {
     "@type": "LocalBusiness",
     "name": "Self-Maid Cleaning Solutions",
     "description": `Professional house cleaning services in ${data.name}, ${data.city}, AL`,
-    "telephone": "+1-334-877-9513",
+    "telephone": "+1-334-669-4824",
     "areaServed": {
       "@type": "Place",
       "name": `${data.name}, ${data.city}, Alabama`
@@ -126,7 +126,7 @@ export default function NeighborhoodPage() {
     <>
       <SEOHead
         title={`House Cleaning ${data.name}, ${data.city} AL | Self-Maid Cleaning`}
-        description={`Professional house cleaning services in ${data.name}, ${data.city}, Alabama. Residential, deep cleaning, move-in/out. 16+ years experience. Call (334) 877-9513 for a free quote!`}
+        description={`Professional house cleaning services in ${data.name}, ${data.city}, Alabama. Residential, deep cleaning, move-in/out. 16+ years experience. Call (334) 669-4824 for a free quote!`}
         keywords={`house cleaning ${data.name} ${data.city} AL, maid service ${data.name}, cleaning service ${data.city} Alabama, ${data.name} house cleaner, residential cleaning ${data.name}`}
         structuredData={structuredData}
       />
@@ -159,9 +159,9 @@ export default function NeighborhoodPage() {
                   <ArrowRight className="w-5 h-5 ml-2" />
                 </Button>
               </Link>
-              <a href="tel:334-877-9513" className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold px-8 py-4 rounded-2xl text-lg transition-all">
+              <a href="tel:334-669-4824" className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold px-8 py-4 rounded-2xl text-lg transition-all">
                 <Phone className="w-5 h-5" />
-                (334) 877-9513
+                (334) 669-4824
               </a>
             </div>
           </div>
@@ -286,9 +286,9 @@ export default function NeighborhoodPage() {
                   <ArrowRight className="w-5 h-5 ml-2" />
                 </Button>
               </Link>
-              <a href="tel:334-877-9513" className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold px-8 py-4 rounded-2xl text-lg transition-all">
+              <a href="tel:334-669-4824" className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold px-8 py-4 rounded-2xl text-lg transition-all">
                 <Phone className="w-5 h-5" />
-                Call (334) 877-9513
+                Call (334) 669-4824
               </a>
             </div>
           </div>

@@ -242,12 +242,12 @@ export default function About() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a 
-                href="tel:334-877-9513" 
+                href="tel:334-669-4824"
                 className="bg-[#C6A969] hover:bg-[#B8985A] text-[#1F2A37] px-8 py-4 rounded-lg text-lg font-bold transition-colors inline-flex items-center justify-center shadow-lg"
                 data-testid="about-cta-phone"
               >
                 <Phone className="w-5 h-5 mr-2" />
-                Call (334) 877-9513
+                Call (334) 669-4824
               </a>
               <a 
                 href="/#contact" 

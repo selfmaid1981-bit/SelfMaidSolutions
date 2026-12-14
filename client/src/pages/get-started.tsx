@@ -92,7 +92,7 @@ export default function GetStarted() {
       setSubmitted(true);
     },
     onError: () => {
-      toast({ title: 'Something went wrong', description: 'Please try calling us directly at (334) 877-9513.', variant: 'destructive' });
+      toast({ title: 'Something went wrong', description: 'Please try calling us directly at (334) 669-4824.', variant: 'destructive' });
     },
   });
 
@@ -109,11 +109,11 @@ export default function GetStarted() {
           </p>
           <p className="text-slate-400 mb-8">Check your email for a confirmation — and feel free to call us anytime:</p>
           <a
-            href="tel:334-877-9513"
+            href="tel:334-669-4824"
             className="inline-flex items-center gap-3 gold-bg text-[#1F2A37] px-8 py-4 rounded-2xl font-bold text-lg shadow-xl"
           >
             <Phone className="w-5 h-5" />
-            (334) 877-9513
+            (334) 669-4824
           </a>
         </div>
       </div>
@@ -127,11 +127,11 @@ export default function GetStarted() {
           <img src={fullLogoImage} alt="Self-Maid Cleaning Solutions" className="h-10 w-auto object-contain" />
         </a>
         <a
-          href="tel:334-877-9513"
+          href="tel:334-669-4824"
           className="flex items-center gap-2 bg-white/10 border border-white/20 text-white px-4 py-2 rounded-xl text-sm font-bold hover:bg-white/20 transition-all"
         >
           <Phone className="w-4 h-4 text-[#C6A969]" />
-          (334) 877-9513
+          (334) 669-4824
         </a>
       </header>
 
@@ -288,7 +288,7 @@ export default function GetStarted() {
       </main>
 
       <footer className="text-center py-6 border-t border-white/5">
-        <p className="text-slate-600 text-xs">© {new Date().getFullYear()} Self-Maid Cleaning Solutions LLC · Montgomery, AL · (334) 877-9513</p>
+        <p className="text-slate-600 text-xs">© {new Date().getFullYear()} Self-Maid Cleaning Solutions LLC · Montgomery, AL · (334) 669-4824</p>
       </footer>
     </div>
   );
