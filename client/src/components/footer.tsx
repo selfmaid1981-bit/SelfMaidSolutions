@@ -1,7 +1,6 @@
 import { Link } from 'wouter';
 import { Phone, Mail, MapPin, ExternalLink } from 'lucide-react';
 import { FaFacebookF, FaInstagram, FaGoogle, FaYelp } from 'react-icons/fa';
-import fullLogoImage from '@assets/C1779863-20FF-4284-87E7-F8622C11FE8C_1773603022797.png';
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -70,12 +69,12 @@ export function Footer() {
           <div className="lg:col-span-2">
             <div className="mb-5">
               <img
-                src={fullLogoImage}
+                src="/self-maid-gold.svg"
                 alt="Self-Maid Cleaning Services LLC Logo - Professional Cleaning Montgomery AL"
-                className="h-24 w-auto object-contain drop-shadow-lg"
+                className="h-16 w-auto object-contain"
                 loading="lazy"
-                width={200}
-                height={96}
+                width={242}
+                height={68}
               />
             </div>
             <p className="text-slate-400 leading-relaxed text-sm mb-5">

@@ -271,30 +271,24 @@ export default function Quote() {
       <div className="min-h-screen bg-background">
         <Navigation />
 
-        <section className="page-hero py-14 lg:py-20">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-            <div className="inline-flex items-center justify-center w-16 h-16 bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl mb-6">
-              <Calculator className="w-8 h-8 text-[#C6A969]" />
-            </div>
-            <h1 className="text-4xl lg:text-5xl font-bold text-white mb-5">
-              Get Your Free Quote
-            </h1>
-            <p className="text-xl text-white/70 max-w-3xl mx-auto">
-              Transparent pricing with no hidden fees. Enter your home details and see your price instantly.
-            </p>
-          </div>
-        </section>
-
-        <section className="py-16 lg:py-24">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <section className="sm-estimate sm-quote-page" aria-labelledby="sm-quote-heading">
+          <div className="sm-estimate-shell">
+            <div className="sm-quote-intro">
               <div>
-                <Card className="rounded-2xl shadow-xl border-slate-200/50 dark:border-slate-700/50 overflow-hidden relative">
-                  <div className="h-1.5 gold-bg" />
+                <p className="sm-estimate-kicker">Cleaning estimates</p>
+                <h1 id="sm-quote-heading">A quote for your home.</h1>
+                <p>Choose your service and share a few details to see an estimated total.</p>
+              </div>
+              <img className="sm-estimate-mascot" src="/shyne-mascot.webp" alt="Shyne, the Self-Maid superhero mascot" width="480" height="480" />
+            </div>
+            <div className="sm-quote-grid">
+              <div>
+                <Card className="sm-estimate-card sm-quote-card">
+
                   <CardHeader className="pb-4">
-                    <CardTitle className="text-xl font-bold flex items-center gap-2">
-                      <div className="w-8 h-8 bg-gradient-to-br from-[#1F2A37] to-[#2D3F52] rounded-lg flex items-center justify-center">
-                        <Calculator className="w-4 h-4 text-white" />
+                    <CardTitle className="sm-estimate-heading flex items-center gap-2">
+                      <div className="sm-estimate-icon">
+                        <Calculator className="w-4 h-4" aria-hidden="true" />
                       </div>
                       Your Home Details
                     </CardTitle>
@@ -415,10 +409,10 @@ export default function Quote() {
               </div>
 
               <div className="space-y-6">
-                <Card className="sticky top-24 rounded-2xl shadow-2xl border-slate-200/50 dark:border-slate-700/50 overflow-hidden relative">
-                  <div className="h-1.5 gold-bg" />
+                <Card className="sm-estimate-card sm-quote-card sm-quote-summary">
+
                   <CardHeader className="pb-4">
-                    <CardTitle className="text-xl font-bold flex items-center gap-2">
+                    <CardTitle className="sm-estimate-heading flex items-center gap-2">
                       <Sparkles className="w-5 h-5 text-[#C6A969]" />
                       Your Estimated Quote
                     </CardTitle>
@@ -426,13 +420,12 @@ export default function Quote() {
                   <CardContent>
                     {hasInput ? (
                       <div className="space-y-6">
-                        <div className="text-center py-8 bg-gradient-to-br from-[#1F2A37] to-[#2D3F52] rounded-2xl -mx-2 relative overflow-hidden shadow-lg">
-                          <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, white 1px, transparent 0)', backgroundSize: '20px 20px' }} />
-                          <p className="text-white/80 text-sm mb-2 font-semibold uppercase tracking-wider relative z-10">Estimated Total</p>
+                        <div className="sm-estimate-total">
+                          <p className="sm-estimate-kicker mb-2">Estimated Total</p>
                           {showIncentive && !discountExpired ? (
                             <>
-                              <p className="text-2xl text-white/40 line-through relative z-10">${quote}</p>
-                              <p className="text-6xl font-black text-white relative z-10 drop-shadow-lg" data-testid="quote-total">
+                              <p className="text-2xl text-[#785c61] line-through">${quote}</p>
+                              <p className="sm-estimate-price" data-testid="quote-total">
                                 ${discountedPrice}
                               </p>
                               <div className="mt-2 inline-flex items-center gap-1.5 bg-[#C6A969]/90 backdrop-blur-sm px-4 py-1.5 rounded-full text-[#1F2A37] text-xs font-bold relative z-10 animate-pulse">
@@ -442,15 +435,15 @@ export default function Quote() {
                             </>
                           ) : (
                             <>
-                              <p className="text-6xl font-black text-white relative z-10 drop-shadow-lg" data-testid="quote-total">
+                              <p className="sm-estimate-price" data-testid="quote-total">
                                 ${quote}
                               </p>
                             </>
                           )}
-                          <p className="text-white/70 text-sm mt-2 relative z-10">
+                          <p className="text-[#654d54] text-sm mt-2">
                             {frequency !== 'onetime' ? 'per service' : 'one-time service'}
                           </p>
-                          <div className="mt-3 inline-flex items-center gap-1.5 bg-white/20 backdrop-blur-sm px-4 py-1.5 rounded-full text-white text-xs font-semibold relative z-10">
+                          <div className="mt-3 inline-flex items-center gap-1.5 bg-white/75 border border-[#e3c9c3] px-4 py-1.5 rounded-full text-[#64424c] text-xs font-semibold relative z-10">
                             <Sparkles className="w-3.5 h-3.5" />
                             No hidden fees — ever
                           </div>
@@ -540,7 +533,7 @@ export default function Quote() {
                             <>
                               <Button
                                 onClick={() => setShowSaveForm(true)}
-                                className="w-full gold-bg text-[#1F2A37] hover:opacity-90"
+                                className="sm-estimate-primary w-full"
                                 data-testid="show-save-form-button"
                               >
                                 <Save className="w-4 h-4 mr-2" />
@@ -631,7 +624,7 @@ export default function Quote() {
                                 <Button
                                   onClick={handleSaveQuote}
                                   disabled={saveQuoteMutation.isPending}
-                                  className="flex-1 gold-bg text-[#1F2A37] hover:opacity-90"
+                                  className="sm-estimate-primary flex-1"
                                   data-testid="button-save-quote"
                                 >
                                   {saveQuoteMutation.isPending ? 'Saving...' : 'Save Estimate & Request Follow-up'}
@@ -672,7 +665,7 @@ export default function Quote() {
 
                 {showIncentive && (
                   <Card className="rounded-2xl shadow-xl border-slate-200/50 dark:border-slate-700/50 overflow-hidden" data-testid="available-slots-card">
-                    <div className="h-1.5 gold-bg" />
+
                     <CardHeader className="pb-3">
                       <CardTitle className="text-lg font-bold flex items-center gap-2">
                         <Calendar className="w-5 h-5 text-[#C6A969]" />

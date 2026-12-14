@@ -11,7 +11,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { useToast } from '@/hooks/use-toast';
 import { apiRequest } from '@/lib/queryClient';
 import { trackLead } from '@/components/facebook-pixel';
-import fullLogoImage from '@assets/C1779863-20FF-4284-87E7-F8622C11FE8C_1773603022797.png';
 
 const schema = z.object({
   name: z.string().min(2, 'Name is required'),
@@ -124,7 +123,7 @@ export default function GetStarted() {
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900">
       <header className="px-4 py-4 flex items-center justify-between max-w-2xl mx-auto">
         <a href="/" className="flex items-center gap-2">
-          <img src={fullLogoImage} alt="Self-Maid Cleaning Solutions" className="h-10 w-auto object-contain" />
+          <img src="/self-maid-gold.svg" alt="Self-Maid Cleaning Solutions" className="h-10 w-auto object-contain" />
         </a>
         <a
           href="tel:334-669-4824"

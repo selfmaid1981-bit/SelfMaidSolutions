@@ -3,7 +3,6 @@ import { Link, useLocation } from 'wouter';
 import { Menu, X, Phone, CalendarCheck, ChevronRight, ChevronDown, MapPin, Sparkles, Building2, Home, Key, Package, Briefcase } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { BookingModal } from './booking-modal';
-import logoImage from '@assets/logo-gold-nobg.png';
 
 const serviceAreas = [
   { name: "Montgomery", slug: "montgomery-al" },
@@ -224,9 +223,9 @@ export function Navigation() {
             }
           }}>
             <img
-              src={logoImage}
+              src="/self-maid-gold.svg"
               alt="Self-Maid Cleaning Solutions"
-              className="h-20 lg:h-24 w-auto object-contain drop-shadow-lg"
+              className="h-12 lg:h-16 w-auto object-contain"
               data-testid="logo-image"
             />
           </a>
