@@ -133,30 +133,29 @@ export function HomepageQuoteCalculator() {
     setLocation(`/quote?${params.toString()}`);
   };
 
-  const selectClass = "w-full bg-white border border-gray-200 text-[#1F2A37] rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#C6A969]/50 focus:border-[#C6A969] appearance-none";
-  const inputClass = "w-full bg-white border border-gray-200 text-[#1F2A37] rounded-lg px-4 py-3 text-sm placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#C6A969]/50 focus:border-[#C6A969]";
+  const selectClass = "sm-estimate-field sm-estimate-select";
+  const inputClass = "sm-estimate-field";
 
   return (
-    <section className="py-14 lg:py-20 deep-teal-bg" id="instant-quote">
-      <div className="max-w-xl mx-auto px-4 sm:px-6">
-        <div className="text-center mb-8">
-          <h2 className="text-3xl lg:text-4xl font-bold text-white font-serif italic">
-            Get Your Instant Price
-          </h2>
-          <p className="text-gray-300 mt-3">Takes less than 30 seconds</p>
+    <section className="sm-estimate sm-estimate-home" id="instant-quote" aria-labelledby="instant-quote-heading">
+      <div className="sm-estimate-shell sm-estimate-home-layout">
+        <div className="sm-estimate-intro">
+          <div className="sm-estimate-kicker">The Self-Maid estimate</div>
+          <h2 id="instant-quote-heading">A cleaner home starts here.</h2>
+          <p>Tell us about your space and see an estimate tailored to your cleaning needs.</p>
+          <img className="sm-estimate-mascot" src="/shyne-mascot.webp" alt="Shyne, the Self-Maid superhero mascot" width="480" height="480" loading="lazy" />
         </div>
-        <div className="bg-white rounded-2xl shadow-xl overflow-hidden border border-[#C6A969]/20">
-          <div className="bg-[#1F2A37] px-6 py-5 flex items-center justify-center gap-3">
-            <Calculator className="w-5 h-5 text-[#C6A969]" />
-            <h3 className="text-lg font-bold text-white font-serif italic">Instant Cleaning Estimate</h3>
+        <div className="sm-estimate-card">
+          <div className="sm-estimate-card-head">
+            <span className="sm-estimate-icon"><Calculator className="h-5 w-5" aria-hidden="true" /></span>
+            <h3>Instant cleaning estimate</h3>
           </div>
-
-          <div className="px-6 py-8">
+          <div className="sm-estimate-card-body">
             {step === 'calc' ? (
               <div className="space-y-5">
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="text-[#1F2A37] text-xs font-semibold mb-1.5 flex items-center gap-1">
+                    <label htmlFor="home-quote-bedrooms" className="sm-estimate-label mb-1.5 flex items-center gap-1">
                       <BedDouble className="w-3.5 h-3.5 text-gray-400" /> Bedrooms
                     </label>
                     <input
@@ -167,11 +166,11 @@ export function HomepageQuoteCalculator() {
                       value={bedrooms}
                       onChange={e => setBedrooms(e.target.value)}
                       className={inputClass}
-                      data-testid="home-quote-bedrooms"
+                      id="home-quote-bedrooms" data-testid="home-quote-bedrooms"
                     />
                   </div>
                   <div>
-                    <label className="text-[#1F2A37] text-xs font-semibold mb-1.5 flex items-center gap-1">
+                    <label htmlFor="home-quote-bathrooms" className="sm-estimate-label mb-1.5 flex items-center gap-1">
                       <Bath className="w-3.5 h-3.5 text-gray-400" /> Bathrooms
                     </label>
                     <input
@@ -183,19 +182,19 @@ export function HomepageQuoteCalculator() {
                       value={bathrooms}
                       onChange={e => setBathrooms(e.target.value)}
                       className={inputClass}
-                      data-testid="home-quote-bathrooms"
+                      id="home-quote-bathrooms" data-testid="home-quote-bathrooms"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="text-[#1F2A37] text-xs font-semibold mb-1.5 block">Type of Service</label>
+                  <label className="sm-estimate-label mb-1.5 block">Type of Service</label>
                   <div className="grid grid-cols-2 gap-3">
                     <select
                       value={serviceType}
                       onChange={e => setServiceType(e.target.value)}
                       className={selectClass}
-                      data-testid="home-quote-service"
+                      aria-label="Cleaning service" data-testid="home-quote-service"
                     >
                       {serviceTypes.map(s => (
                         <option key={s.value} value={s.value}>{s.label}</option>
@@ -205,7 +204,7 @@ export function HomepageQuoteCalculator() {
                       value={frequency}
                       onChange={e => setFrequency(e.target.value)}
                       className={selectClass}
-                      data-testid="home-quote-frequency"
+                      aria-label="Cleaning frequency" data-testid="home-quote-frequency"
                     >
                       {frequencyOptions.map(f => (
                         <option key={f.value} value={f.value}>
@@ -218,7 +217,7 @@ export function HomepageQuoteCalculator() {
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="text-[#1F2A37] text-xs font-semibold mb-1.5 flex items-center gap-1">
+                    <label htmlFor="home-quote-sqft" className="sm-estimate-label mb-1.5 flex items-center gap-1">
                       <Ruler className="w-3.5 h-3.5 text-gray-400" /> Sq Ft
                       <span className="text-gray-400 text-[10px]">(optional)</span>
                     </label>
@@ -229,18 +228,18 @@ export function HomepageQuoteCalculator() {
                       value={sqft}
                       onChange={e => setSqft(e.target.value)}
                       className={inputClass}
-                      data-testid="home-quote-sqft"
+                      id="home-quote-sqft" data-testid="home-quote-sqft"
                     />
                   </div>
                   <div>
-                    <label className="text-[#1F2A37] text-xs font-semibold mb-1.5 flex items-center gap-1">
+                    <label htmlFor="home-quote-pets" className="sm-estimate-label mb-1.5 flex items-center gap-1">
                       <PawPrint className="w-3.5 h-3.5 text-gray-400" /> Pets?
                     </label>
                     <select
                       value={pets}
                       onChange={e => setPets(e.target.value)}
                       className={selectClass}
-                      data-testid="home-quote-pets"
+                      id="home-quote-pets" data-testid="home-quote-pets"
                     >
                       <option value="no">No pets</option>
                       <option value="yes">Yes (+$25)</option>
@@ -249,9 +248,9 @@ export function HomepageQuoteCalculator() {
                 </div>
 
                 {price > 0 && (
-                  <div className="bg-[#C6A969]/10 border border-[#C6A969]/20 rounded-xl p-4 text-center" data-testid="home-quote-result">
+                  <div className="sm-estimate-total" aria-live="polite" data-testid="home-quote-result">
                     <p className="text-gray-500 text-xs uppercase tracking-wider mb-1">Your Estimated Price</p>
-                    <p className="text-4xl font-black text-[#1F2A37]" data-testid="home-quote-price">${price}</p>
+                    <p className="sm-estimate-price" data-testid="home-quote-price">${price}</p>
                     <p className="text-gray-500 text-xs mt-1">{selectedService?.label} · {selectedFrequency.label}</p>
                   </div>
                 )}
@@ -259,7 +258,7 @@ export function HomepageQuoteCalculator() {
                 <button
                   onClick={handleContinue}
                   disabled={!serviceType || estimatedSqFt <= 0}
-                  className="w-full bg-gradient-to-r from-[#C6A969] to-[#B8985A] hover:from-[#B8985A] hover:to-[#A88A4D] disabled:bg-gray-200 disabled:from-gray-200 disabled:to-gray-200 disabled:text-gray-400 text-[#1F2A37] font-bold py-4 rounded-xl text-base shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2"
+                  className="sm-estimate-primary w-full flex items-center justify-center gap-2"
                   data-testid="home-quote-continue"
                 >
                   {price > 0 ? (
@@ -281,36 +280,36 @@ export function HomepageQuoteCalculator() {
               </div>
             ) : (
               <div className="space-y-4">
-                <div className="bg-[#C6A969]/10 border border-[#C6A969]/20 rounded-xl p-3 text-center">
+                <div className="sm-estimate-total">
                   <p className="text-gray-500 text-xs">Your Quote</p>
-                  <p className="text-3xl font-black text-[#1F2A37]">${price}</p>
+                  <p className="sm-estimate-price">${price}</p>
                   <p className="text-gray-500 text-xs">{selectedService?.label} · {sizeLabel}</p>
                 </div>
 
                 <div>
-                  <label className="text-[#1F2A37] text-xs font-semibold mb-1.5 block">Name *</label>
+                  <label htmlFor="home-quote-name" className="sm-estimate-label mb-1.5 block">Name *</label>
                   <input
                     type="text"
                     placeholder="Your name"
                     value={name}
                     onChange={e => setName(e.target.value)}
                     className={inputClass}
-                    data-testid="home-quote-name"
+                    id="home-quote-name" data-testid="home-quote-name"
                   />
                 </div>
                 <div>
-                  <label className="text-[#1F2A37] text-xs font-semibold mb-1.5 block">Email *</label>
+                  <label htmlFor="home-quote-email" className="sm-estimate-label mb-1.5 block">Email *</label>
                   <input
                     type="email"
                     placeholder="your@email.com"
                     value={email}
                     onChange={e => setEmail(e.target.value)}
                     className={inputClass}
-                    data-testid="home-quote-email"
+                    id="home-quote-email" data-testid="home-quote-email"
                   />
                 </div>
                 <div>
-                  <label className="text-[#1F2A37] text-xs font-semibold mb-1.5 flex items-center gap-1">
+                  <label htmlFor="home-quote-phone" className="sm-estimate-label mb-1.5 flex items-center gap-1">
                     <Phone className="w-3.5 h-3.5 text-gray-400" /> Phone
                   </label>
                   <input
@@ -319,14 +318,14 @@ export function HomepageQuoteCalculator() {
                     value={phone}
                     onChange={e => setPhone(e.target.value)}
                     className={inputClass}
-                    data-testid="home-quote-phone"
+                    id="home-quote-phone" data-testid="home-quote-phone"
                   />
                 </div>
 
                 <button
                   onClick={handleSubmit}
                   disabled={saveQuoteMutation.isPending}
-                  className="w-full bg-gradient-to-r from-[#C6A969] to-[#B8985A] hover:from-[#B8985A] hover:to-[#A88A4D] disabled:opacity-50 text-[#1F2A37] font-bold py-4 rounded-xl text-base shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2"
+                  className="sm-estimate-primary w-full flex items-center justify-center gap-2"
                   data-testid="home-quote-submit"
                 >
                   {saveQuoteMutation.isPending ? 'Saving...' : (

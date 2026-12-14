@@ -1062,3 +1062,62 @@ body {
   .cr-streak { animation: none !important; }
   .cr-mascot-img { animation: none !important; }
 }
+
+/* Self-Maid estimate surfaces: use the same palette and hierarchy on both calculators. */
+.sm-estimate {
+  --estimate-ink: #35232c;
+  --estimate-muted: #685159;
+  --estimate-edge: #e6cfc7;
+  --estimate-display: Georgia, "Times New Roman", serif;
+  color: var(--estimate-ink);
+  background: radial-gradient(ellipse at 10% 0%, #f9e3de, transparent 63%), #fff8f3;
+  padding-block: clamp(3rem, 7vw, 6rem);
+}
+.sm-estimate-home { scroll-margin-top: 6rem; border-block: 1px solid #ebd5c9; }
+.sm-estimate-shell { width: min(69rem, calc(100% - clamp(2rem, 7vw, 5rem))); margin-inline: auto; }
+.sm-estimate-home-layout, .sm-quote-grid { display: grid; gap: clamp(1.4rem, 4vw, 3.5rem); }
+.sm-estimate-home-layout { align-items: center; }
+.sm-estimate-intro, .sm-quote-intro { text-align: center; }
+.sm-estimate-intro h2, .sm-quote-intro h1 {
+  margin: .6rem 0 .75rem; font: 400 clamp(2.3rem, 5vw, 4.4rem)/1.02 var(--estimate-display); letter-spacing: -.045em; text-wrap: balance;
+}
+.sm-estimate-intro p, .sm-quote-intro p:not(.sm-estimate-kicker) { color: var(--estimate-muted); line-height: 1.6; }
+.sm-estimate-kicker { color: #704830; font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.sm-estimate-mascot { display: block; width: clamp(6.5rem, 16vw, 13rem); height: auto; margin: .85rem auto 0; object-fit: contain; }
+.sm-estimate-card {
+  min-width: 0; overflow: hidden; background: #fffdf9; color: var(--estimate-ink);
+  border: 1px solid var(--estimate-edge); border-radius: 1.4rem;
+  box-shadow: 0 18px 50px -26px #713f3e5c;
+}
+.sm-estimate-card-head { display: flex; align-items: center; gap: .75rem; padding: 1rem clamp(1rem, 4vw, 1.9rem); border-bottom: 1px solid var(--estimate-edge); }
+.sm-estimate-card-head h3, .sm-estimate-heading { font: 500 clamp(1.25rem, 2.7vw, 1.55rem)/1.16 var(--estimate-display); color: var(--estimate-ink); }
+.sm-estimate-card-body { padding: clamp(1rem, 4vw, 1.9rem); }
+.sm-estimate-icon { display: grid; place-items: center; width: 2.45rem; height: 2.45rem; flex: none; background: #f6e3d9; color: #704830; border-radius: .75rem; border: 1px solid #ecd3c4; }
+.sm-estimate-label, .sm-quote-card label { color: var(--estimate-ink); font-size: .86rem; font-weight: 600; }
+.sm-estimate-field, .sm-quote-card :is(input:not([type=checkbox]), button[role=combobox]) {
+  width: 100%; min-width: 0; min-height: 2.85rem; border: 1px solid #d8beb8;
+  border-radius: .65rem; background-color: #fffcfa; color: #35232c; padding: .58rem .7rem; font-size: max(1rem, 16px);
+}
+.sm-estimate-select { padding-right: 1.4rem; }
+.sm-estimate-field:focus-visible, .sm-quote-card :is(input, button, a):focus-visible { outline: 2px solid #84505b; outline-offset: 2px; }
+.sm-estimate-total {
+  text-align: center; padding: clamp(.95rem, 3.5vw, 1.8rem); border-radius: .9rem;
+  background: linear-gradient(145deg, #fbebe2, #fff5ed 83%); border: 1px solid #e4c3af;
+}
+.sm-estimate-price { color: #40252e; font: 500 clamp(2.55rem, 7vw, 4rem)/1 var(--estimate-display); font-variant-numeric: lining-nums tabular-nums; }
+.sm-estimate .sm-estimate-primary { min-height: 2.9rem; border-radius: .7rem; background: #583040; color: #fffaf5; font-weight: 700; padding: .75rem 1rem; }
+.sm-estimate .sm-estimate-primary:not(:disabled):hover { background: #6c3a4b; }
+.sm-estimate .sm-estimate-primary:disabled { opacity: .52; }
+.sm-estimate .sm-estimate-primary:focus-visible { outline: 2px solid #84505b; outline-offset: 3px; }
+.sm-quote-intro { display: grid; align-items: center; margin-bottom: clamp(1.5rem, 4vw, 3.2rem); }
+.sm-quote-card { height: fit-content; }
+.sm-quote-card [data-testid="quote-details"] { color: var(--estimate-ink); }
+@media (min-width: 760px) {
+  .sm-estimate-home-layout { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+  .sm-estimate-intro, .sm-quote-intro { text-align: left; }
+  .sm-estimate-intro h2, .sm-quote-intro h1 { text-wrap: initial; }
+  .sm-estimate-intro .sm-estimate-mascot { margin-inline: 0; }
+  .sm-quote-intro { grid-template-columns: minmax(0, 1fr) auto; }
+  .sm-quote-intro .sm-estimate-mascot { width: clamp(7rem, 14vw, 10rem); margin: 0; }
+  .sm-quote-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: start; }
+}
