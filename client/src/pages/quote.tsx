@@ -450,7 +450,7 @@ export default function Quote() {
                         </div>
 
                         <div className="space-y-3">
-                          <h3 className="font-semibold text-foreground">Quote Details:</h3>
+                          <h3 className="sm-estimate-heading">Quote Details:</h3>
                           <div className="space-y-2 text-sm">
                             <div className="flex justify-between">
                               <span className="text-muted-foreground">Service:</span>

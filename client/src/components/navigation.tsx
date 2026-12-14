@@ -90,11 +90,11 @@ export function Navigation() {
   return (
     <nav className={`sticky top-0 z-50 transition-all duration-300 ${scrolled ? 'nav-scrolled' : 'nav-top'}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center h-24 lg:h-28 relative">
-          <div className="hidden lg:flex items-center gap-0.5 flex-1 max-w-[38%]">
+        <div className="flex items-center h-20 xl:h-24 relative xl:justify-between xl:gap-5">
+          <div className="hidden xl:flex items-center gap-0.5 whitespace-nowrap">
               <Link
                 href="/"
-                className={`nav-link-enhanced relative px-3 py-2 rounded-lg text-[14px] font-medium transition-all duration-200 ${
+                className={`nav-link-enhanced relative px-2 py-2 rounded-lg text-[14px] font-medium transition-all duration-200 ${
                   location === '/' 
                     ? 'text-[#C6A969] font-semibold' 
                     : 'text-white/80 hover:text-[#C6A969] hover:bg-white/5'
@@ -112,7 +112,7 @@ export function Navigation() {
               >
                 <Link
                   href="/services"
-                  className={`nav-link-enhanced relative px-3 py-2 rounded-lg text-[14px] font-medium transition-all duration-200 inline-flex items-center gap-1 ${
+                  className={`nav-link-enhanced relative px-2 py-2 rounded-lg text-[14px] font-medium transition-all duration-200 inline-flex items-center gap-1 ${
                     location === '/services' || location === '/airbnb-cleaning'
                       ? 'text-[#C6A969] font-semibold' 
                       : 'text-white/80 hover:text-[#C6A969] hover:bg-white/5'
@@ -159,7 +159,7 @@ export function Navigation() {
                 onMouseLeave={handleAreasLeave}
               >
                 <button
-                  className={`nav-link-enhanced relative px-3 py-2 rounded-lg text-[14px] font-medium transition-all duration-200 inline-flex items-center gap-1 ${
+                  className={`nav-link-enhanced relative px-2 py-2 rounded-lg text-[14px] font-medium transition-all duration-200 inline-flex items-center gap-1 ${
                     location.startsWith('/services/') 
                       ? 'text-[#C6A969] font-semibold' 
                       : 'text-white/80 hover:text-[#C6A969] hover:bg-white/5'
@@ -192,7 +192,7 @@ export function Navigation() {
                   <button
                     key={item.href}
                     onClick={() => scrollToSection(item.href.replace('/', ''))}
-                    className="nav-link-enhanced relative text-white/80 hover:text-[#C6A969] px-3 py-2 rounded-lg text-[14px] font-medium transition-all duration-200 hover:bg-white/5"
+                    className="nav-link-enhanced relative text-white/80 hover:text-[#C6A969] px-2 py-2 rounded-lg text-[14px] font-medium transition-all duration-200 hover:bg-white/5"
                     data-testid={`nav-${item.label.toLowerCase()}`}
                   >
                     {item.label}
@@ -201,7 +201,7 @@ export function Navigation() {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`nav-link-enhanced relative px-3 py-2 rounded-lg text-[14px] font-medium transition-all duration-200 ${
+                    className={`nav-link-enhanced relative px-2 py-2 rounded-lg text-[14px] font-medium transition-all duration-200 ${
                       isActive 
                         ? 'text-[#C6A969] font-semibold' 
                         : 'text-white/80 hover:text-[#C6A969] hover:bg-white/5'
@@ -214,7 +214,7 @@ export function Navigation() {
               })}
           </div>
 
-          <a href="/" className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center hover:opacity-90 transition-opacity z-10" data-testid="logo-link" onClick={(e) => {
+          <a href="/" className="absolute left-1/2 -translate-x-1/2 xl:static xl:translate-x-0 flex shrink-0 flex-col items-center hover:opacity-90 transition-opacity z-10" data-testid="logo-link" onClick={(e) => {
             e.preventDefault();
             if (location === '/') {
               window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -225,12 +225,12 @@ export function Navigation() {
             <img
               src="/self-maid-gold.svg"
               alt="Self-Maid Cleaning Solutions"
-              className="h-12 lg:h-16 w-auto object-contain"
+              className="h-12 xl:h-14 w-auto object-contain"
               data-testid="logo-image"
             />
           </a>
 
-          <div className="hidden lg:flex items-center gap-1.5 flex-1 justify-end">
+          <div className="hidden xl:flex shrink-0 items-center gap-1.5 whitespace-nowrap">
               <button
                 onClick={() => setIsBookingModalOpen(true)}
                 className="nav-book-btn inline-flex items-center gap-2 text-white px-5 py-2.5 rounded-xl text-sm font-bold shadow-md hover:shadow-lg transition-all duration-300"
@@ -249,7 +249,7 @@ export function Navigation() {
               </a>
           </div>
           
-          <div className="lg:hidden ml-auto">
+          <div className="xl:hidden ml-auto">
             <Button
               variant="ghost"
               size="sm"
@@ -263,7 +263,7 @@ export function Navigation() {
         </div>
       </div>
       
-      <div className={`lg:hidden mobile-menu-container ${isMobileMenuOpen ? 'mobile-menu-open' : 'mobile-menu-closed'}`}>
+      <div className={`xl:hidden mobile-menu-container ${isMobileMenuOpen ? 'mobile-menu-open' : 'mobile-menu-closed'}`}>
         <div className="mobile-menu-glass px-4 pt-3 pb-5 space-y-0.5">
           <Link
             href="/"
