@@ -21,7 +21,8 @@ export async function intake(req,res,kind) {
     const data=await response.json().catch(()=>({}));
     if(!response.ok) return res.status(response.status).json({error:data.error||'Inquiry could not be submitted'});
     const id=data?.lead?.id;
-    if(!id) return res.status(502).json({error:'Inquiry was not confirmed by the receiving service'});
+    if (!(typeof id === 'string' && id.trim().length > 0) &&
+       !(Number.isSafeInteger(id) && id > 0)) return res.status(502).json({error:'Inquiry was not confirmed by the receiving service'});
     return res.status(201).json({success:true,leadId:String(id),quoteId:kind==='quote'?String(id):undefined,bookingId:kind==='booking'?String(id):undefined,message:'Request received. We will contact you to confirm details.'});
   } catch {
     return res.status(503).json({error:'Inquiry service unavailable. Please try again or call us.'});
