@@ -1,2 +1,2 @@
-import { intake } from '../server/trio-intake.mjs';
-export default (req,res) => intake(req,res,'quote');
+import {receive} from '../server/selfmaid-receipt.mjs';
+export default (req,res)=>receive(req,res,'cleaning_quote');
