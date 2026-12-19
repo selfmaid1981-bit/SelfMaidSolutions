@@ -1,3 +1,4 @@
+import {withRequestId} from "@/lib/submission";
 import { useState, useMemo, useEffect, useCallback, useRef } from 'react';
 import { useLocation } from 'wouter';
 import { useMutation, useQuery } from '@tanstack/react-query';
@@ -170,7 +171,7 @@ export default function Quote() {
 
   const saveQuoteMutation = useMutation({
     mutationFn: async () => {
-      const res = await apiRequest('POST', '/api/quotes', {
+      const res = await apiRequest('POST', '/api/quotes', await withRequestId('quote', {
         name: customerName,
         email: customerEmail,
         phone: customerPhone || null,
@@ -181,7 +182,7 @@ export default function Quote() {
         addOns: selectedAddOns.map(id => addOns.find(a => a.id === id)?.label || id),
         estimatedPrice: quote,
         contactAllowed,
-      });
+      }));
       const result = await res.json();
       if (!result?.quoteId) throw new Error('The receiving service did not confirm this request. Please retry.');
       return result;
