@@ -1,3 +1,4 @@
+import CleanerApplication from "@/pages/cleaner-application";
 import { Switch, Route, useLocation, Redirect } from "wouter";
 import { useEffect } from "react";
 import { queryClient } from "./lib/queryClient";
@@ -63,6 +64,7 @@ function Router() {
     <>
       <ScrollToTop />
       <Switch>
+        <Route path="/apply-to-clean" component={CleanerApplication} />
         <Route path="/" component={Home} />
         <Route path="/services" component={Services} />
         <Route path="/about" component={About} />
