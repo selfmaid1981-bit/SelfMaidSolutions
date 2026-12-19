@@ -1,3 +1,4 @@
+import {withRequestId} from "@/lib/submission";
 import { useState, useMemo } from 'react';
 import { useLocation } from 'wouter';
 import { useMutation } from '@tanstack/react-query';
@@ -66,7 +67,7 @@ export function HomepageQuoteCalculator() {
 
   const saveQuoteMutation = useMutation({
     mutationFn: async () => {
-      const res = await apiRequest('POST', '/api/quotes', {
+      const res = await apiRequest('POST', '/api/quotes', await withRequestId('quote', {
         name,
         email,
         phone: phone || null,
@@ -76,7 +77,7 @@ export function HomepageQuoteCalculator() {
         frequency: selectedFrequency.label,
         addOns: pets === 'yes' ? ['Pet Surcharge'] : [],
         estimatedPrice: price,
-      });
+      }));
       const data = await res.json();
       if (!data.quoteId) throw new Error('The quote was not confirmed. Please try again or call us.');
       return data;
