@@ -1,6 +1,61 @@
 import { randomUUID } from 'node:crypto';
 const MAX_BODY = 12000;
 const fields = ['projectType','company','budget','message','serviceType','propertySize','customSqFt','frequency','addOns','estimatedPrice','zipCode','city','state','address','requestedDate','preferredTime','specialRequests','answers','recommendedTier','quoteId','discountApplied'];
+async function notifyOwner({ id, kind, name, email, phone, details, isTest }) {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    console.error('Self-Maid intake email is unconfigured', { id, kind });
+    return;
+  }
+
+  const testLabel = isTest ? "[TEST] " : "";
+  const label = kind === 'quote' ? 'Quote' : 'Booking';
+  const fields = [
+    ['Name', name],
+    ['Email', email],
+    ['Phone', phone],
+    ['Service', details.serviceType],
+    ['Requested date', details.requestedDate],
+    ['Preferred time', details.preferredTime],
+    ['City', details.city],
+    ['Estimate', details.estimatedPrice],
+  ];
+  const text = [
+    `${testLabel}Self-Maid received a new ${label.toLowerCase()} request (Trinity #${id}).`,
+    ...fields.filter(([, value]) => value !== null && value !== undefined && value !== '').map(([field, value]) => `${field}: ${value}`),
+  ].join('\n');
+
+  const payload = JSON.stringify({
+    from: 'Self-Maid Requests <requests@notify.selfmaidllc.com>',
+    to: ['selfmaidclean@outlook.com'],
+    subject: `${testLabel}Self-Maid ${label} Request #${id}`,
+    text,
+  });
+
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const response = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          'Content-Type': 'application/json',
+          'Idempotency-Key': `selfmaid-intake/${kind}/${id}`,
+        },
+        body: payload,
+        signal: AbortSignal.timeout(3500),
+      });
+      if (response.ok) return;
+      if (response.status < 500 && response.status !== 429) {
+        console.error('Self-Maid intake email rejected', { id, kind, status: response.status });
+        return;
+      }
+    } catch {
+      // A retry uses the same Resend idempotency key if the first request was accepted.
+    }
+  }
+  console.error('Self-Maid intake email delivery could not be initiated', { id, kind });
+}
+
 export async function intake(req,res,kind) {
   res.setHeader('Cache-Control','no-store');
   if(req.method !== 'POST') return res.status(405).json({error:'Method not allowed'});
@@ -14,8 +69,9 @@ export async function intake(req,res,kind) {
     const phone=typeof body.phone==='string'?body.phone.trim():'';
     if(!name || name.length>200 || (!email && !phone) || (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) || (phone && (phone.replace(/\D/g,'').length<7 || phone.length>40))) return res.status(400).json({error:'Please enter a valid name and contact details'});
     const details=Object.fromEntries(fields.filter(k=>body[k]!==undefined).map(k=>[k,body[k]]));
+    const isTest = email.endsWith("@example.invalid");
     const eventId=randomUUID();
-    const payload={eventId,sourceLeadId:eventId,contact:{name,...(email?{email}:{}),...(phone?{phone}:{})},service:{type:typeof body.serviceType==='string'?body.serviceType:'unclassified',area:{city:body.city,state:body.state,zipCode:body.zipCode},notes:body.message||body.specialRequests||body.specialInstructions||''},consent:{contactAllowed:body.contactAllowed===true},details:{...details,kind}};
+    const payload={eventId,sourceLeadId:eventId,contact:{name,...(email?{email}:{}),...(phone?{phone}:{})},service:{type:typeof body.serviceType==='string'?body.serviceType:'unclassified',area:{city:body.city,state:body.state,zipCode:body.zipCode},notes:body.message||body.specialRequests||body.specialInstructions||''},isTest,consent:{contactAllowed:!isTest && body.contactAllowed===true},details:{...details,kind}};
     const target=new URL(url);target.searchParams.set('action','ingest');
     const response=await fetch(target,{method:'POST',headers:{'Content-Type':'application/json','x-trio-key':key},body:JSON.stringify(payload),signal:AbortSignal.timeout(15000)});
     const data=await response.json().catch(()=>({}));
@@ -23,6 +79,8 @@ export async function intake(req,res,kind) {
     const id=data?.lead?.id;
     if (!(typeof id === 'string' && id.trim().length > 0) &&
        !(Number.isSafeInteger(id) && id > 0)) return res.status(502).json({error:'Inquiry was not confirmed by the receiving service'});
+    if (isTest && data.lead.is_test !== true) return res.status(502).json({error:"The receiving service did not confirm test isolation"});
+    if (kind === "quote" || kind === "booking") await notifyOwner({ id, kind, name, email, phone, details, isTest });
     return res.status(201).json({success:true,leadId:String(id),quoteId:kind==='quote'?String(id):undefined,bookingId:kind==='booking'?String(id):undefined,message:'Request received. We will contact you to confirm details.'});
   } catch {
     return res.status(503).json({error:'Inquiry service unavailable. Please try again or call us.'});
