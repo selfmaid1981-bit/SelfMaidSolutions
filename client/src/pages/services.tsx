@@ -1,11 +1,9 @@
 import { SEOHead } from '@/components/ui/seo-head';
-import { Navigation } from '@/components/navigation';
-import { Footer } from '@/components/footer';
+import { CleaningHeader, CleaningFooter } from "@/components/cleaning-public";
+
 import { QuickBookingForm } from '@/components/quick-booking-form';
-import { SocialProofBar } from '@/components/social-proof-bar';
 import { Card, CardContent } from '@/components/ui/card';
 import { Check, X, Star, AlertCircle } from 'lucide-react';
-import heroKitchenImage from '@assets/89C624EB-3BF3-49AE-BA29-6CA4B6DA0ABB_1773813310714.png';
 import residentialImage from '@assets/stock_images/professional_house_c_e14d1c08.jpg';
 import deepCleaningImage from '@assets/stock_images/deep_cleaning_kitche_676b17fb.jpg';
 import commercialImage from '@assets/stock_images/commercial_office_cl_ccd81be4.jpg';
@@ -204,55 +202,23 @@ export default function Services() {
         keywords="cleaning services Montgomery AL, Prattville cleaning prices, Selma cleaning company, Homewood house cleaning, Clanton cleaning service, residential cleaning cost Montgomery, commercial cleaning Prattville, Airbnb cleaning rates Alabama, move out cleaning Montgomery pricing, move in cleaning cost Prattville, deep cleaning prices Montgomery, apartment cleaning rates Prattville AL, office cleaning cost Montgomery, house cleaning prices Alabama, maid service rates Montgomery, cleaning service cost Prattville, affordable cleaning Montgomery AL, same day cleaning rates Prattville, recurring cleaning discounts Montgomery, weekly cleaning service Prattville, bi-weekly cleaning Montgomery, monthly cleaning rates Alabama, vacation rental cleaning Montgomery, short term rental cleaning Prattville, student dorm cleaning Montgomery AL, post construction cleaning Prattville, spring cleaning rates Montgomery, apartment turnover cleaning Alabama, Selma maid service, Homewood office cleaning, Clanton residential cleaning, how much does house cleaning cost Montgomery, cleaning service pricing per square foot Prattville, hourly cleaning rates Alabama, flat rate cleaning Montgomery, per room cleaning prices Prattville, 3 bedroom house cleaning cost Montgomery, 2 bathroom cleaning price Alabama, kitchen cleaning rates Montgomery AL, move out cleaning deposit back Prattville, landlord cleaning services Montgomery, tenant move out cleaning Alabama, realtor cleaning service Prattville, open house cleaning Montgomery, staging cleaning service Alabama"
       />
       
-      <div className="min-h-screen bg-background">
-        <Navigation />
+      <div className="cleaning-public min-h-screen">
+        <CleaningHeader />
         
-        {/* Hero Section */}
-        <section className="relative overflow-hidden min-h-[400px] lg:min-h-[500px]">
-          <div className="absolute inset-0 z-0">
-            <img src={heroKitchenImage} alt="Beautiful clean interior" className="w-full h-full object-cover" style={{ objectPosition: 'center 40%' }} />
-            <div className="absolute inset-0 bg-[#1F2A37]/75" />
-          </div>
-          <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-16 lg:py-24">
-            <div className="max-w-2xl">
-              <p className="text-sm font-semibold text-[#C6A969] italic tracking-wide mb-4 font-serif">
-                SERVICES
-              </p>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6 font-serif italic">
-                Professional<br />
-                Cleaning<br />
-                Services
-              </h1>
-              <p className="text-lg sm:text-xl text-white/70 mb-8 max-w-md">
-                Residential & Commercial Cleaning in Montgomery, Prattville, Selma, Homewood & Clanton, AL
-              </p>
-              <a 
-                href="/quote" 
-                className="inline-flex items-center bg-[#C6A969] hover:bg-[#B8985A] text-[#1F2A37] px-8 py-4 rounded-lg text-lg font-bold shadow-lg hover:shadow-xl transition-all"
-                data-testid="hero-get-quote-btn"
-              >
-                Get a Quote
-              </a>
-            </div>
-          </div>
-        </section>
-
-        {/* Social Proof Bar */}
-        <SocialProofBar variant="compact" />
-
-        {/* Quick Booking Form */}
-        <section className="py-8 lg:py-12 bg-muted/20">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <QuickBookingForm />
-          </div>
-        </section>
+        <section className="cleaning-intro"><div className="cleaning-public-wrap cleaning-services-grid">
+          <div><p className="cleaning-kicker">Cleaning services</p><h1>A clean that fits your space.</h1><p>Compare recurring, deep, move-out, rental, and commercial cleaning across Central Alabama.</p><a href="/quote" className="cleaning-primary" data-testid="hero-get-quote-btn">Get a cleaning quote →</a></div>
+          <img src="/assets/home/home-hero.webp" alt="A bright kitchen with a stone island" width="1280" height="854" fetchPriority="high" />
+        </div></section>
+        <nav className="cleaning-public-wrap cleaning-service-index" aria-label="Jump to a cleaning service">
+          {serviceDetails.map(service => <a key={service.id} href={`#service-${service.id}`}>{service.title}</a>)}
+        </nav>
 
         {/* Detailed Services */}
         <section className="py-8 lg:py-12">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="space-y-8">
               {serviceDetails.map((service, index) => (
-                <Card key={service.id} className="overflow-hidden" data-testid={`service-detail-${service.id}`}>
+                <Card key={service.id} id={`service-${service.id}`} className="overflow-hidden" data-testid={`service-detail-${service.id}`}>
                   <div className={`grid grid-cols-1 lg:grid-cols-2 ${index % 2 === 1 ? 'lg:grid-flow-col-dense' : ''}`}>
                     <div className={`p-6 lg:p-8 ${index % 2 === 1 ? 'lg:col-start-2' : ''}`}>
                       <h2 className="text-3xl font-bold text-foreground mb-4">{service.title}</h2>
@@ -529,7 +495,10 @@ export default function Services() {
           </div>
         </section>
 
-        <Footer />
+        <section className="cleaning-public-wrap py-10" aria-label="Quick booking">
+          <QuickBookingForm />
+        </section>
+        <CleaningFooter />
       </div>
     </>
   );

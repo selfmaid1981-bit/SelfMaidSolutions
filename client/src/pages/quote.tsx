@@ -2,8 +2,8 @@ import { useState, useMemo, useEffect, useCallback, useRef } from 'react';
 import { useLocation } from 'wouter';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { SEOHead } from '@/components/ui/seo-head';
-import { Navigation } from '@/components/navigation';
-import { Footer } from '@/components/footer';
+import { CleaningHeader, CleaningFooter } from "@/components/cleaning-public";
+
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Label } from '@/components/ui/label';
@@ -268,8 +268,8 @@ export default function Quote() {
         keywords="cleaning quote Montgomery AL, cleaning cost calculator Prattville, free cleaning estimate Alabama, cleaning service pricing Montgomery"
       />
 
-      <div className="min-h-screen bg-background">
-        <Navigation />
+      <div className="cleaning-public min-h-screen">
+        <CleaningHeader />
 
         <section className="sm-estimate sm-quote-page" aria-labelledby="sm-quote-heading">
           <div className="sm-estimate-shell">
@@ -279,7 +279,6 @@ export default function Quote() {
                 <h1 id="sm-quote-heading">A quote for your home.</h1>
                 <p>Choose your service and share a few details to see an estimated total.</p>
               </div>
-              <img className="sm-estimate-mascot" src="/shyne-mascot.webp" alt="Shyne, the Self-Maid superhero mascot" width="480" height="480" />
             </div>
             <div className="sm-quote-grid">
               <div>
@@ -715,7 +714,7 @@ export default function Quote() {
           </div>
         </section>
 
-        <Footer />
+        <CleaningFooter />
       </div>
     </>
   );

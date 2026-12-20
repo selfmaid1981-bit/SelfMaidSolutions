@@ -2,10 +2,10 @@ import { SEOHead } from "@/components/ui/seo-head";
 import "./cleaning-home.css";
 
 const services = [
-  { title: "Home cleaning", description: "One-time or recurring cleaning for the rooms you use every day.", image: "home-living.webp", href: "/services" },
-  { title: "Deep cleaning", description: "Extra attention for kitchens, bathrooms, and hard-to-reach spots.", image: "home-deep.webp", href: "/services" },
-  { title: "Move-in & move-out", description: "A thorough clean for the space you’re leaving or coming home to.", image: "home-move.webp", href: "/services" },
-  { title: "Office cleaning", description: "Cleaning for workspaces, restrooms, and shared areas.", image: "home-office.webp", href: "/services" },
+  { title: "Home cleaning", description: "One-time or recurring cleaning for the rooms you use every day.", image: "home-living.webp", href: "/services#service-residential" },
+  { title: "Deep cleaning", description: "Extra attention for kitchens, bathrooms, and hard-to-reach spots.", image: "home-deep.webp", href: "/services#service-deep" },
+  { title: "Move-in & move-out", description: "A thorough clean for the space you’re leaving or coming home to.", image: "home-move.webp", href: "/services#service-moveout" },
+  { title: "Office cleaning", description: "Cleaning for workspaces, restrooms, and shared areas.", image: "home-office.webp", href: "/services#service-commercial" },
   { title: "Short-term rentals", description: "Turnover cleaning between guests for Airbnb and vacation rentals.", image: "home-rental.webp", href: "/airbnb-cleaning" },
 ];
 
@@ -87,7 +87,7 @@ export default function Home() {
           <a className="sm-home-brand" href="/"><span>Self-Maid</span><small>Cleaning Solutions</small></a>
           <div><a href="tel:+13346694824">(334) 669-4824</a><a href="mailto:selfmaidclean@outlook.com">selfmaidclean@outlook.com</a></div>
           <nav aria-label="Footer navigation"><a href="/about">About</a><a href="/faq">FAQ</a><a href="/blog">Blog</a></nav>
-          <p>© {new Date().getFullYear()} Self-Maid LLC</p>
+          <nav aria-label="Business network"><a href="https://getleadingedge.net/">LeadingEdge ↗</a><a href="https://playhardadvertising.com/">PlayHard ↗</a></nav><p>© {new Date().getFullYear()} Self-Maid LLC</p>
         </div>
       </footer>
     </div>

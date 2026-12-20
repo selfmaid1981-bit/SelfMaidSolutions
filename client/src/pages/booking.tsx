@@ -2,8 +2,8 @@ import { useState, useEffect } from 'react';
 import { useLocation } from 'wouter';
 import { useMutation } from '@tanstack/react-query';
 import { SEOHead } from '@/components/ui/seo-head';
-import { Navigation } from '@/components/navigation';
-import { Footer } from '@/components/footer';
+import { CleaningHeader, CleaningFooter } from "@/components/cleaning-public";
+
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
@@ -12,8 +12,7 @@ import { Button } from '@/components/ui/button';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { useToast } from '@/hooks/use-toast';
 import { apiRequest } from '@/lib/queryClient';
-import { Calendar, AlertTriangle, CheckCircle, Shield, Clock, Star } from 'lucide-react';
-import { TrustSignals } from '@/components/urgency-banner';
+import { AlertTriangle, CheckCircle, Shield, Clock, Star } from 'lucide-react';
 
 export default function Booking() {
   const [, setLocation] = useLocation();
@@ -164,29 +163,17 @@ export default function Booking() {
         noindex={true}
       />
       
-      <div className="min-h-screen bg-background">
-        <Navigation />
+      <div className="cleaning-public min-h-screen">
+        <CleaningHeader />
         
-        <section className="page-hero py-12 lg:py-16">
-          <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div className="text-center mb-10">
-              <div className="inline-flex items-center justify-center w-16 h-16 bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl mb-6">
-                <Calendar className="w-8 h-8 text-teal-300" />
-              </div>
-              <h1 className="text-4xl lg:text-5xl font-bold text-white mb-5">
-                Schedule Your Cleaning
-              </h1>
-              <p className="text-xl text-emerald-100/80 max-w-3xl mx-auto mb-6">
-                {quoteData ? 'Complete your booking based on your quote' : 'Book a professional cleaning service'}
-              </p>
-              
-              <p className="mt-4 text-sm text-white/75">Choose your preferred date and time. We will confirm availability before scheduling.</p>
-              
-              <div className="mt-4">
-                <TrustSignals />
-              </div>
+        <section className="cleaning-booking">
+          <div className="cleaning-public-wrap cleaning-booking-grid">
+            <div className="cleaning-booking-intro">
+              <p className="cleaning-kicker">Booking request</p>
+              <h1>Request a cleaning.</h1>
+              <p>Tell us where and when you’d like service. Self-Maid will confirm availability and the details before scheduling.</p>
+              <img src="/assets/home/home-living.webp" alt="A bright, tidy living room" width="540" height="360" />
             </div>
-
             <Card>
               <CardHeader>
                 <CardTitle>Booking Information</CardTitle>
@@ -443,7 +430,7 @@ export default function Booking() {
           </div>
         </section>
 
-        <Footer />
+        <CleaningFooter />
       </div>
     </>
   );

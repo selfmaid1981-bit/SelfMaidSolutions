@@ -1,6 +1,6 @@
 import { SEOHead } from '@/components/ui/seo-head';
-import { Navigation } from '@/components/navigation';
-import { Footer } from '@/components/footer';
+import { CleaningHeader, CleaningFooter } from "@/components/cleaning-public";
+
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Shield, Users, Leaf, Clock, Star, Phone, Heart, Award, CheckCircle } from 'lucide-react';
@@ -54,24 +54,12 @@ export default function About() {
         keywords="cleaning company Montgomery AL, Prattville cleaning service, Selma cleaning company, Homewood cleaners Alabama, Clanton cleaning service, insured cleaners Alabama, background checked cleaners, eco-friendly cleaning Montgomery, family owned cleaning business, trusted cleaners Prattville AL, experienced cleaning company Montgomery, professional cleaning team Alabama, licensed and insured cleaners Montgomery, bonded cleaning service Prattville, local cleaning company Montgomery AL, established cleaning business Alabama, reliable cleaners Prattville, Montgomery area cleaning service, best cleaning company Montgomery, top rated cleaners Prattville AL, 5 star cleaning service Montgomery, woman owned cleaning business Alabama, veteran owned cleaning Montgomery, minority owned cleaning service Prattville, BBB accredited cleaning Alabama, highly rated cleaners Montgomery, Google 5 star cleaning Prattville, Yelp best cleaning Montgomery, Nextdoor recommended cleaning Alabama, Angi certified cleaner Montgomery, HomeAdvisor approved Prattville, Thumbtack top pro cleaning Alabama, customer reviews cleaning Montgomery, testimonials cleaning Prattville, before after cleaning photos Montgomery, cleaning company values Alabama"
       />
       
-      <div className="min-h-screen bg-background">
-        <Navigation />
+      <div className="cleaning-public min-h-screen">
+        <CleaningHeader />
         
-        {/* Hero Section */}
-        <section className="bg-[#1F2A37] py-14 lg:py-20">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-            <div className="inline-flex items-center gap-2 bg-[#C6A969]/15 border border-[#C6A969]/30 text-[#C6A969] px-4 py-2 rounded-full text-sm font-semibold mb-6">
-              <Heart className="w-4 h-4" />
-              Family-Owned Since 2009
-            </div>
-            <h1 className="text-4xl lg:text-5xl font-bold text-white mb-5 font-serif italic">
-              About Self-Maid Cleaning
-            </h1>
-            <p className="text-xl text-white/70 max-w-3xl mx-auto">
-              Your trusted cleaning partner in Alabama, dedicated to providing professional, reliable service every time.
-            </p>
-          </div>
-        </section>
+        <section className="cleaning-intro"><div className="cleaning-public-wrap">
+          <p className="cleaning-kicker">Self-Maid Cleaning Solutions</p><h1>About Self-Maid</h1><p>Meet Michelle and the family-owned business serving Central Alabama since 2009.</p>
+        </div></section>
 
         {/* Meet Michelle - Owner Bio Section */}
         <section className="py-16 bg-[#f5f0eb]">
@@ -260,7 +248,7 @@ export default function About() {
           </div>
         </section>
 
-        <Footer />
+        <CleaningFooter />
       </div>
     </>
   );

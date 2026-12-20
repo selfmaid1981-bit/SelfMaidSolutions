@@ -1,10 +1,10 @@
 import { SEOHead } from '@/components/ui/seo-head';
-import { Navigation } from '@/components/navigation';
-import { Footer } from '@/components/footer';
+import { CleaningHeader, CleaningFooter } from "@/components/cleaning-public";
+
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Phone, MessageCircle, HelpCircle } from 'lucide-react';
+import { Phone, MessageCircle } from 'lucide-react';
 
 const faqs = [
   {
@@ -78,23 +78,12 @@ export default function FAQ() {
         keywords="cleaning service FAQ, Alabama cleaning questions, Self-Maid cleaning answers, cleaning service information, residential cleaning FAQ, Montgomery cleaning FAQ, Prattville cleaning questions, how much does house cleaning cost Alabama, cleaning service pricing Montgomery, how often should I clean my house, professional cleaning questions Prattville, do cleaners bring supplies Montgomery, what does deep cleaning include Alabama, cleaning service schedule Prattville AL, residential cleaning questions Montgomery, commercial cleaning FAQ Alabama, Airbnb cleaning questions Montgomery, move out cleaning FAQ Prattville, Selma cleaning FAQ, Homewood cleaning questions, Clanton cleaning answers, what to expect house cleaning Montgomery, how to prepare for cleaners Prattville, cleaning service guarantee Alabama, satisfaction guarantee cleaning Montgomery, re-clean policy Prattville, tipping house cleaners Montgomery, how much tip cleaning service Alabama, booking cleaning service Prattville, cancellation policy cleaning Montgomery, same day booking cleaning Alabama, recurring cleaning discount Montgomery, first time cleaning Prattville"
       />
       
-      <div className="min-h-screen bg-background">
-        <Navigation />
+      <div className="cleaning-public min-h-screen">
+        <CleaningHeader />
         
-        {/* Hero Section */}
-        <section className="bg-[#1F2A37] py-12 lg:py-16">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-            <div className="w-16 h-16 mx-auto mb-6 rounded-2xl bg-[#C6A969]/15 flex items-center justify-center">
-              <HelpCircle className="w-8 h-8 text-[#C6A969]" />
-            </div>
-            <h1 className="text-4xl lg:text-5xl font-bold text-white mb-5 font-serif italic">
-              Frequently Asked Questions
-            </h1>
-            <p className="text-xl text-white/70 max-w-3xl mx-auto">
-              Got questions? We've got answers! Find everything you need to know about our cleaning services.
-            </p>
-          </div>
-        </section>
+        <section className="cleaning-intro"><div className="cleaning-public-wrap">
+          <p className="cleaning-kicker">Self-Maid Cleaning Solutions</p><h1>Cleaning questions, answered.</h1><p>Find answers about service options, scheduling, and what to expect on cleaning day.</p>
+        </div></section>
 
         {/* FAQ Section */}
         <section className="py-16 lg:py-24">
@@ -164,7 +153,7 @@ export default function FAQ() {
           </div>
         </section>
 
-        <Footer />
+        <CleaningFooter />
       </div>
     </>
   );
