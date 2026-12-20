@@ -1,0 +1,4 @@
+project_id = "self-maid-solutions"
+
+[functions.selfmaid-cleaner-applications]
+verify_jwt = false
