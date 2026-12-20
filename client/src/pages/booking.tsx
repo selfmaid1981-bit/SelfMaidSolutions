@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useLocation } from 'wouter';
 import { useMutation } from '@tanstack/react-query';
 import { SEOHead } from '@/components/ui/seo-head';
-import { CleaningHeader, CleaningFooter } from "@/components/cleaning-public";
+import { CleaningHeader, CleaningFooter, CleaningPhotoIntro } from "@/components/cleaning-public";
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
@@ -166,14 +166,10 @@ export default function Booking() {
       <div className="cleaning-public min-h-screen">
         <CleaningHeader />
         
-        <section className="cleaning-booking">
-          <div className="cleaning-public-wrap cleaning-booking-grid">
-            <div className="cleaning-booking-intro">
-              <p className="cleaning-kicker">Booking request</p>
-              <h1>Request a cleaning.</h1>
-              <p>Tell us where and when you’d like service. Self-Maid will confirm availability and the details before scheduling.</p>
-              <img className="cleaning-editorial-photo" src="/assets/interiors/booking-parlor.webp" alt="An elegant navy sitting room with ivory seating" width="1200" height="800" />
-            </div>
+        <CleaningPhotoIntro scene="booking" label="Booking request" title="Request a cleaning."
+          description="Tell us where and when you’d like service. Self-Maid will confirm availability and the details before scheduling." />
+        <section className="cleaning-booking" aria-label="Booking request form">
+          <div className="cleaning-public-wrap cleaning-booking-form">
             <Card>
               <CardHeader>
                 <CardTitle className="cleaning-content-title">Booking Information</CardTitle>

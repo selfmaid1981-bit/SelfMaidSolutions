@@ -1,5 +1,5 @@
 import { SEOHead } from '@/components/ui/seo-head';
-import { CleaningHeader, CleaningFooter } from "@/components/cleaning-public";
+import { CleaningHeader, CleaningFooter, CleaningPhotoIntro } from "@/components/cleaning-public";
 
 import { QuickBookingForm } from '@/components/quick-booking-form';
 import { Card, CardContent } from '@/components/ui/card';
@@ -188,10 +188,10 @@ export default function Services() {
       <div className="cleaning-public min-h-screen">
         <CleaningHeader />
         
-        <section className="cleaning-intro"><div className="cleaning-public-wrap cleaning-services-grid">
-          <div><p className="cleaning-kicker">Cleaning services</p><h1>A clean that fits your space.</h1><p>Compare recurring, deep, move-out, rental, and commercial cleaning across Central Alabama.</p><a href="/quote" className="cleaning-primary" data-testid="hero-get-quote-btn">Get a cleaning quote →</a></div>
-          <img className="cleaning-editorial-photo" src="/assets/interiors/services-marble.webp" alt="An immaculate marble bathroom with an arched window" width="1200" height="800" fetchPriority="high" />
-        </div></section>
+        <CleaningPhotoIntro scene="services" label="Cleaning services" title="A clean that fits your space."
+          description="Compare recurring, deep, move-out, rental, and commercial cleaning across Central Alabama.">
+          <a href="/quote" className="cleaning-primary" data-testid="hero-get-quote-btn">Get a cleaning quote →</a>
+        </CleaningPhotoIntro>
         <nav className="cleaning-public-wrap cleaning-service-index" aria-label="Jump to a cleaning service">
           {serviceDetails.map(service => <a key={service.id} href={`#service-${service.id}`}>{service.title}</a>)}
         </nav>

@@ -1,4 +1,34 @@
+import { useId, type ReactNode } from "react";
 import "./cleaning-public.css";
+
+const photoIntros = {
+  services: "services-marble-pink-gold.webp",
+  quote: "quote-detail-pink.webp",
+  booking: "booking-parlor-pink.webp",
+};
+
+export function CleaningPhotoIntro({ scene, label, title, description, children }: {
+  scene: keyof typeof photoIntros;
+  label: string;
+  title: string;
+  description: string;
+  children?: ReactNode;
+}) {
+  const headingId = useId();
+  return (
+    <section className={`cleaning-intro cleaning-photo-intro cleaning-photo-intro--${scene}`} aria-labelledby={headingId}>
+      <img className="cleaning-intro-photo" src={`/assets/interiors/${photoIntros[scene]}`} width="1200" height="800" alt="" fetchPriority="high" />
+      <div className="cleaning-public-wrap">
+        <div className="cleaning-photo-copy">
+          <p className="cleaning-kicker">{label}</p>
+          <h1 id={headingId}>{title}</h1>
+          <p>{description}</p>
+          {children}
+        </div>
+      </div>
+    </section>
+  );
+}
 
 function CleaningCrest() {
   return (

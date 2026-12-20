@@ -2,7 +2,7 @@ import { useState, useMemo, useEffect, useCallback, useRef } from 'react';
 import { useLocation } from 'wouter';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { SEOHead } from '@/components/ui/seo-head';
-import { CleaningHeader, CleaningFooter } from "@/components/cleaning-public";
+import { CleaningHeader, CleaningFooter, CleaningPhotoIntro } from "@/components/cleaning-public";
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Alert, AlertDescription } from '@/components/ui/alert';
@@ -271,16 +271,10 @@ export default function Quote() {
       <div className="cleaning-public min-h-screen">
         <CleaningHeader />
 
-        <section className="sm-estimate sm-quote-page" aria-labelledby="sm-quote-heading">
+        <CleaningPhotoIntro scene="quote" label="Cleaning estimates" title="A quote for your home."
+          description="Choose your service and share a few details to see an estimated total." />
+        <section className="sm-estimate sm-quote-page" aria-label="Cleaning estimate calculator">
           <div className="sm-estimate-shell">
-            <div className="sm-quote-intro">
-              <div>
-                <p className="sm-estimate-kicker">Cleaning estimates</p>
-                <h1 id="sm-quote-heading">A quote for your home.</h1>
-                <p>Choose your service and share a few details to see an estimated total.</p>
-              </div>
-              <img className="cleaning-editorial-photo" src="/assets/interiors/quote-detail.webp" alt="Polished white marble and navy cabinetry" width="1200" height="800" />
-            </div>
             <div className="sm-quote-grid">
               <div>
                 <Card className="sm-estimate-card sm-quote-card">

@@ -37,7 +37,7 @@
 
 .cleaning-public .cleaning-primary,
 .cleaning-public .sm-estimate .sm-estimate-primary,
-.cleaning-booking-grid [data-testid="button-submit-booking"] {
+.cleaning-booking-form [data-testid="button-submit-booking"] {
   display: inline-flex;
   justify-content: center;
   align-items: center;
@@ -53,7 +53,7 @@
 }
 .cleaning-public .cleaning-primary:hover,
 .cleaning-public .sm-estimate .sm-estimate-primary:not(:disabled):hover,
-.cleaning-booking-grid [data-testid="button-submit-booking"]:hover { background: var(--clean-metal); color: #142035; filter: brightness(1.08); }
+.cleaning-booking-form [data-testid="button-submit-booking"]:hover { background: var(--clean-metal); color: #142035; filter: brightness(1.08); }
 
 .cleaning-public-footer { padding-block: clamp(28px, 5vw, 58px); border-top: 1px solid var(--clean-gold-line); font-size: .9rem; }
 .cleaning-public-footer .cleaning-public-wrap { display: flex; justify-content: space-between; align-items: start; gap: 20px 30px; flex-wrap: wrap; }
@@ -61,28 +61,26 @@
 .cleaning-public-footer nav a { min-height: 26px; }
 .cleaning-public-footer p { color: #cad3e1; }
 
-.cleaning-intro, .cleaning-booking, .cleaning-public .sm-estimate {
+.cleaning-intro {
   background: radial-gradient(ellipse at 85% 8%, #24344f 0, transparent 65%), var(--clean-night);
   color: #fff;
   padding-block: clamp(38px, 6vw, 82px);
+  border-bottom: 1px solid var(--clean-gold-line);
 }
-.cleaning-intro { border-bottom: 1px solid var(--clean-gold-line); }
-.cleaning-intro h1, .cleaning-booking h1, .cleaning-public .sm-quote-intro h1 {
+.cleaning-intro h1 {
   font: 600 clamp(38px, 5.4vw, 76px)/1.04 "Playfair Display", Georgia, serif;
   letter-spacing: -.039em;
   color: #f9fafc;
   margin: 0 0 .25em;
   text-wrap: balance;
 }
-.cleaning-intro p:not(.cleaning-kicker),
-.cleaning-booking-intro p:not(.cleaning-kicker),
-.cleaning-public .sm-quote-intro p:not(.sm-estimate-kicker) {
+.cleaning-intro p:not(.cleaning-kicker) {
   color: #dce4f0;
   font-size: clamp(1rem, 1.5vw, 1.19rem);
   line-height: 1.58;
   max-width: 55ch;
 }
-.cleaning-kicker, .cleaning-public .sm-quote-intro .sm-estimate-kicker {
+.cleaning-kicker {
   display: flex;
   align-items: center;
   gap: .8rem;
@@ -93,33 +91,52 @@
   text-transform: uppercase;
   margin-bottom: .85rem;
 }
-.cleaning-kicker::before, .cleaning-public .sm-quote-intro .sm-estimate-kicker::before {
+.cleaning-kicker::before {
   content: "";
   width: 29px;
   height: 1px;
   flex: 0 0 29px;
   background: var(--clean-gold-line);
 }
-.cleaning-intro .cleaning-primary, .cleaning-booking-intro .cleaning-primary { margin-top: 1.25rem; }
-.cleaning-services-grid, .cleaning-booking-grid, .cleaning-public .sm-quote-intro {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+.cleaning-intro .cleaning-primary { margin-top: 1.25rem; }
+.cleaning-photo-intro {
+  --photo-position: center 55%;
+  --photo-shade: linear-gradient(90deg, #0b122014 5%, #0b122065 42%, #0b1220e8 62%, #0b1220fa 100%);
+  --mobile-photo-position: 12% center;
+  position: relative;
+  isolation: isolate;
+  display: flex;
   align-items: center;
-  gap: clamp(24px, 5vw, 64px);
+  min-height: clamp(350px, 35vw, 515px);
 }
-.cleaning-editorial-photo {
-  display: block;
+.cleaning-photo-intro::before,
+.cleaning-intro-photo {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
-  aspect-ratio: 1.65;
-  object-fit: cover;
-  border: 1px solid var(--clean-gold-line);
-  padding: 5px;
-  border-radius: 3px;
-  background: var(--clean-deep);
+  height: 100%;
 }
-.cleaning-public .sm-quote-intro { grid-template-columns: minmax(0, 1fr) minmax(0, .78fr); text-align: left; }
-.cleaning-public .sm-quote-intro .cleaning-editorial-photo { aspect-ratio: 2.2; }
+.cleaning-intro-photo {
+  z-index: -2;
+  object-fit: cover;
+  object-position: var(--photo-position);
+}
+.cleaning-photo-intro::before { content: ""; z-index: -1; background: var(--photo-shade); }
+.cleaning-photo-intro--quote { --photo-position: center 31%; --mobile-photo-position: left center; }
+.cleaning-photo-intro--booking {
+  --photo-position: center 46%;
+  --mobile-photo-position: center;
+  --photo-shade: linear-gradient(90deg, #0b1220fa 0%, #0b1220eb 30%, #0b122070 52%, #0b122014 93%);
+}
+.cleaning-photo-copy { width: min(47%, 510px); margin-inline-start: auto; }
+.cleaning-photo-intro--booking .cleaning-photo-copy { margin-inline: 0 auto; }
+.cleaning-photo-copy h1 { text-wrap: initial; }
+.cleaning-booking,
+.cleaning-public .sm-estimate {
+  background: #edf1f6;
+  color: var(--clean-ink);
+  padding-block: clamp(26px, 4vw, 58px);
+}
 .cleaning-public .sm-estimate {
   --estimate-ink: var(--clean-ink);
   --estimate-muted: var(--clean-muted);
@@ -127,7 +144,7 @@
   --estimate-display: "Playfair Display", Georgia, serif;
 }
 .cleaning-public .sm-estimate-card,
-.cleaning-booking-grid > div:last-child,
+.cleaning-booking-form > div,
 .cleaning-application-card {
   border: 1px solid var(--clean-line);
   border-top: 3px solid var(--clean-gold-line);
@@ -142,10 +159,8 @@
 .cleaning-public .sm-estimate-price { color: var(--clean-ink); }
 .cleaning-public .sm-quote-card :is(input:not([type=checkbox]), button[role=combobox]),
 .cleaning-application-control { border-color: var(--input); background: #fff; color: var(--clean-ink); }
-.cleaning-booking-grid { align-items: start; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); }
-.cleaning-booking-grid > div:last-child { min-width: 0; }
-.cleaning-booking-intro .cleaning-editorial-photo { margin-top: 25px; }
-.cleaning-booking-grid > div:last-child h3, .cleaning-content-title {
+.cleaning-booking-form { max-width: 760px; }
+.cleaning-content-title {
   font: 600 clamp(1.5rem, 3vw, 2.2rem)/1.16 "Playfair Display", Georgia, serif;
   color: var(--clean-ink);
 }
@@ -166,8 +181,13 @@
   .cleaning-public-header nav a { font-size: .84rem; }
   .cleaning-crest { width: 101px; height: 60px; }
   .cleaning-call { display: none; }
-  .cleaning-services-grid, .cleaning-booking-grid, .cleaning-public .sm-quote-intro { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .cleaning-services-grid .cleaning-editorial-photo, .cleaning-public .sm-quote-intro .cleaning-editorial-photo { aspect-ratio: 2; }
-  .cleaning-booking-intro .cleaning-editorial-photo { aspect-ratio: 2.85; }
+  .cleaning-photo-intro {
+    --photo-shade: linear-gradient(0deg, #0b1220fa 0%, #0b1220e8 34%, #0b122090 59%, #0b122021 88%);
+    --photo-position: var(--mobile-photo-position);
+    align-items: end;
+    min-height: clamp(400px, 112vw, 465px);
+    padding-block: 140px 28px;
+  }
+  .cleaning-photo-copy { width: min(100%, 510px); margin-inline: 0; }
 }
 
