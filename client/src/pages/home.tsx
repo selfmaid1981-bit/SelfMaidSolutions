@@ -21,7 +21,7 @@ const description = "Family-owned cleaning for homes, offices, and rentals in Mo
 export default function Home() {
   return (
     <div className="sm-home">
-      <SEOHead title={title} description={description} canonical="https://selfmaidllc.com/" ogImage="https://selfmaidllc.com/assets/home/home-hero.webp" />
+      <SEOHead title={title} description={description} canonical="https://selfmaidllc.com/" ogImage="https://selfmaidllc.com/assets/home/cleaner-hero-gold.webp" />
       <a className="sm-home-skip" href="#main">Skip to content</a>
       <header className="sm-home-wrap sm-home-header">
         <a className="sm-home-brand" href="/" aria-label="Self-Maid Cleaning Solutions home">
@@ -36,6 +36,10 @@ export default function Home() {
       <main id="main">
         <section className="sm-home-hero sm-home-wrap" aria-labelledby="sm-home-title">
           <div className="sm-home-hero-copy">
+            <div className="sm-home-crest" aria-hidden="true">
+              <img src="/assets/home/self-maid-gold-crest.webp" alt="" width="680" height="680" />
+              <span className="sm-home-crest-shine" />
+            </div>
             <p className="sm-home-kicker">Professional cleaning · Central Alabama</p>
             <h1 id="sm-home-title">Come home<br />{" "}to <em>clean.</em></h1>
             <p>Family-owned cleaning for homes, offices, and rentals in Montgomery, Prattville, and across Central Alabama.</p>
@@ -44,7 +48,16 @@ export default function Home() {
               <a className="sm-home-button sm-home-secondary" href="/booking">Request a booking</a>
             </div>
           </div>
-          <img src="/assets/home/home-hero.webp" alt="A bright, clean kitchen with white cabinets and a stone island" width="1280" height="854" fetchPriority="high" />
+          <img
+            className="sm-home-hero-photo"
+            src="/assets/home/cleaner-hero-gold.webp"
+            srcSet="/assets/home/cleaner-hero-compact.webp 658w, /assets/home/cleaner-hero-gold.webp 1097w"
+            sizes="(max-width: 700px) calc(100vw - 32px), (max-width: 1400px) 51vw, 690px"
+            alt="A Black woman in a charcoal apron wipes a kitchen counter with a cloth."
+            width="1097"
+            height="1200"
+            fetchPriority="high"
+          />
         </section>
         <div className="sm-home-trust">
           <ul className="sm-home-wrap">
