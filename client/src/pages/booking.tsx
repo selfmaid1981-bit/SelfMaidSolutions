@@ -176,7 +176,7 @@ export default function Booking() {
             </div>
             <Card>
               <CardHeader>
-                <CardTitle>Booking Information</CardTitle>
+                <CardTitle className="cleaning-content-title">Booking Information</CardTitle>
               </CardHeader>
               <CardContent>
                 <form onSubmit={handleSubmit} className="space-y-6">
@@ -200,9 +200,9 @@ export default function Booking() {
                   )}
 
                   {/* Disclaimer Alert */}
-                  <Alert className="bg-amber-50 border-amber-200">
-                    <AlertTriangle className="h-4 w-4 text-amber-600" />
-                    <AlertDescription className="text-amber-800 text-sm space-y-2">
+                  <Alert className="bg-slate-50 border-slate-200">
+                    <AlertTriangle className="h-4 w-4 text-slate-600" />
+                    <AlertDescription className="text-slate-700 text-sm space-y-2">
                       <p><strong>Important Disclaimer:</strong></p>
                       <p>Each quote must be approved by Self-Maid Cleaning Solutions. You will be contacted as soon as your booking request is received. Booking is not guaranteed by this website. Final confirmation is subject to Self-Maid's approval and service availability.</p>
                     </AlertDescription>

@@ -87,18 +87,18 @@ function CountdownTimer({ seconds, onExpire }: { seconds: number; onExpire: () =
     <div className="space-y-2">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Timer className={`w-4 h-4 ${isUrgent ? 'text-[#C6A969] animate-pulse' : 'text-orange-500'}`} />
-          <span className={`text-sm font-semibold ${isUrgent ? 'text-[#C6A969]' : 'text-orange-600'}`}>
+          <Timer className={`w-4 h-4 ${isUrgent ? 'text-[#C6A969] animate-pulse' : 'text-slate-600'}`} />
+          <span className={`text-sm font-semibold ${isUrgent ? 'text-[#C6A969]' : 'text-slate-600'}`}>
             Offer expires in
           </span>
         </div>
-        <span className={`text-lg font-bold font-mono ${isUrgent ? 'text-[#C6A969]' : 'text-orange-700'}`}>
+        <span className={`text-lg font-bold font-mono ${isUrgent ? 'text-[#C6A969]' : 'text-slate-700'}`}>
           {mins}:{secs.toString().padStart(2, '0')}
         </span>
       </div>
       <div className="w-full bg-gray-200 rounded-full h-1.5">
         <div
-          className={`h-1.5 rounded-full transition-all duration-1000 ${isUrgent ? 'bg-[#C6A969]' : 'bg-orange-500'}`}
+          className={`h-1.5 rounded-full transition-all duration-1000 ${isUrgent ? 'bg-[#C6A969]' : 'bg-slate-500'}`}
           style={{ width: `${pct}%` }}
         />
       </div>
@@ -348,7 +348,7 @@ export default function Quote() {
 
                     <div className="space-y-2">
                       <Label htmlFor="sqft" className="flex items-center gap-1.5">
-                        <Ruler className="w-4 h-4 text-orange-500" />
+                        <Ruler className="w-4 h-4 text-slate-600" />
                         Square Footage
                         <span className="text-xs text-muted-foreground font-normal">(optional — overrides bed/bath estimate)</span>
                       </Label>
@@ -493,14 +493,14 @@ export default function Quote() {
                         </div>
 
                         {showIncentive && !discountExpired && (
-                          <div className="rounded-xl border-2 border-orange-400 bg-gradient-to-br from-orange-50 to-amber-50 dark:from-orange-950/30 dark:to-amber-950/30 p-4 space-y-3" data-testid="incentive-panel">
+                          <div className="rounded-xl border-2 border-slate-300 bg-gradient-to-br from-slate-100 to-white p-4 space-y-3" data-testid="incentive-panel">
                             <div className="flex items-center gap-2">
-                              <div className="w-8 h-8 bg-gradient-to-br from-orange-500 to-[#C6A969] rounded-lg flex items-center justify-center">
+                              <div className="w-8 h-8 bg-gradient-to-br from-slate-700 to-[#253854] rounded-lg flex items-center justify-center">
                                 <Zap className="w-4 h-4 text-white" />
                               </div>
                               <div>
-                                <p className="font-bold text-orange-800 dark:text-orange-200">{DISCOUNT_PERCENT}% Off — Book Now!</p>
-                                <p className="text-xs text-orange-600 dark:text-orange-400">Limited time offer for new customers</p>
+                                <p className="font-bold text-slate-900">{DISCOUNT_PERCENT}% Off — Book Now!</p>
+                                <p className="text-xs text-slate-600">Limited time offer for new customers</p>
                               </div>
                             </div>
                             <CountdownTimer seconds={COUNTDOWN_SECONDS} onExpire={handleDiscountExpired} />
@@ -515,9 +515,9 @@ export default function Quote() {
                         )}
 
                         <div className="pt-6 border-t space-y-3">
-                          <Alert className="bg-amber-50 border-amber-200">
-                            <AlertTriangle className="h-4 w-4 text-amber-600" />
-                            <AlertDescription className="text-amber-800 text-xs">
+                          <Alert className="bg-slate-50 border-slate-200">
+                            <AlertTriangle className="h-4 w-4 text-slate-600" />
+                            <AlertDescription className="text-slate-700 text-xs">
                               <strong>Important:</strong> Each quote must be approved by Self-Maid. You will be contacted as soon as your booking request is received. Booking is not guaranteed by this website.
                             </AlertDescription>
                           </Alert>
