@@ -128,7 +128,11 @@ export default function Home() {
       </main>
       <footer className="sm-home-footer">
         <div className="sm-home-wrap">
-          <div><Brand /><p>Family-owned since 2009.</p></div>
+          <div>
+            <Brand />
+            <p>Family-owned since 2009.</p>
+            <a className="sm-home-apply" href="/apply-to-clean">Apply to Clean <ArrowRight size={14} aria-hidden="true" /></a>
+          </div>
           <nav aria-label="Footer navigation">
             <a href="#services">Services</a><a href="#areas">Service Areas</a>
             <a href="/faq">FAQ</a><a href="/about">About</a><a href="/booking">Request a Booking</a>

@@ -209,6 +209,7 @@
   gap: 20px;
 }
 .sm-home-footer > div > :is(div, nav) { display: grid; justify-items: start; gap: 8px; }
+.sm-home-apply { display: inline-flex; align-items: center; gap: 5px; color: #ebd4b7; font-weight: 750; }
 .sm-home-copyright {
   grid-column: 1 / -1;
   border-top: 1px solid #fff2;
