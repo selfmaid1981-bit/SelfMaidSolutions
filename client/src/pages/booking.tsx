@@ -172,7 +172,7 @@ export default function Booking() {
               <p className="cleaning-kicker">Booking request</p>
               <h1>Request a cleaning.</h1>
               <p>Tell us where and when you’d like service. Self-Maid will confirm availability and the details before scheduling.</p>
-              <img src="/assets/home/home-living.webp" alt="A bright, tidy living room" width="540" height="360" />
+              <img className="cleaning-editorial-photo" src="/assets/interiors/booking-parlor.webp" alt="An elegant navy sitting room with ivory seating" width="1200" height="800" />
             </div>
             <Card>
               <CardHeader>

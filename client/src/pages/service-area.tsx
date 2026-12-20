@@ -1,7 +1,6 @@
 import { useParams, Link } from 'wouter';
 import { SEOHead } from '@/components/ui/seo-head';
-import { Navigation } from '@/components/navigation';
-import { Footer } from '@/components/footer';
+import { CleaningHeader, CleaningFooter } from '@/components/cleaning-public';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { SocialProofBar } from '@/components/social-proof-bar';
@@ -136,8 +135,8 @@ export default function ServiceArea() {
 
   if (!city) {
     return (
-      <div className="min-h-screen bg-white dark:bg-gray-900">
-        <Navigation />
+      <div className="cleaning-public min-h-screen">
+        <CleaningHeader />
         <div className="container mx-auto px-4 py-20 text-center">
           <h1 className="text-3xl font-bold mb-4">Area Not Found</h1>
           <p className="text-gray-600 dark:text-gray-400 mb-8">We couldn't find that service area. Check out our available locations below.</p>
@@ -152,7 +151,7 @@ export default function ServiceArea() {
             ))}
           </div>
         </div>
-        <Footer />
+        <CleaningFooter />
       </div>
     );
   }
@@ -188,7 +187,7 @@ export default function ServiceArea() {
   };
 
   return (
-    <div className="min-h-screen bg-white dark:bg-gray-900">
+    <div className="cleaning-public min-h-screen">
       <SEOHead
         title={`Cleaning Services ${city.name} AL | House Cleaning & Maid Service | Self-Maid`}
         description={`Top-rated cleaning services in ${city.name}, Alabama. Residential, commercial, Airbnb, move-in/out cleaning. Serving ${city.county} since 2009. Insured & bonded. Call (334) 669-4824.`}
@@ -196,10 +195,10 @@ export default function ServiceArea() {
         canonical={`https://selfmaidllc.com/services/${city.slug}`}
         structuredData={structuredData}
       />
-      <Navigation />
+      <CleaningHeader />
 
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-[#0a1525] via-[#1F2A37] to-[#0a1525] text-white py-20 md:py-28">
+      <section className="cleaning-intro relative text-white">
         <div className="absolute inset-0 bg-black/30" />
         <div className="relative container mx-auto px-4 text-center">
           <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full mb-6">
@@ -313,7 +312,7 @@ export default function ServiceArea() {
       </section>
 
       {/* Trust Section */}
-      <section className="py-16 deep-teal-bg text-white">
+      <section className="py-16 bg-[var(--clean-night)] text-white">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-12">Trusted by 500+ Alabama Families</h2>
           <div className="grid md:grid-cols-4 gap-8 max-w-4xl mx-auto text-center">
@@ -386,7 +385,7 @@ export default function ServiceArea() {
         </div>
       </section>
 
-      <Footer />
+      <CleaningFooter />
     </div>
   );
 }

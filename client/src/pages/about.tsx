@@ -62,15 +62,15 @@ export default function About() {
         </div></section>
 
         {/* Meet Michelle - Owner Bio Section */}
-        <section className="py-16 bg-[#f5f0eb]">
+        <section className="py-16 bg-[var(--clean-surface)]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
               <div className="order-2 lg:order-1">
-                <div className="inline-flex items-center gap-2 text-[#C6A969] font-medium mb-4">
-                  <Star className="w-5 h-5 fill-[#C6A969]" />
+                <div className="inline-flex items-center gap-2 text-primary font-semibold mb-4">
+                  <Star className="w-5 h-5 fill-[var(--clean-gold)]" />
                   Meet The Owner
                 </div>
-                <h2 className="text-3xl lg:text-4xl font-bold text-[#1F2A37] mb-6 font-serif italic">
+                <h2 className="cleaning-content-title mb-6">
                   Hi, I'm Michelle
                 </h2>
                 <div className="space-y-4 text-muted-foreground text-lg">
@@ -231,7 +231,7 @@ export default function About() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a 
                 href="tel:334-669-4824"
-                className="bg-[#C6A969] hover:bg-[#B8985A] text-[#1F2A37] px-8 py-4 rounded-lg text-lg font-bold transition-colors inline-flex items-center justify-center shadow-lg"
+                className="cleaning-primary"
                 data-testid="about-cta-phone"
               >
                 <Phone className="w-5 h-5 mr-2" />

@@ -279,6 +279,7 @@ export default function Quote() {
                 <h1 id="sm-quote-heading">A quote for your home.</h1>
                 <p>Choose your service and share a few details to see an estimated total.</p>
               </div>
+              <img className="cleaning-editorial-photo" src="/assets/interiors/quote-detail.webp" alt="Polished white marble and navy cabinetry" width="1200" height="800" />
             </div>
             <div className="sm-quote-grid">
               <div>
@@ -423,7 +424,7 @@ export default function Quote() {
                           <p className="sm-estimate-kicker mb-2">Estimated Total</p>
                           {showIncentive && !discountExpired ? (
                             <>
-                              <p className="text-2xl text-[#785c61] line-through">${quote}</p>
+                              <p className="text-2xl text-muted-foreground line-through">${quote}</p>
                               <p className="sm-estimate-price" data-testid="quote-total">
                                 ${discountedPrice}
                               </p>
@@ -439,10 +440,10 @@ export default function Quote() {
                               </p>
                             </>
                           )}
-                          <p className="text-[#654d54] text-sm mt-2">
+                          <p className="text-muted-foreground text-sm mt-2">
                             {frequency !== 'onetime' ? 'per service' : 'one-time service'}
                           </p>
-                          <div className="mt-3 inline-flex items-center gap-1.5 bg-white/75 border border-[#e3c9c3] px-4 py-1.5 rounded-full text-[#64424c] text-xs font-semibold relative z-10">
+                          <div className="mt-3 inline-flex items-center gap-1.5 bg-white/75 border px-4 py-1.5 rounded-full text-foreground text-xs font-semibold relative z-10">
                             <Sparkles className="w-3.5 h-3.5" />
                             No hidden fees — ever
                           </div>

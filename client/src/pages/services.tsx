@@ -4,23 +4,6 @@ import { CleaningHeader, CleaningFooter } from "@/components/cleaning-public";
 import { QuickBookingForm } from '@/components/quick-booking-form';
 import { Card, CardContent } from '@/components/ui/card';
 import { Check, X, Star, AlertCircle } from 'lucide-react';
-import residentialImage from '@assets/stock_images/professional_house_c_e14d1c08.jpg';
-import deepCleaningImage from '@assets/stock_images/deep_cleaning_kitche_676b17fb.jpg';
-import commercialImage from '@assets/stock_images/commercial_office_cl_ccd81be4.jpg';
-import airbnbImage from '@assets/stock_images/airbnb_vacation_rent_f4a32ec6.jpg';
-import moveoutImage from '@assets/stock_images/move_out_cleaning_em_6d539a21.jpg.png';
-import apartmentImage from '@assets/stock_images/apartment_cleaning_p_7464443a.jpg';
-import dormImage from '@assets/stock_images/student_dorm_room_cl_f32964a4.jpg.png';
-
-const serviceImages: Record<string, string> = {
-  residential: residentialImage,
-  deep: deepCleaningImage,
-  commercial: commercialImage,
-  airbnb: airbnbImage,
-  moveout: moveoutImage,
-  apartment: apartmentImage,
-  dorm: dormImage,
-};
 
 const serviceDetails = [
   {
@@ -207,7 +190,7 @@ export default function Services() {
         
         <section className="cleaning-intro"><div className="cleaning-public-wrap cleaning-services-grid">
           <div><p className="cleaning-kicker">Cleaning services</p><h1>A clean that fits your space.</h1><p>Compare recurring, deep, move-out, rental, and commercial cleaning across Central Alabama.</p><a href="/quote" className="cleaning-primary" data-testid="hero-get-quote-btn">Get a cleaning quote →</a></div>
-          <img src="/assets/home/home-hero.webp" alt="A bright kitchen with a stone island" width="1280" height="854" fetchPriority="high" />
+          <img className="cleaning-editorial-photo" src="/assets/interiors/services-marble.webp" alt="An immaculate marble bathroom with an arched window" width="1200" height="800" fetchPriority="high" />
         </div></section>
         <nav className="cleaning-public-wrap cleaning-service-index" aria-label="Jump to a cleaning service">
           {serviceDetails.map(service => <a key={service.id} href={`#service-${service.id}`}>{service.title}</a>)}
@@ -217,15 +200,15 @@ export default function Services() {
         <section className="py-8 lg:py-12">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="space-y-8">
-              {serviceDetails.map((service, index) => (
+              {serviceDetails.map((service) => (
                 <Card key={service.id} id={`service-${service.id}`} className="overflow-hidden" data-testid={`service-detail-${service.id}`}>
-                  <div className={`grid grid-cols-1 lg:grid-cols-2 ${index % 2 === 1 ? 'lg:grid-flow-col-dense' : ''}`}>
-                    <div className={`p-6 lg:p-8 ${index % 2 === 1 ? 'lg:col-start-2' : ''}`}>
+                  <div className="grid gap-6 p-5 sm:p-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-10">
+                    <div>
                       <h2 className="text-3xl font-bold text-foreground mb-4">{service.title}</h2>
                       <p className="text-muted-foreground text-lg mb-4">{service.description}</p>
                       <div className="text-2xl font-bold text-primary mb-4">{service.pricing}</div>
                       
-                      <div className="bg-primary/5 border border-primary/20 rounded-lg p-4 mb-6">
+                      <div className="bg-primary/5 border border-primary/20 rounded-lg p-4">
                         <div className="flex items-start gap-3">
                           <Star className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
                           <div>
@@ -234,16 +217,16 @@ export default function Services() {
                           </div>
                         </div>
                       </div>
-                      
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div className="space-y-3">
                           <h3 className="text-lg font-semibold text-foreground flex items-center gap-2">
-                            <Check className="w-5 h-5 text-[#C6A969]" />
+                            <Check className="w-5 h-5 text-primary" />
                             What's Included
                           </h3>
                           {service.features.map((feature, featureIndex) => (
                             <div key={featureIndex} className="flex items-start">
-                              <Check className="w-4 h-4 text-[#C6A969] mr-2 mt-1 flex-shrink-0" />
+                              <Check className="w-4 h-4 text-primary mr-2 mt-1 flex-shrink-0" />
                               <span className="text-muted-foreground text-sm">{feature}</span>
                             </div>
                           ))}
@@ -251,12 +234,12 @@ export default function Services() {
                         
                         <div className="space-y-3">
                           <h3 className="text-lg font-semibold text-foreground flex items-center gap-2">
-                            <AlertCircle className="w-5 h-5 text-amber-500" />
+                            <AlertCircle className="w-5 h-5 text-muted-foreground" />
                             Not Included
                           </h3>
                           {service.notIncluded.map((item, itemIndex) => (
                             <div key={itemIndex} className="flex items-start">
-                              <X className="w-4 h-4 text-amber-500 mr-2 mt-1 flex-shrink-0" />
+                              <X className="w-4 h-4 text-muted-foreground mr-2 mt-1 flex-shrink-0" />
                               <span className="text-muted-foreground text-sm">{item}</span>
                             </div>
                           ))}
@@ -264,15 +247,6 @@ export default function Services() {
                             Need something not listed? Ask us about add-on services!
                           </p>
                         </div>
-                      </div>
-                    </div>
-                    
-                    <div className={`relative overflow-hidden min-h-[300px] lg:min-h-[400px] ${index % 2 === 1 ? 'lg:col-start-1' : ''}`}>
-                      <img 
-                        src={serviceImages[service.id]}
-                        alt={`Professional ${service.title.toLowerCase()}`}
-                        className="absolute inset-0 w-full h-full object-cover"
-                      />
                     </div>
                   </div>
                 </Card>

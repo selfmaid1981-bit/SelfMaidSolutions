@@ -89,7 +89,7 @@ export default function FAQ() {
         <section className="py-16 lg:py-24">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="mb-12">
-              <h2 className="text-3xl font-bold text-foreground mb-4 text-center">
+              <h2 className="cleaning-content-title mb-4 text-center">
                 Common Questions About Our Services
               </h2>
               <p className="text-muted-foreground text-lg text-center">
@@ -124,7 +124,7 @@ export default function FAQ() {
         </section>
 
         {/* Still Have Questions Section */}
-        <section className="py-16 bg-[#1F2A37]">
+        <section className="py-16 bg-[var(--clean-night)]">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h3 className="text-2xl font-bold text-white mb-3 font-serif italic">
               Still Have Questions?
@@ -135,7 +135,7 @@ export default function FAQ() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a 
                 href="tel:334-669-4824"
-                className="bg-[#C6A969] hover:bg-[#B8985A] text-[#1F2A37] px-6 py-3 rounded-lg font-bold transition-colors inline-flex items-center justify-center shadow-lg"
+                className="cleaning-primary"
                 data-testid="faq-cta-phone"
               >
                 <Phone className="w-5 h-5 mr-2" />

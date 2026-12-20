@@ -9,7 +9,7 @@ const fields = [
   { name: "city", label: "City or service area", type: "text", autoComplete: "address-level2" },
 ];
 
-const controlStyle = "mt-1 block w-full rounded-md border border-[#bca586] bg-white px-3 py-2 text-[#291e14]";
+const controlStyle = "cleaning-application-control mt-1 block w-full rounded-md border px-3 py-2";
 
 export default function CleanerApplication() {
   const [error, setError] = useState("");
@@ -60,10 +60,10 @@ export default function CleanerApplication() {
           </div>
         </section>
         <div className="cleaning-public-wrap py-10">
-          <div className="max-w-xl rounded-xl border border-[#ddcdb9] bg-[#fffcf6] p-5 sm:p-8">
+          <div className="cleaning-application-card mx-auto max-w-2xl p-5 sm:p-8">
             {receipt ? (
               <div role="status">
-                <h2 className="text-2xl font-bold">Application received</h2>
+                <h2 className="cleaning-content-title">Application received</h2>
                 <p className="mt-2">Your reference number is {receipt}.</p>
               </div>
             ) : (

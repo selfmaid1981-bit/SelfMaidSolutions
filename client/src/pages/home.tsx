@@ -115,7 +115,7 @@ export default function Home() {
             ))}
           </ul>
         </section>
-        <section className="sm-home-next" aria-labelledby="sm-home-contact">
+        <section className="sm-home-next" id="contact" aria-labelledby="sm-home-contact">
           <div className="sm-home-wrap">
             <h2 id="sm-home-contact">Ready for a Spotless Home?</h2>
             <p>Get a free estimate for your space.</p>
