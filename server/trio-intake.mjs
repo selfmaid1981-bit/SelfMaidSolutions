@@ -27,7 +27,7 @@ async function notifyOwner({ id, kind, name, email, phone, details, isTest }) {
 
   const payload = JSON.stringify({
     from: 'Self-Maid Requests <requests@notify.selfmaidllc.com>',
-    to: ['selfmaidclean@outlook.com'],
+    to: ['selfmaid1981@gmail.com'],
     subject: `${testLabel}Self-Maid ${label} Request #${id}`,
     text,
   });
