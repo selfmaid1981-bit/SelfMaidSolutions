@@ -14,8 +14,7 @@ const CONVERTED_STAGES = ["won", "converted"];
 let isProcessing = false;
 
 function getBookingUrl(): string {
-  const domain = process.env.REPLIT_DOMAINS?.split(",")[0] || "selfmaidllc.com";
-  return `https://${domain}/quote`;
+  return "https://selfmaidllc.com/booking";
 }
 
 async function getQuoteForLead(quoteId: string) {
