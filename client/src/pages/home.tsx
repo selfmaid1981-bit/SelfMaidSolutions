@@ -5,7 +5,7 @@ import {
 import { SEOHead } from "@/components/ui/seo-head";
 import "./cleaning-home.css";
 
-const kitchen = "/assets/home/home-hero.webp";
+const kitchen = "/assets/home/kitchen-navy.jpg";
 const logo = "/assets/logo/self-maid-transparent.png";
 const phone = "tel:+13346694824";
 
@@ -63,7 +63,7 @@ export default function Home() {
       </header>
       <main id="main">
         <section className="sm-home-hero" aria-labelledby="sm-home-title">
-          <img className="sm-home-hero-photo" src={kitchen} alt="" width="1280" height="854" fetchPriority="high" />
+          <img className="sm-home-hero-photo" src={kitchen} alt="" width="1536" height="1024" fetchPriority="high" />
           <div className="sm-home-wrap sm-home-hero-copy">
             <p className="sm-home-kicker">Central Alabama</p>
             <h1 id="sm-home-title">Leave the cleaning to us.</h1>
