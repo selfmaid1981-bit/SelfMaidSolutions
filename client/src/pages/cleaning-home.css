@@ -257,9 +257,5 @@
   .sm-home-section h2, .sm-home-next h2 { font-size: clamp(30px, 4.4svh, 40px); }
   .sm-home-services a { padding: 15px; }
 }
-@media (min-width: 960px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
-  html:has(.sm-home) { scroll-snap-type: y proximity; }
-  .sm-home-header, .sm-home-section, .sm-home-areas, .sm-home-next { scroll-snap-align: start; }
-}
 .sm-home-next { background: #edf3fa; color: var(--night); }
 .sm-home-next .sm-home-outline { color: #132d50; }
