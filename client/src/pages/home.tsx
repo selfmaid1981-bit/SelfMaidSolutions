@@ -10,7 +10,12 @@ const logo = "/assets/logo/self-maid-transparent.png";
 const phone = "tel:+13346694824";
 
 // Only add client-approved quotes and matched photos cleared for public use.
-const reviews: { quote: string; author: string; source: string }[] = [];
+// Google Business Profile review excerpts, March 2026.
+const reviews = [
+  { author: "Karen W.", quote: "The Self-Maid LLC crew is professional, polite, and very efficient." },
+  { author: "Yadhi R.", quote: "It’s hard to trust strangers with your personal space, but this team feels like family." },
+  { author: "Jack C.", quote: "Our living room is the heart of our home, and now it beats again." },
+];
 const jobs: { title: string; before: string; after: string }[] = [];
 
 const services = [
@@ -105,11 +110,11 @@ export default function Home() {
             <strong>5.0 on Google</strong>
             <span>See Self-Maid on Google Maps <ArrowRight size={16} aria-hidden="true" /></span>
           </a>
-          {reviews.length > 0 && <div className="sm-proof">{reviews.map(({quote,author,source}) =>
-            <figure key={source + author}>
-              <blockquote cite={source}>“{quote}”</blockquote>
-              <figcaption>{author} · <a href={source}>Read the review</a></figcaption>
-            </figure>)}</div>}
+          <div className="sm-proof">{reviews.map(({quote,author}) =>
+            <figure key={author}>
+              <blockquote>“{quote}”</blockquote>
+              <figcaption><strong>{author}</strong> · Google review</figcaption>
+            </figure>)}</div>
         </section>
         {jobs.length > 0 && <section className="sm-home-wrap sm-home-section" aria-labelledby="recent-cleans">
           <h2 id="recent-cleans">Before and after</h2>

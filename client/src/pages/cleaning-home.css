@@ -104,7 +104,9 @@
 .sm-proof figure { background: white; border: 1px solid #dde2ea; border-radius: 10px; overflow: hidden; }
 .sm-proof img { width: 100%; }
 .sm-proof blockquote, .sm-proof figcaption { padding: 16px; }
-.sm-proof a { text-decoration: underline; }
+.sm-reviews figure { display: flex; flex-direction: column; padding: 6px; }
+.sm-reviews blockquote { font: 1.16rem/1.5 Georgia, serif; }
+.sm-reviews figcaption { margin-top: auto; color: var(--muted); font-size: .88rem; }
 .sm-reviews { padding-bottom: 32px; }
 .sm-rating {
   display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
