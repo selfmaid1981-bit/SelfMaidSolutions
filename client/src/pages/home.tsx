@@ -1,6 +1,6 @@
 import {
   ArrowRight, Award, Building2, CalendarCheck, CalendarDays, Check,
-  House, KeyRound, Package, Phone, ShieldCheck, Sparkles,
+  House, KeyRound, MessageCircle, Package, Phone, ShieldCheck, Sparkles,
 } from "lucide-react";
 import { SEOHead } from "@/components/ui/seo-head";
 import "./cleaning-home.css";
@@ -8,6 +8,10 @@ import "./cleaning-home.css";
 const kitchen = "/assets/home/home-hero.webp";
 const logo = "/assets/logo/self-maid-transparent.png";
 const phone = "tel:+13346694824";
+
+// Only add client-approved quotes and matched photos cleared for public use.
+const reviews: { quote: string; author: string; source: string }[] = [];
+const jobs: { title: string; before: string; after: string }[] = [];
 
 const services = [
   { title: "Residential Cleaning", description: "Weekly, biweekly, or monthly home cleaning.", icon: House, id: "residential" },
@@ -71,7 +75,7 @@ export default function Home() {
               <a className="sm-home-button" href="/quote" data-testid="hero-get-quote-btn">
                 Get a Free Quote <ArrowRight size={17} aria-hidden="true" />
               </a>
-              <a className="sm-home-button sm-home-outline" href="/booking">Request a Booking</a>
+              <a className="sm-home-book" href="/booking">Request a Booking</a>
             </div>
           </div>
         </section>
@@ -95,6 +99,27 @@ export default function Home() {
             ))}
           </ul>
         </section>
+        <section className="sm-home-wrap sm-reviews" aria-label="Customer reviews">
+          <a href="https://maps.google.com/?cid=926447642589325377" className="sm-rating">
+            <span aria-hidden="true">★★★★★</span>
+            <strong>5.0 on Google</strong>
+            <span>See Self-Maid on Google Maps <ArrowRight size={16} aria-hidden="true" /></span>
+          </a>
+          {reviews.length > 0 && <div className="sm-proof">{reviews.map(({quote,author,source}) =>
+            <figure key={source + author}>
+              <blockquote cite={source}>“{quote}”</blockquote>
+              <figcaption>{author} · <a href={source}>Read the review</a></figcaption>
+            </figure>)}</div>}
+        </section>
+        {jobs.length > 0 && <section className="sm-home-wrap sm-home-section" aria-labelledby="recent-cleans">
+          <h2 id="recent-cleans">Before and after</h2>
+          {jobs.map(job => <div className="sm-proof" key={job.title}>
+            {(["before","after"] as const).map(stage => <figure key={stage}>
+              <img loading="lazy" src={job[stage]} alt={job.title + " " + stage + " cleaning"} />
+              <figcaption>{stage === "before" ? "Before" : "After"} · {job.title}</figcaption>
+            </figure>)}
+          </div>)}
+        </section>}
         <section className="sm-home-areas" id="areas" aria-labelledby="sm-home-area">
           <div className="sm-home-wrap">
             <h2 className="sm-home-kicker" id="sm-home-area">Serving Central Alabama.</h2>
@@ -140,6 +165,10 @@ export default function Home() {
           <p className="sm-home-copyright">© {new Date().getFullYear()} Self-Maid LLC</p>
         </div>
       </footer>
+      <nav className="sm-quick-contact" aria-label="Contact Self-Maid">
+        <a href={phone}><Phone size={17} aria-hidden="true" />Call</a>
+        <a href="sms:+13346694824"><MessageCircle size={18} aria-hidden="true" />Text</a>
+      </nav>
     </div>
   );
 }
