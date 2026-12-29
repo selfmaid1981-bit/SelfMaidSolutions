@@ -133,6 +133,12 @@ export const addOnServices = [
 
 export const PET_SURCHARGE = 25;
 
+export function parseSqFt(value: string | number | null | undefined): number {
+  const parsed = typeof value === 'number' ? value : Number(String(value ?? '').trim());
+  if (!Number.isFinite(parsed) || parsed <= 0) return 0;
+  return Math.floor(parsed);
+}
+
 export function estimateSqFt(bedrooms: number, bathrooms: number): number {
   if (bedrooms <= 0 && bathrooms <= 0) return 0;
   return Math.round(400 + (bedrooms * 250) + (bathrooms * 75));
@@ -173,7 +179,7 @@ export function calculateQuotePrice(config: {
   const freq = freqList.find(f => f.value === frequency);
   if (!service || !freq) return 0;
 
-  let sqFt = parseInt(customSqFt) || 0;
+  let sqFt = parseSqFt(customSqFt);
   const beds = parseInt(bedrooms) || 0;
   const baths = parseFloat(bathrooms) || 0;
 

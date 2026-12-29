@@ -6,7 +6,7 @@ import { SEOHead } from "@/components/ui/seo-head";
 import "./cleaning-home.css";
 
 const kitchen = "/assets/home/home-hero.webp";
-const logo = "/assets/home/self-maid-gold-crest.webp";
+const logo = "/assets/logo/self-maid-logo-attached.png";
 const phone = "tel:+13346694824";
 
 const services = [
@@ -65,14 +65,14 @@ export default function Home() {
         <section className="sm-home-hero" aria-labelledby="sm-home-title">
           <img className="sm-home-hero-photo" src={kitchen} alt="" width="1280" height="854" fetchPriority="high" />
           <div className="sm-home-wrap sm-home-hero-copy">
-            <p className="sm-home-kicker">Professional cleaning · Central Alabama</p>
-            <h1 id="sm-home-title">Come Home to Clean.</h1>
-            <p>Family-owned, licensed and insured cleaning across Central Alabama since 2009.</p>
+            <p className="sm-home-kicker">Central Alabama</p>
+            <h1 id="sm-home-title">A clean home. More time.</h1>
+            <p>One-time or recurring house cleaning.</p>
             <div className="sm-home-actions">
               <a className="sm-home-button" href="/quote" data-testid="hero-get-quote-btn">
                 Get a Free Quote <ArrowRight size={17} aria-hidden="true" />
               </a>
-              <a className="sm-home-button sm-home-outline" href="/booking">Book Now</a>
+              <a className="sm-home-button sm-home-outline" href="/booking">Request a Booking</a>
             </div>
           </div>
         </section>
@@ -83,7 +83,7 @@ export default function Home() {
         </ul>
         <section className="sm-home-wrap sm-home-section" id="services" aria-labelledby="sm-home-services">
           <p className="sm-home-kicker">Our Cleaning Services</p>
-          <h2 id="sm-home-services">Professional Cleaning for Every Need</h2>
+          <h2 id="sm-home-services">Cleaning that fits your life.</h2>
           <ul className="sm-home-services">
             {services.map(({ title, description, icon: Icon, id }) => (
               <li key={id}>
@@ -98,14 +98,14 @@ export default function Home() {
         </section>
         <section className="sm-home-areas" id="areas" aria-labelledby="sm-home-area">
           <div className="sm-home-wrap">
-            <h2 className="sm-home-kicker" id="sm-home-area">Serving Central Alabama</h2>
+            <h2 className="sm-home-kicker" id="sm-home-area">Serving Central Alabama.</h2>
             <ul>
               {areas.map(([name, slug]) => <li key={slug}><a href={`/services/${slug}`}>{name}</a></li>)}
             </ul>
           </div>
         </section>
         <section className="sm-home-wrap sm-home-section" aria-labelledby="sm-home-reasons">
-          <h2 id="sm-home-reasons">Why Central Alabama Trusts Self-Maid</h2>
+          <h2 id="sm-home-reasons">The Self-Maid difference.</h2>
           <ul className="sm-home-reasons">
             {reasons.map(({ title, description, icon: Icon }) => (
               <li key={title}>
@@ -117,8 +117,8 @@ export default function Home() {
         </section>
         <section className="sm-home-next" id="contact" aria-labelledby="sm-home-contact">
           <div className="sm-home-wrap">
-            <h2 id="sm-home-contact">Ready for a Spotless Home?</h2>
-            <p>Get a free estimate for your space.</p>
+            <h2 id="sm-home-contact">Your clean starts here.</h2>
+            <p>Tell us about your space and we’ll prepare an estimate.</p>
             <div className="sm-home-actions">
               <a className="sm-home-button sm-home-dark" href="/quote">Get a Free Quote</a>
               <a className="sm-home-button sm-home-outline" href={phone}>Call (334) 669-4824</a>
@@ -138,9 +138,6 @@ export default function Home() {
             <a href="/faq">FAQ</a><a href="/about">About</a><a href="/booking">Request a Booking</a>
           </nav>
           <div><a href={phone}>(334) 669-4824</a><a href="mailto:selfmaidclean@outlook.com">selfmaidclean@outlook.com</a></div>
-          <nav aria-label="Business network">
-            <a href="https://getleadingedge.net/">LeadingEdge</a><a href="https://playhardadvertising.com/">PlayHard</a>
-          </nav>
           <p className="sm-home-copyright">© {new Date().getFullYear()} Self-Maid LLC</p>
         </div>
       </footer>

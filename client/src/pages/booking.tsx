@@ -13,6 +13,7 @@ import { Alert, AlertDescription } from '@/components/ui/alert';
 import { useToast } from '@/hooks/use-toast';
 import { apiRequest } from '@/lib/queryClient';
 import { AlertTriangle, CheckCircle, Shield, Clock, Star } from 'lucide-react';
+import { quoteServiceTypes } from '@/lib/services';
 
 export default function Booking() {
   const [, setLocation] = useLocation();
@@ -32,6 +33,9 @@ export default function Booking() {
   const [specialInstructions, setSpecialInstructions] = useState('');
   const [paymentOption, setPaymentOption] = useState('later');
   const [agreedToTerms, setAgreedToTerms] = useState(false);
+  const [serviceType, setServiceType] = useState('');
+  const [propertySize, setPropertySize] = useState('');
+  const [customSqFt, setCustomSqFt] = useState<number | null>(null);
   
   // Quote data from URL params
   const [quoteData, setQuoteData] = useState<any>(null);
@@ -52,6 +56,7 @@ export default function Booking() {
 
     const frequency = params.get('frequency');
     const propertySize = params.get('propertySize');
+    const customSqFt = params.get('customSqFt');
 
     if (quoteId) {
       setQuoteData({
@@ -66,7 +71,12 @@ export default function Booking() {
         originalPrice: originalPrice ? parseInt(originalPrice) : null,
         frequency: frequency || null,
         propertySize: propertySize || null,
+        customSqFt: customSqFt ? parseInt(customSqFt, 10) || null : null,
       });
+
+      setServiceType(serviceType || '');
+      setPropertySize(propertySize || '');
+      setCustomSqFt(customSqFt ? parseInt(customSqFt, 10) || null : null);
 
       if (quoteName) {
         const [first, last] = quoteName.split(' ');
@@ -87,7 +97,9 @@ export default function Booking() {
         lastName,
         email,
         phone,
-        serviceType: quoteData?.serviceType || '',
+        serviceType: quoteData?.serviceType || serviceType,
+        propertySize: quoteData?.propertySize || propertySize || null,
+        customSqFt: quoteData?.customSqFt || customSqFt || null,
         address,
         city,
         state,
@@ -143,7 +155,7 @@ export default function Booking() {
       return;
     }
 
-    if (!firstName || !lastName || !email || !phone || !address || !city || !zipCode || !preferredDate || !preferredTime) {
+    if (!serviceType || !firstName || !lastName || !email || !phone || !address || !city || !zipCode || !preferredDate || !preferredTime) {
       toast({
         title: 'Missing Information',
         description: 'Please fill in all required fields.',
@@ -205,6 +217,24 @@ export default function Booking() {
                   </Alert>
 
                   {/* Personal Information */}
+                  {!quoteData && (
+                    <div className="space-y-2">
+                      <Label htmlFor="serviceType">Service Needed *</Label>
+                      <select
+                        id="serviceType"
+                        value={serviceType}
+                        onChange={(e) => setServiceType(e.target.value)}
+                        className="cleaning-application-control w-full rounded-md border px-3 py-2"
+                        data-testid="booking-service-type"
+                      >
+                        <option value="">Select a service</option>
+                        {quoteServiceTypes.map((service) => (
+                          <option key={service.value} value={service.label}>{service.label}</option>
+                        ))}
+                      </select>
+                    </div>
+                  )}
+
                   <div className="space-y-4">
                     <h3 className="font-semibold text-foreground">Contact Information</h3>
                     <div className="grid grid-cols-2 gap-4">

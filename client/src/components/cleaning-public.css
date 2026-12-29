@@ -28,8 +28,8 @@
 .cleaning-public-header, .cleaning-public-footer { background: var(--clean-deep); color: #f5f6f9; }
 .cleaning-public-header { border-bottom: 2px solid var(--clean-gold-line); }
 .cleaning-public-header .cleaning-public-wrap { min-height: 85px; display: flex; align-items: center; gap: clamp(12px, 2.2vw, 30px); }
-.cleaning-crest { display: block; width: 116px; height: 67px; overflow: hidden; flex: 0 0 auto; }
-.cleaning-crest img { width: 100%; height: 100%; object-fit: cover; }
+.cleaning-crest { display: block; width: 119px; height: 69px; overflow: hidden; flex: 0 0 auto; background: var(--clean-deep); }
+.cleaning-crest img { width: 100%; height: 100%; object-fit: contain; }
 .cleaning-public-header nav { display: flex; align-items: center; gap: clamp(13px, 2.3vw, 32px); margin-inline: auto; }
 .cleaning-public-header nav a { display: inline-flex; align-items: center; min-height: 44px; }
 .cleaning-public-header nav a, .cleaning-call { font-size: .9rem; font-weight: 650; color: inherit; white-space: nowrap; }

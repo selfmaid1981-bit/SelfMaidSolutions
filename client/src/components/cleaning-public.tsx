@@ -33,7 +33,7 @@ export function CleaningPhotoIntro({ scene, label, title, description, children 
 function CleaningCrest() {
   return (
     <a className="cleaning-crest" href="/" aria-label="Self-Maid Cleaning Solutions home">
-      <img src="/assets/home/self-maid-gold-crest.webp" width="680" height="680" alt="" />
+      <img src="/assets/logo/self-maid-logo-attached.png" width="1024" height="1024" alt="" />
     </a>
   );
 }
@@ -57,7 +57,6 @@ export function CleaningFooter() {
       <div className="cleaning-public-wrap">
         <div><CleaningCrest /><p>Family-owned cleaning in Central Alabama.</p></div>
         <nav aria-label="Customer links"><a href="/booking">Request a booking</a><a href="/services">Cleaning services</a><a href="/blog">Blog</a></nav>
-        <nav aria-label="Business network"><a href="https://getleadingedge.net/">LeadingEdge ↗</a><a href="https://playhardadvertising.com/">PlayHard Advertising ↗</a></nav>
         <div><a href="tel:+13346694824">(334) 669-4824</a><a href="mailto:selfmaidclean@outlook.com">selfmaidclean@outlook.com</a></div>
       </div>
     </footer>

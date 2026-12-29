@@ -18,6 +18,7 @@ import {
   sqFtServiceTypes as serviceTypes,
   fullQuoteFrequencyOptions as frequencyOptions,
   addOnServices as addOns,
+  parseSqFt,
   estimateSqFt,
   calculateQuotePrice,
 } from '@/lib/services';
@@ -125,11 +126,23 @@ export default function Quote() {
   const [discountExpired, setDiscountExpired] = useState(false);
   const [selectedSlot, setSelectedSlot] = useState<{ date: string; time: string } | null>(null);
 
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const service = params.get('service');
+    const beds = params.get('beds');
+    const baths = params.get('baths');
+    const sqft = params.get('sqft');
+    if (service && serviceTypes.some(option => option.value === service)) setServiceType(service);
+    if (beds) setBedrooms(beds);
+    if (baths) setBathrooms(baths);
+    if (parseSqFt(sqft) > 0) setCustomSqFt(String(parseSqFt(sqft)));
+  }, []);
+
   const selectedService = serviceTypes.find(s => s.value === serviceType);
   const freq = frequencyOptions.find(f => f.value === frequency);
 
   const estimatedSqFt = useMemo(() => {
-    const sqFtInput = parseInt(customSqFt) || 0;
+    const sqFtInput = parseSqFt(customSqFt);
     if (sqFtInput > 0) return sqFtInput;
     return estimateSqFt(parseInt(bedrooms) || 0, parseFloat(bathrooms) || 0);
   }, [bedrooms, bathrooms, customSqFt]);
@@ -137,7 +150,7 @@ export default function Quote() {
   const quote = useMemo(() => {
     return calculateQuotePrice({
       serviceType,
-      customSqFt: customSqFt || (estimatedSqFt > 0 ? String(estimatedSqFt) : ''),
+      customSqFt: estimatedSqFt > 0 ? String(estimatedSqFt) : '',
       frequency,
       selectedAddOns,
       bedrooms,
@@ -162,8 +175,8 @@ export default function Quote() {
     );
   };
 
-  const sizeLabel = customSqFt
-    ? `${customSqFt} sq ft`
+  const sizeLabel = parseSqFt(customSqFt) > 0
+    ? `${estimatedSqFt.toLocaleString()} sq ft`
     : estimatedSqFt > 0
       ? `~${estimatedSqFt} sq ft (${bedrooms || 0} bed / ${bathrooms || 0} bath)`
       : null;
@@ -176,7 +189,7 @@ export default function Quote() {
         phone: customerPhone || null,
         serviceType: selectedService?.label || serviceType,
         propertySize: sizeLabel,
-        customSqFt: estimatedSqFt || null,
+        customSqFt: estimatedSqFt > 0 ? estimatedSqFt : null,
         frequency: freq?.label || frequency,
         addOns: selectedAddOns.map(id => addOns.find(a => a.id === id)?.label || id),
         estimatedPrice: quote,
@@ -233,6 +246,11 @@ export default function Quote() {
       quoteName: customerName,
       quoteEmail: customerEmail,
       quotePhone: customerPhone,
+      frequency: freq?.label || frequency,
+      propertySize: sizeLabel || '',
+      customSqFt: estimatedSqFt > 0 ? String(estimatedSqFt) : '',
+      bedrooms,
+      bathrooms,
     });
     if (useDiscount) {
       params.set('discountApplied', savings.toString());
@@ -352,7 +370,7 @@ export default function Quote() {
                         min="0"
                         placeholder={estimatedSqFt > 0 && !customSqFt ? `Estimated: ~${estimatedSqFt} sq ft` : "e.g. 1500"}
                         value={customSqFt}
-                        onChange={(e) => setCustomSqFt(e.target.value)}
+                        onChange={(e) => setCustomSqFt(e.target.value.replace(/[^0-9]/g, ''))}
                         data-testid="quote-sqft-input"
                       />
                       {estimatedSqFt > 0 && !customSqFt && (bedrooms || bathrooms) && (
@@ -459,7 +477,7 @@ export default function Quote() {
                             <div className="flex justify-between">
                               <span className="text-muted-foreground">Size:</span>
                               <span className="font-medium">
-                                {customSqFt ? `${customSqFt} sq ft` : `~${estimatedSqFt} sq ft (est.)`}
+                                {parseSqFt(customSqFt) > 0 ? `${estimatedSqFt.toLocaleString()} sq ft` : `~${estimatedSqFt.toLocaleString()} sq ft (est.)`}
                               </span>
                             </div>
                             <div className="flex justify-between">

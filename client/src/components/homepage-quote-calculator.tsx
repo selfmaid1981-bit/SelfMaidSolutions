@@ -7,6 +7,7 @@ import { apiRequest } from '@/lib/queryClient';
 import {
   sqFtServiceTypes as serviceTypes,
   homepageFrequencyOptions as frequencyOptions,
+  parseSqFt,
   estimateSqFt,
   calculateQuotePrice,
 } from '@/lib/services';
@@ -29,7 +30,7 @@ export function HomepageQuoteCalculator() {
   const selectedFrequency = frequencyOptions.find(f => f.value === frequency) || frequencyOptions[0];
 
   const estimatedSqFt = useMemo(() => {
-    const sqFtInput = parseInt(sqft) || 0;
+    const sqFtInput = parseSqFt(sqft);
     if (sqFtInput > 0) return sqFtInput;
     return estimateSqFt(parseInt(bedrooms) || 0, parseFloat(bathrooms) || 0);
   }, [bedrooms, bathrooms, sqft]);
@@ -37,7 +38,7 @@ export function HomepageQuoteCalculator() {
   const price = useMemo(() => {
     return calculateQuotePrice({
       serviceType,
-      customSqFt: sqft || (estimatedSqFt > 0 ? String(estimatedSqFt) : ''),
+      customSqFt: estimatedSqFt > 0 ? String(estimatedSqFt) : '',
       frequency,
       selectedAddOns: [],
       bedrooms,
@@ -49,7 +50,7 @@ export function HomepageQuoteCalculator() {
   const basePrice = useMemo(() => {
     return calculateQuotePrice({
       serviceType,
-      customSqFt: sqft || (estimatedSqFt > 0 ? String(estimatedSqFt) : ''),
+      customSqFt: estimatedSqFt > 0 ? String(estimatedSqFt) : '',
       frequency: 'onetime',
       selectedAddOns: [],
       bedrooms,
@@ -58,8 +59,8 @@ export function HomepageQuoteCalculator() {
     });
   }, [serviceType, sqft, estimatedSqFt, bedrooms, bathrooms]);
 
-  const sizeLabel = sqft
-    ? `${sqft} sq ft`
+  const sizeLabel = parseSqFt(sqft) > 0
+    ? `${estimatedSqFt.toLocaleString()} sq ft`
     : estimatedSqFt > 0
       ? `~${estimatedSqFt} sq ft (${bedrooms || 0} bed / ${bathrooms || 0} bath)`
       : null;
@@ -72,7 +73,7 @@ export function HomepageQuoteCalculator() {
         phone: phone || null,
         serviceType: selectedService?.label || serviceType,
         propertySize: sizeLabel,
-        customSqFt: estimatedSqFt || null,
+        customSqFt: estimatedSqFt > 0 ? estimatedSqFt : null,
         frequency: selectedFrequency.label,
         addOns: pets === 'yes' ? ['Pet Surcharge'] : [],
         estimatedPrice: price,
@@ -129,7 +130,7 @@ export function HomepageQuoteCalculator() {
     if (serviceType) params.set('service', serviceType);
     if (bedrooms) params.set('beds', bedrooms);
     if (bathrooms) params.set('baths', bathrooms);
-    if (sqft) params.set('sqft', sqft);
+    if (parseSqFt(sqft) > 0) params.set('sqft', String(estimatedSqFt));
     setLocation(`/quote?${params.toString()}`);
   };
 
@@ -226,7 +227,7 @@ export function HomepageQuoteCalculator() {
                       min="0"
                       placeholder={estimatedSqFt > 0 && !sqft ? `~${estimatedSqFt}` : 'e.g. 1500'}
                       value={sqft}
-                      onChange={e => setSqft(e.target.value)}
+                      onChange={e => setSqft(e.target.value.replace(/[^0-9]/g, ''))}
                       className={inputClass}
                       id="home-quote-sqft" data-testid="home-quote-sqft"
                     />
