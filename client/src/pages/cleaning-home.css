@@ -111,14 +111,13 @@
   letter-spacing: .09em;
   text-transform: uppercase;
 }
-.sm-home-hero .sm-home-kicker {
-  display: inline-block;
-  padding: .38em .9em;
-  border-radius: 999px;
-  background: var(--gold-finish);
-  color: #16120f;
+.sm-home-section h2, .sm-home-next h2 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -.03em;
+  line-height: 1.08;
 }
-.sm-home h1, .sm-home h2 {
+.sm-home-hero h1 {
   font-family: "Great Vibes", "Segoe Script", cursive;
   font-weight: 400;
   letter-spacing: normal;
@@ -147,7 +146,7 @@
 .sm-home-trust svg { color: var(--gold); }
 
 .sm-home-section { padding-block: clamp(40px, 5.4vw, 72px); text-align: center; }
-.sm-home-section h2, .sm-home-next h2, .sm-home-areas h2 { font-size: clamp(34px, 4vw, 48px); }
+.sm-home-section h2, .sm-home-next h2 { font-size: clamp(28px, 3.45vw, 46px); }
 .sm-home-section h2 { margin-top: 6px; }
 .sm-home-services, .sm-home-reasons {
   display: grid;
@@ -255,7 +254,7 @@
   .sm-home-hero { min-height: clamp(365px, 56svh, 530px); padding-block: 34px; }
   .sm-home-hero h1 { font-size: clamp(54px, 8.4svh, 78px); }
   .sm-home-section { padding-block: clamp(26px, 4svh, 48px); }
-  .sm-home-section h2, .sm-home-next h2 { font-size: clamp(38px, 5.2svh, 48px); }
+  .sm-home-section h2, .sm-home-next h2 { font-size: clamp(30px, 4.4svh, 40px); }
   .sm-home-services a { padding: 15px; }
 }
 @media (min-width: 960px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {

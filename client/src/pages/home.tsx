@@ -65,7 +65,6 @@ export default function Home() {
         <section className="sm-home-hero" aria-labelledby="sm-home-title">
           <img className="sm-home-hero-photo" src={kitchen} alt="" width="1280" height="854" fetchPriority="high" />
           <div className="sm-home-wrap sm-home-hero-copy">
-            <p className="sm-home-kicker">Central Alabama</p>
             <h1 id="sm-home-title">Leave the cleaning to us.</h1>
             <p>Book a deep clean or set up regular visits.</p>
             <div className="sm-home-actions">
