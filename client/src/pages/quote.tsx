@@ -12,7 +12,7 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 import { apiRequest } from '@/lib/queryClient';
-import { Calculator, Phone, Check, Mail, Save, AlertTriangle, BookOpen, BedDouble, Bath, Ruler, Sparkles, Timer, Zap, Calendar, Clock } from 'lucide-react';
+import { Calculator, Phone, Check, Mail, Save, AlertTriangle, BookOpen, BedDouble, Bath, Sparkles, Timer, Zap, Calendar, Clock } from 'lucide-react';
 import { UrgencyBanner, LoyaltyBadge, TrustSignals } from '@/components/urgency-banner';
 import {
   sqFtServiceTypes as serviceTypes,
@@ -112,7 +112,6 @@ export default function Quote() {
   const [serviceType, setServiceType] = useState('');
   const [bedrooms, setBedrooms] = useState('');
   const [bathrooms, setBathrooms] = useState('');
-  const [customSqFt, setCustomSqFt] = useState('');
   const [frequency, setFrequency] = useState('onetime');
   const [selectedAddOns, setSelectedAddOns] = useState<string[]>([]);
   const [customerName, setCustomerName] = useState('');
@@ -129,21 +128,19 @@ export default function Quote() {
   const freq = frequencyOptions.find(f => f.value === frequency);
 
   const estimatedSqFt = useMemo(() => {
-    const sqFtInput = parseInt(customSqFt) || 0;
-    if (sqFtInput > 0) return sqFtInput;
     return estimateSqFt(parseInt(bedrooms) || 0, parseFloat(bathrooms) || 0);
-  }, [bedrooms, bathrooms, customSqFt]);
+  }, [bedrooms, bathrooms]);
 
   const quote = useMemo(() => {
     return calculateQuotePrice({
       serviceType,
-      customSqFt: customSqFt || (estimatedSqFt > 0 ? String(estimatedSqFt) : ''),
+      customSqFt: estimatedSqFt > 0 ? String(estimatedSqFt) : '',
       frequency,
       selectedAddOns,
       bedrooms,
       bathrooms,
     });
-  }, [serviceType, customSqFt, estimatedSqFt, frequency, selectedAddOns, bedrooms, bathrooms]);
+  }, [serviceType, estimatedSqFt, frequency, selectedAddOns, bedrooms, bathrooms]);
 
   const discountedPrice = useMemo(() => {
     if (!quote) return 0;
@@ -162,11 +159,9 @@ export default function Quote() {
     );
   };
 
-  const sizeLabel = customSqFt
-    ? `${customSqFt} sq ft`
-    : estimatedSqFt > 0
-      ? `~${estimatedSqFt} sq ft (${bedrooms || 0} bed / ${bathrooms || 0} bath)`
-      : null;
+  const sizeLabel = estimatedSqFt > 0
+    ? `~${estimatedSqFt} sq ft (${bedrooms || 0} bed / ${bathrooms || 0} bath)`
+    : null;
 
   const saveQuoteMutation = useMutation({
     mutationFn: async () => {
@@ -341,28 +336,6 @@ export default function Quote() {
                     </div>
 
                     <div className="space-y-2">
-                      <Label htmlFor="sqft" className="flex items-center gap-1.5">
-                        <Ruler className="w-4 h-4 text-slate-600" />
-                        Square Footage
-                        <span className="text-xs text-muted-foreground font-normal">(optional — overrides bed/bath estimate)</span>
-                      </Label>
-                      <Input
-                        id="sqft"
-                        type="number"
-                        min="0"
-                        placeholder={estimatedSqFt > 0 && !customSqFt ? `Estimated: ~${estimatedSqFt} sq ft` : "e.g. 1500"}
-                        value={customSqFt}
-                        onChange={(e) => setCustomSqFt(e.target.value)}
-                        data-testid="quote-sqft-input"
-                      />
-                      {estimatedSqFt > 0 && !customSqFt && (bedrooms || bathrooms) && (
-                        <p className="text-xs text-muted-foreground">
-                          Estimated ~{estimatedSqFt} sq ft based on {bedrooms || 0} bedroom(s) and {bathrooms || 0} bathroom(s)
-                        </p>
-                      )}
-                    </div>
-
-                    <div className="space-y-2">
                       <Label htmlFor="frequency">Service Frequency</Label>
                       <Select value={frequency} onValueChange={setFrequency}>
                         <SelectTrigger id="frequency" data-testid="quote-frequency-select">
@@ -459,7 +432,7 @@ export default function Quote() {
                             <div className="flex justify-between">
                               <span className="text-muted-foreground">Size:</span>
                               <span className="font-medium">
-                                {customSqFt ? `${customSqFt} sq ft` : `~${estimatedSqFt} sq ft (est.)`}
+                                {`~${estimatedSqFt} sq ft (est.)`}
                               </span>
                             </div>
                             <div className="flex justify-between">
@@ -650,7 +623,7 @@ export default function Quote() {
                           <Calculator className="w-10 h-10 text-slate-300 dark:text-slate-500" />
                         </div>
                         <p className="text-muted-foreground max-w-xs mx-auto leading-relaxed">
-                          Select a service and enter your bedrooms, bathrooms, or square footage to see your price instantly
+                          Select a service and enter your bedrooms and bathrooms to see your price instantly
                         </p>
                       </div>
                     )}
