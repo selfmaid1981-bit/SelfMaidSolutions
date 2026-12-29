@@ -33,7 +33,7 @@ export function CleaningPhotoIntro({ scene, label, title, description, children 
 function CleaningCrest() {
   return (
     <a className="cleaning-crest" href="/" aria-label="Self-Maid Cleaning Solutions home">
-      <img src="/assets/logo/self-maid-logo-attached.png" width="1024" height="1024" alt="" />
+      <img src="/assets/logo/self-maid-transparent.png" width="1024" height="1024" alt="" />
     </a>
   );
 }

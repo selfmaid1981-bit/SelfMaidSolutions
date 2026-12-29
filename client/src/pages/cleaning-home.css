@@ -1,5 +1,5 @@
 .sm-home {
-  --night: #102744;
+  --night: #0b1220;
   --paper: #f8fafd;
   --ink: #151b27;
   --muted: #534b43;
@@ -37,7 +37,7 @@
   align-items: center;
   gap: clamp(14px, 2.2vw, 31px);
 }
-.sm-home-brand { display: block; flex: 0 0 auto; width: 119px; height: 69px; overflow: hidden; background: var(--night); }
+.sm-home-brand { display: block; flex: 0 0 auto; width: 119px; height: 69px; overflow: hidden; background: transparent; }
 .sm-home-brand img { width: 100%; height: 100%; object-fit: contain; }
 .sm-home-header nav {
   display: flex;
@@ -84,7 +84,7 @@
   text-align: left;
 }
 .sm-home-hero .sm-home-actions { justify-content: flex-start; }
-.sm-home-hero h1 { max-width: 10ch; text-wrap: balance; }
+.sm-home-hero h1 { max-width: 13ch; text-wrap: balance; }
 .sm-home-hero-photo, .sm-home-hero::before {
   position: absolute;
   inset: 0;

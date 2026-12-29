@@ -6,7 +6,7 @@ import { SEOHead } from "@/components/ui/seo-head";
 import "./cleaning-home.css";
 
 const kitchen = "/assets/home/home-hero.webp";
-const logo = "/assets/logo/self-maid-logo-attached.png";
+const logo = "/assets/logo/self-maid-transparent.png";
 const phone = "tel:+13346694824";
 
 const services = [
@@ -66,8 +66,8 @@ export default function Home() {
           <img className="sm-home-hero-photo" src={kitchen} alt="" width="1280" height="854" fetchPriority="high" />
           <div className="sm-home-wrap sm-home-hero-copy">
             <p className="sm-home-kicker">Central Alabama</p>
-            <h1 id="sm-home-title">A clean home. More time.</h1>
-            <p>One-time or recurring house cleaning.</p>
+            <h1 id="sm-home-title">Leave the cleaning to us.</h1>
+            <p>Book a deep clean or set up regular visits.</p>
             <div className="sm-home-actions">
               <a className="sm-home-button" href="/quote" data-testid="hero-get-quote-btn">
                 Get a Free Quote <ArrowRight size={17} aria-hidden="true" />
