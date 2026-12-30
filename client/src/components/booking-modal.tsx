@@ -384,7 +384,7 @@ export function BookingModal({ isOpen, onClose, defaultService = '', userData, i
                                     <div className="flex justify-between items-center">
                                       <div>
                                         <div className="font-medium">{service.label}</div>
-                                        <div className="text-sm text-muted-foreground">Starting at ${service.minCharge}</div>
+
                                       </div>
                                     </div>
                                   </Label>
@@ -428,7 +428,7 @@ export function BookingModal({ isOpen, onClose, defaultService = '', userData, i
                         data-testid="input-rooms"
                       />
                       <p className="text-xs text-muted-foreground">
-                        $45 per room. Count all rooms including kitchen, living room, bedrooms, bathrooms, etc.
+                        Count all rooms including kitchen, living room, bedrooms, bathrooms, etc.
                       </p>
                     </div>
                   ) : (

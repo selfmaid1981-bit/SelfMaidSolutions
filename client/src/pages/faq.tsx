@@ -13,7 +13,7 @@ const faqs = [
   },
   {
     question: "How much do your cleaning services cost?",
-    answer: "Our pricing varies based on the size of your space, type of service, and frequency of cleaning. We offer competitive rates starting from affordable base prices. Contact us for a free, personalized quote based on your specific needs. We believe in transparent pricing with no hidden fees."
+    answer: "Our pricing varies based on the size of your space, type of service, and frequency of cleaning. Contact us for a free, personalized quote based on your specific needs. We believe in transparent pricing with no hidden fees."
   },
   {
     question: "Are your cleaners insured and background checked?",

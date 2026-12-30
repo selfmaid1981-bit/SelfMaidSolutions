@@ -29,7 +29,7 @@ export function AirbnbTeaser() {
                 'Same-day turnovers guaranteed',
                 'Inspection reports after every clean',
                 'Linen change & guest essential restock',
-                'Starting at just $65 per turnover'
+                'Personalized turnover quotes'
               ].map((item) => (
                 <li key={item} className="flex items-center gap-3 text-gray-200">
                   <CheckCircle className="w-5 h-5 text-[#C6A969] flex-shrink-0" />
@@ -70,8 +70,8 @@ export function AirbnbTeaser() {
             </div>
             <div className="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-5">
               <Key className="w-8 h-8 text-[#C6A969] mb-3" />
-              <div className="text-2xl font-extrabold text-white mb-1">$65+</div>
-              <p className="text-gray-300 text-sm">Starting price for Airbnb turnover cleaning per visit</p>
+              <div className="text-2xl font-extrabold text-white mb-1">Custom quotes</div>
+              <p className="text-gray-300 text-sm">Tailored to your rental and turnover needs</p>
             </div>
           </div>
         </div>

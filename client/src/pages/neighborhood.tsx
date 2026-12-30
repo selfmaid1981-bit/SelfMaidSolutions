@@ -71,10 +71,10 @@ const neighborhoods: Record<string, NeighborhoodData> = {
 };
 
 const services = [
-  { name: "Standard House Cleaning", price: "From $120", icon: Home, desc: "Regular maintenance cleaning for a spotless home" },
-  { name: "Deep Cleaning", price: "From $250", icon: Sparkles, desc: "Top-to-bottom intensive cleaning for every corner" },
-  { name: "Move-In/Move-Out", price: "From $150", icon: Key, desc: "Complete cleaning for your move day" },
-  { name: "Commercial Cleaning", price: "From $180", icon: Building2, desc: "Professional office and business cleaning" },
+  { name: "Standard House Cleaning", icon: Home, desc: "Regular maintenance cleaning for a spotless home" },
+  { name: "Deep Cleaning", icon: Sparkles, desc: "Top-to-bottom intensive cleaning for every corner" },
+  { name: "Move-In/Move-Out", icon: Key, desc: "Complete cleaning for your move day" },
+  { name: "Commercial Cleaning", icon: Building2, desc: "Professional office and business cleaning" },
 ];
 
 const reviews = [
@@ -214,7 +214,7 @@ export default function NeighborhoodPage() {
                     <s.icon className="w-8 h-8 text-[#C6A969] mb-3" />
                     <h3 className="font-bold text-lg mb-1">{s.name}</h3>
                     <p className="text-sm text-muted-foreground mb-3">{s.desc}</p>
-                    <p className="text-[#C6A969] font-bold">{s.price}</p>
+
                   </CardContent>
                 </Card>
               ))}

@@ -20,13 +20,7 @@ const structuredData = {
     "url": "https://selfmaidllc.com"
   },
   "description": "Professional Airbnb and vacation rental cleaning in Montgomery, Prattville, and Central Alabama. Same-day turnovers, inspection reports, and 5-star ready every time.",
-  "areaServed": ["Montgomery, AL", "Prattville, AL", "Millbrook, AL", "Wetumpka, AL"],
-  "offers": {
-    "@type": "Offer",
-    "priceCurrency": "USD",
-    "price": "65",
-    "description": "Airbnb turnover cleaning starting at $65"
-  }
+  "areaServed": ["Montgomery, AL", "Prattville, AL", "Millbrook, AL", "Wetumpka, AL"]
 };
 
 const features = [
@@ -65,20 +59,20 @@ const features = [
 const pricing = [
   {
     label: "Studio / 1 BR",
-    price: "$65",
+
     note: "Up to 600 sq ft",
     features: ["Full clean & sanitize", "Linen change", "Trash removal", "Restock essentials", "Inspection report"]
   },
   {
     label: "2–3 Bedroom",
-    price: "$95",
+
     note: "600–1,400 sq ft",
     features: ["Full clean & sanitize", "All beds refreshed", "Trash removal", "Restock essentials", "Photo inspection", "Priority scheduling"],
     popular: true
   },
   {
     label: "4+ Bedroom / Large",
-    price: "$149+",
+
     note: "1,400+ sq ft",
     features: ["Full clean & sanitize", "All beds refreshed", "Deep clean option", "Restock essentials", "Full photo report", "Priority scheduling"]
   }
@@ -125,7 +119,7 @@ export default function AirbnbCleaning() {
     <>
       <SEOHead
         title="Airbnb Cleaning Service Montgomery AL | Same-Day Turnover | Self-Maid"
-        description="Professional Airbnb and vacation rental cleaning in Montgomery, Prattville & Central Alabama. Same-day turnovers, 5-star ready, inspection reports. Starting at $65. Call (334) 669-4824."
+        description="Professional Airbnb and vacation rental cleaning in Montgomery, Prattville & Central Alabama. Same-day turnovers, 5-star ready, inspection reports. Call (334) 669-4824."
         keywords="Airbnb cleaning Montgomery AL, vacation rental cleaning Prattville, VRBO cleaning Alabama, short term rental cleaning Montgomery, Airbnb turnover service Prattville, STR cleaning Alabama, Airbnb host cleaning service Montgomery, rental property cleaning Prattville AL, same day Airbnb cleaning Montgomery, Airbnb cleaner Montgomery Alabama"
         canonical="https://selfmaidllc.com/airbnb-cleaning"
         structuredData={structuredData}
@@ -218,8 +212,8 @@ export default function AirbnbCleaning() {
         <section className="py-20 bg-slate-50 dark:bg-slate-900/50">
           <div className="container mx-auto px-4 max-w-5xl">
             <div className="text-center mb-14">
-              <h2 className="text-3xl md:text-4xl font-bold mb-4">Simple, Transparent Pricing</h2>
-              <p className="text-muted-foreground text-lg">No surprises. No hidden fees. Just great cleaning at a fair price.</p>
+              <h2 className="text-3xl md:text-4xl font-bold mb-4">Turnover cleaning for every property</h2>
+              <p className="text-muted-foreground text-lg">Choose your property size and request a personalized quote.</p>
             </div>
 
             <div className="grid md:grid-cols-3 gap-6">
@@ -233,8 +227,7 @@ export default function AirbnbCleaning() {
                   <CardContent className={`p-6 ${tier.popular ? 'pt-10' : 'pt-6'}`}>
                     <h3 className="text-lg font-bold mb-1">{tier.label}</h3>
                     <p className="text-sm text-muted-foreground mb-4">{tier.note}</p>
-                    <div className="text-4xl font-extrabold text-[#1F2A37] dark:text-[#C6A969] mb-1">{tier.price}</div>
-                    <p className="text-xs text-muted-foreground mb-6">per turnover</p>
+
                     <ul className="space-y-2.5 mb-6">
                       {tier.features.map((feat) => (
                         <li key={feat} className="flex items-center gap-2 text-sm">
@@ -245,7 +238,7 @@ export default function AirbnbCleaning() {
                     </ul>
                     <Link href="/quote">
                       <Button className={`w-full ${tier.popular ? 'gold-bg text-[#1F2A37] hover:opacity-90' : ''}`} variant={tier.popular ? 'default' : 'outline'}>
-                        Get Started
+                        Request a Quote
                       </Button>
                     </Link>
                   </CardContent>

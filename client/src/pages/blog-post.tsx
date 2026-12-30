@@ -16,16 +16,8 @@ const blogContent: Record<string, any> = {
       <h2>House Cleaning Prices in Montgomery, AL — What to Expect</h2>
       <p>If you've ever searched "how much does a maid service cost in Montgomery" and gotten wildly different answers, you're not alone. Pricing depends on several factors: property size, type of service, cleaning frequency, and condition of the home. This guide breaks it all down clearly so you know exactly what to budget.</p>
 
-      <h3>Average Cleaning Prices in Montgomery, Alabama</h3>
-      <p>Here are the standard price ranges from professional cleaning services in the Montgomery area as of 2025:</p>
-      <ul>
-        <li><strong>Standard Residential Cleaning:</strong> $80 – $180 (depending on bedrooms/bathrooms)</li>
-        <li><strong>Deep Cleaning:</strong> $250 – $450 (full top-to-bottom detail)</li>
-        <li><strong>Move-Out / Move-In Cleaning:</strong> $150 – $300</li>
-        <li><strong>Airbnb Turnover Cleaning:</strong> $65 – $149 per turnover</li>
-        <li><strong>Commercial / Office Cleaning:</strong> $120 – $400+ per visit</li>
-        <li><strong>Apartment Turnover:</strong> $108 – $200</li>
-      </ul>
+      <h3>How Cleaning Quotes Work in Montgomery, Alabama</h3>
+      <p>Cleaning quotes are personalized based on the property, condition and services requested. Tell us about your home, office or rental to get a quote tailored to your needs.</p>
 
       <h3>What Affects the Price?</h3>
       <h4>1. Property Size</h4>
@@ -35,7 +27,7 @@ const blogContent: Record<string, any> = {
       <p>A standard recurring clean (maintaining an already-clean home) is cheaper than a deep clean (which includes inside appliances, baseboards, vents, behind furniture, etc.).</p>
 
       <h4>3. Frequency</h4>
-      <p>Recurring customers typically get 10–20% discounts vs. one-time cleans. Weekly cleaning can cost as little as $64+ per visit vs $80+ for a one-time service.</p>
+      <p>Recurring customers typically get 10–20% discounts vs. one-time cleans. Ask about recurring service options when requesting your quote.</p>
 
       <h4>4. Condition of the Home</h4>
       <p>If the home hasn't been cleaned professionally in months, expect an initial deep clean price. Once maintained regularly, costs drop significantly.</p>
@@ -44,7 +36,7 @@ const blogContent: Record<string, any> = {
       <p>For most households, yes — especially if you're factoring in time value. Here's a breakdown:</p>
       <ul>
         <li>Average time to clean a 3-bedroom home: 4–6 hours</li>
-        <li>Professional cleaning: 2–3 hours (team), starting at $120</li>
+        <li>Professional cleaning: 2–3 hours (team)</li>
         <li>Your time reclaimed: priceless for busy families or professionals</li>
       </ul>
 
@@ -57,7 +49,7 @@ const blogContent: Record<string, any> = {
       </ul>
 
       <h3>Airbnb & Short-Term Rental Pricing</h3>
-      <p>Airbnb hosts in Montgomery and Prattville typically pay $65–$149 per turnover, depending on property size. This includes linen changes, sanitization, and restocking of guest essentials. Given that guests rate cleanliness as their #1 review factor, this investment directly drives more bookings and higher nightly rates.</p>
+      <p>Airbnb hosts in Montgomery and Prattville can request a quote based on property size, laundry, and turnover needs. This includes linen changes, sanitization, and restocking of guest essentials. Given that guests rate cleanliness as their #1 review factor, this investment directly drives more bookings and higher nightly rates.</p>
 
       <h3>How to Get an Accurate Quote</h3>
       <p>The fastest way to get an exact price for your Montgomery home is to use an instant quote calculator that factors in your bedrooms, bathrooms, service type, and frequency. Reputable companies provide upfront pricing with no surprise fees.</p>
@@ -195,16 +187,11 @@ const blogContent: Record<string, any> = {
         <li><strong>3:00pm:</strong> Ready for guest check-in</li>
       </ul>
 
-      <h3>Airbnb Cleaning Costs in Montgomery (2025)</h3>
-      <ul>
-        <li><strong>Studio / 1 Bedroom:</strong> $65 – $80</li>
-        <li><strong>2–3 Bedroom:</strong> $95 – $120</li>
-        <li><strong>4+ Bedroom:</strong> $149+</li>
-      </ul>
-      <p>Many hosts build the cleaning fee into their listing price, which guests expect and accept. A $95 cleaning fee on a $150/night listing is standard and doesn't hurt bookings.</p>
+      <h3>Airbnb Cleaning Quotes in Montgomery</h3>
+      <p>Turnover pricing depends on the property size, laundry, restocking and condition. Request a personalized quote for your listing.</p>
 
       <h3>Should You DIY or Hire a Professional?</h3>
-      <p>Consider the math: if you manage multiple properties, spend 3 hours cleaning each, and your time is worth $30/hour, you're spending $90 in time — plus supplies, laundry, physical exhaustion, and the stress of doing it consistently between every booking. A professional service at $95 per turnover often costs less than your time.</p>
+      <p>Consider the math: if you manage multiple properties, spend 3 hours cleaning each, and your time is worth $30/hour, you're spending $90 in time — plus supplies, laundry, physical exhaustion, and the stress of doing it consistently between every booking. Compare a personalized turnover quote with the value of your time.</p>
 
       <p>More importantly, professional teams deliver <em>consistent results</em>. That consistency is what builds your review history and Superhost status.</p>
 

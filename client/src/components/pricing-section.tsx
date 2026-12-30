@@ -7,7 +7,7 @@ const services = [
     icon: '🔑',
     name: 'Airbnb Turnover',
     tagline: 'Fastest growing market',
-    range: '$65 – $149',
+
     highlight: true,
     features: ['Same-day turnovers', 'Linen change included', 'Inspection report', 'Calendar sync available']
   },
@@ -15,7 +15,7 @@ const services = [
     icon: '🏠',
     name: 'Residential Cleaning',
     tagline: 'Most popular service',
-    range: '$80 – $180',
+
     highlight: false,
     features: ['Weekly, bi-weekly, or monthly', 'All rooms & bathrooms', 'Kitchen deep clean', 'Eco-friendly products']
   },
@@ -23,7 +23,7 @@ const services = [
     icon: '✨',
     name: 'Deep Cleaning',
     tagline: 'Thorough top-to-bottom clean',
-    range: '$250 – $450',
+
     highlight: false,
     features: ['Inside appliances', 'Baseboards & vents', 'Behind furniture', 'Perfect before moving in/out']
   },
@@ -31,7 +31,7 @@ const services = [
     icon: '📦',
     name: 'Move In / Move Out',
     tagline: 'Get your deposit back',
-    range: '$150 – $300',
+
     highlight: false,
     features: ['Move-out deep clean', 'Inside cabinets & drawers', 'Full sanitization', 'Landlord-ready condition']
   },
@@ -39,7 +39,7 @@ const services = [
     icon: '🏢',
     name: 'Commercial Cleaning',
     tagline: 'Offices & businesses',
-    range: '$120 – $400',
+
     highlight: false,
     features: ['After-hours available', 'Recurring contracts', 'All workspace surfaces', 'Restroom sanitization']
   },
@@ -47,7 +47,7 @@ const services = [
     icon: '🏘️',
     name: 'Apartment Turnover',
     tagline: 'For property managers',
-    range: '$108 – $200',
+
     highlight: false,
     features: ['Tenant change-over ready', 'Same-day turnaround', 'Appliance cleaning', 'Move-in ready']
   }
@@ -59,10 +59,10 @@ export function PricingSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-14">
           <div className="inline-flex items-center gap-2 bg-[#C6A969]/15 text-[#C6A969] px-4 py-1.5 rounded-full text-sm font-semibold mb-4">
-            <Sparkles className="w-4 h-4" /> Transparent Pricing
+            <Sparkles className="w-4 h-4" /> Personalized quotes
           </div>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
-            Simple Pricing. No Hidden Fees.
+            Cleaning tailored to your space.
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
             Know exactly what you'll pay before we ever show up. Use our instant quote calculator for your exact price in under 60 seconds.
@@ -92,10 +92,6 @@ export function PricingSection() {
               <p className={`text-sm mb-3 ${service.highlight ? 'text-[#C6A969]' : 'text-muted-foreground'}`}>
                 {service.tagline}
               </p>
-
-              <div className={`text-2xl font-extrabold mb-4 ${service.highlight ? 'text-[#C6A969]' : 'text-[#1F2A37] dark:text-[#C6A969]'}`}>
-                {service.range}
-              </div>
 
               <ul className="space-y-2 mb-6">
                 {service.features.map((feat) => (

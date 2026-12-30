@@ -110,6 +110,11 @@ export default function Home() {
             <strong>5.0 on Google</strong>
             <span>See Self-Maid on Google Maps <ArrowRight size={16} aria-hidden="true" /></span>
           </a>
+          <figure className="sm-featured-review">
+            <p className="sm-featured-review-label">Commercial client testimonial · <span role="img" aria-label="5 out of 5 stars">★★★★★</span></p>
+            <blockquote>“Michelle and her team now handle our commercial cleaning contracts in Alabama, and they didn’t just meet our expectations—they over exceeded them. Every detail is handled with care, and the quality of their work truly stands out. It’s rare to find a cleaning company that delivers this level of consistency, professionalism, and pride in what they do.”</blockquote>
+            <figcaption><strong>Red Karpet Kleaning Solutions LLC</strong> · Google review</figcaption>
+          </figure>
           <div className="sm-proof">{reviews.map(({quote,author}) =>
             <figure key={author}>
               <blockquote>“{quote}”</blockquote>

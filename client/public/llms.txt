@@ -13,24 +13,26 @@ Self-Maid Cleaning Solutions is a family-owned professional cleaning company ser
 ## Service Areas
 Montgomery AL, Prattville AL, Selma AL, Homewood AL, Clanton AL, Millbrook AL, Wetumpka AL, Pike Road AL, and surrounding Central Alabama communities.
 
-## Services and Pricing
+## Services
 
-### Residential Cleaning - Starting at $80
+Pricing is provided by personalized quote based on service, property size and condition.
+
+### Residential Cleaning
 Complete home cleaning including living rooms, bedrooms, kitchen, bathrooms, dusting, vacuuming, mopping, and trash removal. Available weekly (15% off), bi-weekly (10% off), or monthly (5% off).
 
-### Deep Cleaning - Starting at $250
+### Deep Cleaning
 Intensive top-to-bottom cleaning including inside appliances, grout scrubbing, baseboards, ceiling fans, window sills, and all surfaces. Priced by square footage. Ideal for first-time customers or seasonal deep cleans.
 
-### Commercial Cleaning - Starting at $120
+### Commercial Cleaning
 Professional office and business cleaning including workspaces, break rooms, restrooms, lobbies, and common areas. Regular and one-time services available.
 
-### Airbnb/Vacation Rental Cleaning - Starting at $65
+### Airbnb/Vacation Rental Cleaning
 Fast turnover cleaning for short-term rentals including linen changes, restocking supplies, and thorough sanitization. Same-day service available.
 
-### Move In/Out Cleaning - Starting at $150
+### Move In/Out Cleaning
 Deep cleaning for moving day including inside cabinets, appliances, windows, and all surfaces to ensure homes are move-in ready.
 
-### Apartment Turnover - Starting at $108
+### Apartment Turnover
 Quick and efficient cleaning between tenants for property managers and landlords.
 
 ### Student Dorm Cleaning - Call for pricing
@@ -58,7 +60,7 @@ Q: What cleaning products do you use?
 A: We use professional-grade, eco-friendly products that are safe for families and pets.
 
 Q: How much does house cleaning cost in Montgomery?
-A: Residential cleaning starts at $80. Get an exact quote at selfmaidllc.com/quote or call (334) 669-4824.
+A: Residential cleaning is priced according to your specific needs. Get an exact quote at selfmaidllc.com/quote or call (334) 669-4824.
 
 Q: Do you offer same-day cleaning?
 A: Yes, same-day service is available in most service areas, subject to availability.
@@ -76,4 +78,4 @@ A: Book online at selfmaidllc.com/booking, get a quote at selfmaidllc.com/quote,
 For JSON-LD structured data, visit: https://selfmaidllc.com (view source)
 
 ## Last Updated
-December 2025
+December 2026

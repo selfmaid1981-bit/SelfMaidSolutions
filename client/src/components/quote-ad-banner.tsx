@@ -2,10 +2,10 @@ import { useState, useEffect } from 'react';
 import { Calculator, ArrowRight, Zap, CheckCircle, Clock, DollarSign } from 'lucide-react';
 
 const pricingExamples = [
-  { service: 'Studio Apartment', price: '$80', badge: 'Most Popular' },
-  { service: '3-Bed Home', price: '$145', badge: 'Best Value' },
-  { service: 'Airbnb Turnover', price: '$65', badge: 'Fast' },
-  { service: 'Move-Out Deep Clean', price: '$195', badge: 'Thorough' },
+  { service: 'Studio Apartment', badge: 'Most Popular' },
+  { service: '3-Bed Home', badge: 'Best Value' },
+  { service: 'Airbnb Turnover', badge: 'Fast' },
+  { service: 'Move-Out Deep Clean', badge: 'Thorough' },
 ];
 
 const features = [
@@ -128,8 +128,8 @@ export function QuoteAdBanner() {
                             {item.badge}
                           </span>
                         )}
-                        <span className={`font-black text-lg transition-all duration-300 ${activePrice === i ? 'text-amber-300' : 'text-white/60'}`}>
-                          {item.price}
+                        <span className={`font-semibold text-sm transition-all duration-300 ${activePrice === i ? 'text-amber-300' : 'text-white/60'}`}>
+                          Request quote
                         </span>
                       </div>
                     </div>

@@ -74,8 +74,8 @@ export const getTodayDate = (): string => {
   return new Date().toISOString().split('T')[0];
 };
 
-export const formatServicePrice = (price: number): string => {
-  return `Starting at $${price}`;
+export const formatServicePrice = (_price: number): string => {
+  return 'Personalized quote';
 };
 
 export const getServiceOption = (value: string) => {

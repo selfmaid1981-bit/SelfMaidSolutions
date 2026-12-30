@@ -10,7 +10,7 @@ const serviceDetails = [
     id: 'residential',
     title: 'Residential Cleaning',
     description: 'Complete home cleaning services tailored to your schedule and preferences. Serving Montgomery, Prattville, Selma, Homewood, and Clanton homes with professional care.',
-    pricing: 'Starting at $80',
+
     features: [
       'Living rooms and bedrooms',
       'Kitchen cleaning and sanitization',
@@ -34,7 +34,7 @@ const serviceDetails = [
     id: 'deep',
     title: 'Deep Cleaning Service',
     description: 'Our most intensive cleaning service - a comprehensive top-to-bottom transformation of your entire home. Perfect for spring cleaning, post-renovation, or when your home needs extra attention. Priced based on square footage for fair, accurate quotes.',
-    pricing: 'Starting at $250 (based on square footage)',
+
     features: [
       'KITCHEN: Clean inside/outside all appliances (oven, microwave, refrigerator), degrease cabinets, scrub countertops & backsplash, sanitize sink & faucets',
       'BATHROOMS: Scrub tile & grout, descale shower doors, deep clean toilets, disinfect all surfaces, polish fixtures & mirrors',
@@ -58,7 +58,7 @@ const serviceDetails = [
     id: 'commercial',
     title: 'Commercial & Office Cleaning',
     description: 'Professional cleaning services to maintain a clean and productive workplace in Montgomery, Prattville, Selma, Homewood, and Clanton business districts.',
-    pricing: 'Starting at $120',
+
     features: [
       'Office spaces and workstations',
       'Conference rooms',
@@ -82,7 +82,7 @@ const serviceDetails = [
     id: 'airbnb',
     title: 'Airbnb Cleaning',
     description: 'Fast and thorough turnover cleaning to keep your Montgomery, Prattville, Selma, or Clanton rental property booking-ready with same-day service.',
-    pricing: 'Starting at $65',
+
     features: [
       'Same-day turnaround service',
       'Complete sanitization',
@@ -106,7 +106,7 @@ const serviceDetails = [
     id: 'moveout',
     title: 'Move In/Out Cleaning',
     description: 'Comprehensive deep cleaning for moving day to ensure you get your deposit back.',
-    pricing: 'Starting at $150',
+
     features: [
       'Deep clean all rooms',
       'Inside appliance cleaning',
@@ -130,7 +130,7 @@ const serviceDetails = [
     id: 'apartment',
     title: 'Apartment Turnover',
     description: 'Professional turnover cleaning for property managers and landlords in Montgomery, Prattville, Selma, Homewood, and Clanton.',
-    pricing: 'Starting at $108',
+
     features: [
       'Same-day or next-day service',
       'Make-ready deep cleaning',
@@ -154,7 +154,7 @@ const serviceDetails = [
     id: 'dorm',
     title: 'Student Dorm Turnover',
     description: 'Quick and efficient cleaning between semesters and student moves.',
-    pricing: 'Call for pricing',
+
     features: [
       'Fast 2-4 hour turnaround',
       'Student-friendly pricing',
@@ -206,7 +206,7 @@ export default function Services() {
                     <div>
                       <h2 className="text-3xl font-bold text-foreground mb-4">{service.title}</h2>
                       <p className="text-muted-foreground text-lg mb-4">{service.description}</p>
-                      <div className="text-2xl font-bold text-primary mb-4">{service.pricing}</div>
+
                       
                       <div className="bg-primary/5 border border-primary/20 rounded-lg p-4">
                         <div className="flex items-start gap-3">

@@ -20,7 +20,7 @@ interface ServiceInfo {
   name: string;
   slug: string;
   shortName: string;
-  startingPrice: string;
+
   description: string;
   benefits: string[];
   includes: string[];
@@ -83,7 +83,7 @@ const services: Record<string, ServiceInfo> = {
     name: "House Cleaning",
     slug: "house-cleaning",
     shortName: "House Cleaning",
-    startingPrice: "$80",
+
     description: "Professional residential house cleaning that leaves every room sparkling. Our trained team handles dusting, vacuuming, mopping, kitchen and bathroom sanitizing, and more.",
     benefits: [
       "Consistent, reliable weekly or biweekly service",
@@ -106,7 +106,7 @@ const services: Record<string, ServiceInfo> = {
     name: "Deep Cleaning",
     slug: "deep-cleaning",
     shortName: "Deep Cleaning",
-    startingPrice: "$250",
+
     description: "Intensive top-to-bottom deep cleaning that reaches every corner. Perfect for seasonal refreshes, pre-event preparation, or getting your home back to a like-new condition.",
     benefits: [
       "Every surface scrubbed and sanitized",
@@ -130,7 +130,7 @@ const services: Record<string, ServiceInfo> = {
     name: "Airbnb & Vacation Rental Cleaning",
     slug: "airbnb-cleaning",
     shortName: "Airbnb Cleaning",
-    startingPrice: "$65",
+
     description: "Fast-turnaround cleaning designed for short-term rental hosts. We ensure your property is guest-ready with hotel-quality standards every single time.",
     benefits: [
       "Same-day turnaround available",
@@ -154,7 +154,7 @@ const services: Record<string, ServiceInfo> = {
     name: "Move-In/Move-Out Cleaning",
     slug: "move-in-move-out-cleaning",
     shortName: "Move-In/Out Cleaning",
-    startingPrice: "$150",
+
     description: "Comprehensive cleaning for when you're moving in or out. Get your full security deposit back or start fresh in your new home with a spotless clean.",
     benefits: [
       "Helps secure full deposit refunds",
@@ -178,7 +178,7 @@ const services: Record<string, ServiceInfo> = {
     name: "Commercial & Office Cleaning",
     slug: "commercial-cleaning",
     shortName: "Commercial Cleaning",
-    startingPrice: "$120",
+
     description: "Professional cleaning for offices, retail spaces, and commercial properties. Keep your business looking its best for employees and clients alike.",
     benefits: [
       "After-hours cleaning available",
@@ -329,7 +329,7 @@ export default function CityServicePage() {
         "telephone": "+1-334-669-4824",
         "email": "selfmaidclean@outlook.com",
         "url": "https://selfmaidllc.com",
-        "priceRange": "$65-$400",
+
         "aggregateRating": {
           "@type": "AggregateRating",
           "ratingValue": "5.0",
@@ -343,12 +343,6 @@ export default function CityServicePage() {
           "@type": "State",
           "name": "Alabama"
         }
-      },
-      "offers": {
-        "@type": "Offer",
-        "price": service.startingPrice.replace("$", ""),
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
       }
     },
     {
@@ -366,7 +360,7 @@ export default function CityServicePage() {
     <div className="min-h-screen bg-white dark:bg-gray-900">
       <SEOHead
         title={`${service.name} ${city.name} AL | Professional ${service.shortName} | Self-Maid`}
-        description={`Top-rated ${service.name.toLowerCase()} in ${city.name}, Alabama. Starting at ${service.startingPrice}. Insured, bonded & background-checked. Serving ${city.county} since 2009. Call (334) 669-4824.`}
+        description={`Top-rated ${service.name.toLowerCase()} in ${city.name}, Alabama. Insured, bonded & background-checked. Serving ${city.county} since 2009. Call (334) 669-4824.`}
         keywords={`${service.name.toLowerCase()} ${city.name} AL, ${service.shortName.toLowerCase()} ${city.name}, ${service.shortName.toLowerCase()} ${city.name} Alabama, professional ${service.shortName.toLowerCase()} ${city.name}, best ${service.shortName.toLowerCase()} ${city.name} AL, affordable ${service.shortName.toLowerCase()} near me, ${city.neighborhoods.slice(0, 4).join(", ")} cleaning`}
         canonical={`https://selfmaidllc.com/${match.slug}`}
         structuredData={structuredData}
@@ -386,7 +380,7 @@ export default function CityServicePage() {
           <p className="text-lg md:text-xl text-gray-200 max-w-3xl mx-auto mb-4">
             {service.description}
           </p>
-          <p className="text-2xl font-bold text-green-400 mb-8">Starting at {service.startingPrice}</p>
+
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/quote">
               <Button size="lg" className="bg-green-600 hover:bg-green-700 text-white text-lg px-8 py-6">
