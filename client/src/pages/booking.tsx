@@ -31,7 +31,6 @@ export default function Booking() {
   const [preferredDate, setPreferredDate] = useState('');
   const [preferredTime, setPreferredTime] = useState('');
   const [specialInstructions, setSpecialInstructions] = useState('');
-  const [paymentOption, setPaymentOption] = useState('later');
   const [agreedToTerms, setAgreedToTerms] = useState(false);
   const [serviceType, setServiceType] = useState('');
   const [propertySize, setPropertySize] = useState('');
@@ -44,13 +43,9 @@ export default function Booking() {
     const params = new URLSearchParams(window.location.search);
     const quoteId = params.get('quoteId');
     const serviceType = params.get('serviceType');
-    const estimatedPrice = params.get('estimatedPrice');
     const quoteName = params.get('quoteName');
     const quoteEmail = params.get('quoteEmail');
     const quotePhone = params.get('quotePhone');
-    const discountApplied = params.get('discountApplied');
-    const discountSource = params.get('discountSource');
-    const originalPrice = params.get('originalPrice');
     const prefDate = params.get('preferredDate');
     const prefTime = params.get('preferredTime');
 
@@ -62,13 +57,9 @@ export default function Booking() {
       setQuoteData({
         quoteId,
         serviceType: serviceType || '',
-        estimatedPrice: estimatedPrice ? parseInt(estimatedPrice) : 0,
         quoteName: quoteName || '',
         quoteEmail: quoteEmail || '',
         quotePhone: quotePhone || '',
-        discountApplied: discountApplied ? parseInt(discountApplied) : 0,
-        discountSource: discountSource || null,
-        originalPrice: originalPrice ? parseInt(originalPrice) : null,
         frequency: frequency || null,
         propertySize: propertySize || null,
         customSqFt: customSqFt ? parseInt(customSqFt, 10) || null : null,
@@ -107,32 +98,22 @@ export default function Booking() {
         preferredDate,
         preferredTime,
         specialInstructions: specialInstructions || null,
-        amount: quoteData?.estimatedPrice || 0,
         quoteId: quoteData?.quoteId || null,
-        discountApplied: quoteData?.discountApplied || 0,
-        discountSource: quoteData?.discountSource || null,
       };
 
-      if (paymentOption === 'later') {
-        return apiRequest('POST', '/api/bookings', {
-          ...bookingData,
-          skipPayment: true,
-        });
-      } else {
-        const response = await apiRequest('POST', '/api/bookings', bookingData);
-        const { bookingId } = await response.json();
-        setLocation(`/checkout?bookingId=${bookingId}&amount=${bookingData.amount}`);
-        return response;
-      }
+      const response = await apiRequest('POST', '/api/bookings', {
+        ...bookingData, skipPayment: true, agreedToTerms,
+      });
+      const data = await response.json();
+      if (!data?.bookingId) throw new Error('Appointment request could not be confirmed. Please call us before retrying.');
+      return data;
     },
     onSuccess: () => {
-      if (paymentOption === 'later') {
-        toast({
-          title: 'Booking Request Submitted!',
-          description: 'We will contact you within 24 hours to confirm and discuss details.',
-        });
-        setLocation('/');
-      }
+      toast({
+        title: 'Appointment request received',
+        description: 'No appointment is reserved and no payment is due. We will review the property details and availability.',
+      });
+      setLocation('/');
     },
     onError: (error: any) => {
       toast({
@@ -189,21 +170,8 @@ export default function Booking() {
               <CardContent>
                 <form onSubmit={handleSubmit} className="space-y-6">
                   {quoteData && (
-                    <Alert className={quoteData.discountApplied > 0 ? "bg-green-50 border-green-300" : "bg-emerald-50 border-emerald-200"}>
-                      <CheckCircle className={`h-4 w-4 ${quoteData.discountApplied > 0 ? 'text-green-600' : 'text-emerald-600'}`} />
-                      <AlertDescription className={quoteData.discountApplied > 0 ? "text-green-800" : "text-emerald-800"}>
-                        <strong>Quote Details:</strong> {quoteData.serviceType} — ${quoteData.estimatedPrice}
-                        {quoteData.frequency && <span className="ml-1">({quoteData.frequency})</span>}
-                        {quoteData.propertySize && <span className="ml-1 text-sm text-gray-500">· {quoteData.propertySize}</span>}
-                        {quoteData.discountApplied > 0 && quoteData.originalPrice && (
-                          <span className="ml-2">
-                            <span className="line-through text-gray-400">${quoteData.originalPrice}</span>
-                            <span className="ml-1 inline-flex items-center bg-green-100 text-green-700 px-2 py-0.5 rounded-full text-xs font-bold">
-                              You save ${quoteData.discountApplied}!
-                            </span>
-                          </span>
-                        )}
-                      </AlertDescription>
+                    <Alert className="bg-slate-50 border-slate-200">
+                      <AlertDescription>Estimate request: {quoteData.serviceType || 'Cleaning service'}. Pricing and scheduling remain pending review.</AlertDescription>
                     </Alert>
                   )}
 
@@ -371,42 +339,8 @@ export default function Booking() {
                     />
                   </div>
 
-                  {/* Payment Option */}
-                  <div className="space-y-3 bg-muted/30 p-4 rounded-lg">
-                    <h3 className="font-semibold text-foreground">Payment Option</h3>
-                    <div className="space-y-2">
-                      <div className="flex items-center">
-                        <input
-                          type="radio"
-                          id="payLater"
-                          name="payment"
-                          value="later"
-                          checked={paymentOption === 'later'}
-                          onChange={(e) => setPaymentOption(e.target.value)}
-                          className="w-4 h-4 text-primary"
-                          data-testid="radio-pay-later"
-                        />
-                        <label htmlFor="payLater" className="ml-2 cursor-pointer text-sm">
-                          Pay Later - We'll contact you within 24 hours to confirm
-                        </label>
-                      </div>
-                      <div className="flex items-center">
-                        <input
-                          type="radio"
-                          id="payNow"
-                          disabled
-                          name="payment"
-                          value="now"
-                          checked={paymentOption === 'now'}
-                          onChange={(e) => setPaymentOption(e.target.value)}
-                          className="w-4 h-4 text-primary"
-                          data-testid="radio-pay-now"
-                        />
-                        <label htmlFor="payNow" className="ml-2 cursor-pointer text-sm">
-                          Pay Now - Online payment temporarily unavailable; request a booking instead
-                        </label>
-                      </div>
-                    </div>
+                  <div className="rounded-lg border p-4 text-sm">
+                    <strong>No payment is due with this request.</strong> Self-Maid will verify cleanable square footage, scope and current condition evidence before providing a final estimate and confirming availability.
                   </div>
 
                   {/* Terms Agreement */}
@@ -420,7 +354,7 @@ export default function Booking() {
                       data-testid="checkbox-terms"
                     />
                     <label htmlFor="terms" className="text-sm text-muted-foreground cursor-pointer">
-                      I understand that each quote must be approved by Self-Maid and booking is not guaranteed. I will be contacted as soon as my request is received.
+                      I understand that pricing and scheduling require Self-Maid’s review and approval. I agree to be contacted about this specific request.
                     </label>
                   </div>
 
