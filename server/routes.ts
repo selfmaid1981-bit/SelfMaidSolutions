@@ -8,7 +8,7 @@ import { insertContactMessageSchema, insertBookingSchema, insertUserSchema, inse
 import { getUncachableStripeClient } from "./stripeClient";
 import { getUncachableSendGridClient } from "./sendgrid";
 import { sendSMS } from "./twilio";
-import { sendFollowUpEmail } from "./marketing-automation";
+import { publicQuoteInput, publicBookingInput } from "./public-intake-policy";
 import { sendEmail } from "./email";
 import { startWeeklyReportScheduler, sendWeeklyReport, notifyQuotePageView } from "./weekly-report";
 import { sendWelcomeEmail as sendLeadWelcome, scheduleFollowUps, notifyOwnerNewLead } from "./follow-up-scheduler";
@@ -752,8 +752,14 @@ Host: https://selfmaidllc.com`;
   // Create booking
   app.post("/api/bookings", async (req, res) => {
     try {
-      const { skipPayment, ...bookingData } = req.body;
-      const validatedData = insertBookingSchema.parse(bookingData);
+      const validatedData = insertBookingSchema.parse(publicBookingInput(req.body));
+      const skipPayment = true;
+      if (validatedData.quoteId) {
+        const sourceQuote = await storage.getQuote(validatedData.quoteId);
+        if (!sourceQuote || sourceQuote.email.trim().toLowerCase() !== validatedData.email.trim().toLowerCase()) {
+          return res.status(400).json({ message: "Unable to associate the estimate request. Please submit without a quote reference or contact Self-Maid." });
+        }
+      }
       
       // Create booking
       const booking = await storage.createBooking(validatedData);
@@ -793,7 +799,7 @@ Host: https://selfmaidllc.com`;
               <li><strong>Date:</strong> ${booking.preferredDate}</li>
               <li><strong>Time:</strong> ${booking.preferredTime}</li>
               <li><strong>Address:</strong> ${booking.address}, ${booking.city}, ${booking.state} ${booking.zipCode}</li>
-              <li><strong>Estimated Amount:</strong> $${booking.amount}.00</li>
+              <li><strong>Pricing:</strong> Pending scope, size and condition review; no payment is due.</li>
             </ul>
             ${quoteInfo}
             <p><strong>Important:</strong> This booking request must be approved by Self-Maid. We will contact you within 24 hours to confirm availability and discuss any final details. Booking is not guaranteed until we confirm with you directly.</p>
@@ -809,7 +815,7 @@ Host: https://selfmaidllc.com`;
           from: FROM_EMAIL,
           subject: `New Booking Request - ${booking.firstName} ${booking.lastName}`,
           html: `
-            <h3>New Booking Request (Payment Pending)</h3>
+            <h3>New Booking Request (Review Pending)</h3>
             <p><strong>Customer:</strong> ${booking.firstName} ${booking.lastName}</p>
             <p><strong>Email:</strong> ${booking.email}</p>
             <p><strong>Phone:</strong> ${booking.phone}</p>
@@ -817,17 +823,17 @@ Host: https://selfmaidllc.com`;
             <p><strong>Date:</strong> ${booking.preferredDate}</p>
             <p><strong>Time:</strong> ${booking.preferredTime}</p>
             <p><strong>Address:</strong> ${booking.address}, ${booking.city}, ${booking.state} ${booking.zipCode}</p>
-            <p><strong>Amount:</strong> $${booking.amount}.00</p>
+            <p><strong>Pricing:</strong> Pending verified scope, size and current condition evidence.</p>
             <p><strong>Special Instructions:</strong> ${booking.specialInstructions || 'None'}</p>
-            <p><strong>Status:</strong> Pending - Requires approval and payment</p>
-            <p><em>Action Required: Review and contact customer within 24 hours to confirm availability and collect payment.</em></p>
+            <p><strong>Status:</strong> Pending - Requires evidence, approved estimate and availability</p>
+            <p><em>Action Required: Review and contact customer within 24 hours to verify scope, size, condition and availability before quoting.</em></p>
           `,
         });
         
         // Send SMS notification to business owner
         const smsSuccess = await sendSMS(
           '+13348779513',
-          `NEW BOOKING (Pay Later)\n${booking.firstName} ${booking.lastName}\n${booking.serviceType}\n${booking.preferredDate} at ${booking.preferredTime}\nPhone: ${booking.phone}\nAmount: $${booking.amount}`
+          `NEW BOOKING (Pay Later)\n${booking.firstName} ${booking.lastName}\n${booking.serviceType}\n${booking.preferredDate} at ${booking.preferredTime}\nPhone: ${booking.phone}\nPricing: pending review`
         );
         if (!smsSuccess) {
           console.warn('Failed to send SMS notification for booking:', booking.id);
@@ -888,159 +894,45 @@ Host: https://selfmaidllc.com`;
   // 2. Data syncing to the stripe schema
   // 3. Business logic via WebhookHandlers (booking confirmation, emails, SMS, review requests)
 
-  // Save and email quote
+  // A public estimate request is pending review. Price zero is internal only.
   app.post("/api/quotes", async (req, res) => {
     try {
-      const validatedData = insertQuoteSchema.parse(req.body);
-      
-      // Save quote to database
+      const validatedData = insertQuoteSchema.parse(publicQuoteInput(req.body));
       const quote = await storage.createQuote(validatedData);
-      
-      // Format add-ons for display
-      const addOnsText = quote.addOns && quote.addOns.length > 0 
-        ? quote.addOns.join(', ') 
-        : 'None';
-      
-      // Format property size info
-      const sizeInfo = quote.customSqFt 
-        ? `${quote.customSqFt} sq ft` 
-        : quote.propertySize || 'Not specified';
-      
-      // Send email to customer with their quote
-      await sendEmail({
-        to: quote.email,
-        from: "selfmaidclean@outlook.com",
-        subject: "Your Cleaning Service Quote - Self-Maid Cleaning",
-        html: `
-          <h3>Your Cleaning Service Quote</h3>
-          <p>Hi ${quote.name},</p>
-          <p>Thank you for requesting a quote! Here are your details:</p>
-          <div style="background-color: #f0f9ff; padding: 20px; border-radius: 8px; margin: 20px 0;">
-            <h2 style="color: #0284c7; margin-top: 0;">Estimated Total: $${quote.estimatedPrice}</h2>
-          </div>
-          <h4>Quote Details:</h4>
-          <ul>
-            <li><strong>Service Type:</strong> ${quote.serviceType}</li>
-            <li><strong>Property Size:</strong> ${sizeInfo}</li>
-            <li><strong>Frequency:</strong> ${quote.frequency}</li>
-            <li><strong>Add-ons:</strong> ${addOnsText}</li>
-          </ul>
-          <p><em>This is an estimate. Final price may vary based on specific conditions.</em></p>
-          <hr />
-          <h4>Ready to Book?</h4>
-          <p>Call us at <strong>(334) 669-4824</strong> or reply to this email to schedule your cleaning service!</p>
-          <p>We look forward to making your world shine!</p>
-          <p>- The Self-Maid Cleaning Team</p>
-        `,
-        text: `
-          Your Cleaning Service Quote
-          
-          Hi ${quote.name},
-          
-          Thank you for requesting a quote! Here are your details:
-          
-          Estimated Total: $${quote.estimatedPrice}
-          
-          Quote Details:
-          - Service Type: ${quote.serviceType}
-          - Property Size: ${sizeInfo}
-          - Frequency: ${quote.frequency}
-          - Add-ons: ${addOnsText}
-          
-          This is an estimate. Final price may vary based on specific conditions.
-          
-          Ready to Book?
-          Call us at (334) 669-4824 or reply to this email to schedule your cleaning service!
-          
-          We look forward to making your world shine!
-          - The Self-Maid Cleaning Team
-        `
-      });
-      
-      // Send notification email to business owner
-      await sendEmail({
-        to: OWNER_EMAILS,
-        from: FROM_EMAIL,
-        subject: `New Quote Request - $${quote.estimatedPrice} - ${quote.serviceType}`,
-        html: `
-          <h3>New Quote Request</h3>
-          <p><strong>Customer:</strong> ${quote.name}</p>
-          <p><strong>Email:</strong> ${quote.email}</p>
-          <p><strong>Phone:</strong> ${quote.phone || 'Not provided'}</p>
-          <hr />
-          <h4>Quote Details:</h4>
-          <ul>
-            <li><strong>Service Type:</strong> ${quote.serviceType}</li>
-            <li><strong>Property Size:</strong> ${sizeInfo}</li>
-            <li><strong>Frequency:</strong> ${quote.frequency}</li>
-            <li><strong>Add-ons:</strong> ${addOnsText}</li>
-          </ul>
-          <div style="background-color: #fef3c7; padding: 15px; border-radius: 8px; margin: 15px 0;">
-            <h3 style="color: #92400e; margin: 0;">Estimated Price: $${quote.estimatedPrice}</h3>
-          </div>
-          <p><strong>Action:</strong> Follow up with customer at ${quote.email} or ${quote.phone || 'email only'}</p>
-        `,
-        text: `
-          New Quote Request
-          
-          Customer: ${quote.name}
-          Email: ${quote.email}
-          Phone: ${quote.phone || 'Not provided'}
-          
-          Quote Details:
-          - Service Type: ${quote.serviceType}
-          - Property Size: ${sizeInfo}
-          - Frequency: ${quote.frequency}
-          - Add-ons: ${addOnsText}
-          
-          Estimated Price: $${quote.estimatedPrice}
-          
-          Action: Follow up with customer at ${quote.email} or ${quote.phone || 'email only'}
-        `
-      });
-
-      // AUTOMATED MARKETING: Send follow-up email after quote
-      // NOTE: In production, this should be scheduled 24-48 hours after quote request
-      // For MVP, sending immediately to demonstrate functionality
-      try {
-        await sendFollowUpEmail(quote.name, quote.email, quote.estimatedPrice, quote.serviceType);
-        console.log(`Follow-up email sent to ${quote.email}`);
-      } catch (error) {
-        console.error('Failed to send automated follow-up email:', error);
-        // Non-blocking: don't fail the quote submission
-      }
-      
+      const details = [
+        `Request reference: ${quote.id}`, `Service: ${quote.serviceType}`,
+        `Property size (unverified): ${quote.propertySize || "Not provided"}`,
+        `Frequency: ${quote.frequency}`, `Add-ons: ${quote.addOns?.join(", ") || "None"}`,
+      ].join("\n");
       let leadId: string | null = null;
       try {
         const nameParts = quote.name.trim().split(/\s+/);
-        const firstName = nameParts[0] || quote.name;
-        const lastName = nameParts.slice(1).join(" ") || "";
         const lead = await storage.createLead({
-          firstName,
-          lastName,
-          email: quote.email,
-          phone: quote.phone || undefined,
-          source: "website",
-          serviceType: quote.serviceType,
-          pipelineStage: "quote_requested",
-          quoteId: quote.id,
+          firstName: nameParts[0] || quote.name, lastName: nameParts.slice(1).join(" ") || "",
+          email: quote.email, phone: quote.phone || undefined, source: "website",
+          serviceType: quote.serviceType, pipelineStage: "quote_requested", quoteId: quote.id,
           followUpStatus: "pending",
-          notes: `Quote #${quote.id}: $${quote.estimatedPrice} — ${quote.serviceType}, ${quote.frequency}`,
+          notes: `Request #${quote.id}: pending verified cleanable area, scope and current condition photos/video. Contact permission for this request only; no marketing authorization. No final price or appointment.`,
         });
         leadId = lead.id;
-      } catch (leadErr: any) {
-        console.error("[Quote→Lead] Failed to create lead:", leadErr.message);
+      } catch (err) {
+        console.error("[Quote→Lead] Lead handoff failed for request:", quote.id);
       }
-
-      res.json({ 
-        success: true, 
-        message: "Quote saved and sent to your email",
-        quoteId: quote.id,
-        leadId,
+      // Send only transactional notices about this request. Do not send a marketing follow-up.
+      const customerNotified = await sendEmail({
+        to: quote.email, from: "selfmaidclean@outlook.com",
+        subject: "Estimate request received — Self-Maid",
+        text: `Thank you for requesting an estimate from Self-Maid.\n\n${details}\n\nWe will review the requested scope, verify cleanable square footage and ask for current photos or video before confirming an estimate. No payment is due and no appointment has been reserved. Questions? Call (334) 669-4824.`,
       });
+      const ownerNotified = await sendEmail({
+        to: OWNER_EMAILS, from: FROM_EMAIL,
+        subject: "New estimate request — review required",
+        text: `New estimate request: pending review\n\nCustomer: ${quote.name}\nEmail: ${quote.email}\nPhone: ${quote.phone || "Not provided"}\n${details}\n\nVerify actual cleanable area, requested scope and current condition evidence before issuing a quote. Consent: contact about this request only. Do not promise availability or charge a customer until approved.`,
+      });
+      res.json({success: true, message: "Estimate request saved; pending review", quoteId: quote.id, leadId, customerNotified, ownerNotified});
     } catch (error: any) {
-      console.error('Quote submission error:', error);
-      res.status(400).json({ message: "Invalid quote data: " + error.message });
+      console.error("Estimate request error:", error);
+      res.status(400).json({ message: "Unable to save the estimate request. Please check your information." });
     }
   });
 
