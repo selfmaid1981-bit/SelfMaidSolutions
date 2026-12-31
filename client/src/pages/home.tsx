@@ -5,7 +5,7 @@ import {
 import { SEOHead } from "@/components/ui/seo-head";
 import "./cleaning-home.css";
 
-const kitchen = "/assets/home/home-hero.webp";
+const kitchen = "https://images.pexels.com/photos/6195103/pexels-photo-6195103.jpeg?auto=compress&cs=tinysrgb&w=1200";
 const logo = "/assets/logo/self-maid-transparent.png";
 const phone = "tel:+13346694824";
 
@@ -54,7 +54,7 @@ export default function Home() {
         title="House Cleaning in Central Alabama | Self-Maid Cleaning Solutions"
         description="Family-owned cleaning for homes, offices, and rentals in Montgomery, Prattville, and Central Alabama. Get a quote or request a cleaning."
         canonical="https://selfmaidllc.com/"
-        ogImage={`https://selfmaidllc.com${kitchen}`}
+        ogImage={kitchen}
       />
       <a className="sm-home-skip" href="#main">Skip to content</a>
       <header className="sm-home-header">
@@ -72,15 +72,16 @@ export default function Home() {
       </header>
       <main id="main">
         <section className="sm-home-hero" aria-labelledby="sm-home-title">
-          <img className="sm-home-hero-photo" src={kitchen} alt="" width="1280" height="854" fetchPriority="high" />
+          <figure className="sm-home-hero-visual"><img className="sm-home-hero-photo" src={kitchen} alt="A cleaning professional preparing a cloth in a sunlit modern kitchen" width="900" height="1100" fetchPriority="high" /><figcaption>Illustrative photography · <a href="https://www.pexels.com/photo/a-woman-squeezing-a-wet-rag-on-a-pail-6195103/">Tima Miroshnichenko / Pexels</a></figcaption></figure>
           <div className="sm-home-wrap sm-home-hero-copy">
-            <h1 id="sm-home-title">Leave the cleaning to us.</h1>
-            <p>Book a deep clean or set up regular visits.</p>
+            <p className="sm-home-kicker">Personal care. Professional standards.</p>
+            <h1 id="sm-home-title">Come home to <em>your peace.</em></h1>
+            <p>Thoughtful cleaning for real homes, busy lives and local businesses. Tell us what your space needs, and we’ll review the details before confirming your service.</p>
             <div className="sm-home-actions">
               <a className="sm-home-button" href="/quote" data-testid="hero-get-quote-btn">
-                Get a Free Quote <ArrowRight size={17} aria-hidden="true" />
+                Request your estimate <ArrowRight size={17} aria-hidden="true" />
               </a>
-              <a className="sm-home-book" href="/booking">Request a Booking</a>
+              <a className="sm-home-book" href="/booking">Request an appointment</a>
             </div>
           </div>
         </section>
@@ -104,11 +105,12 @@ export default function Home() {
             ))}
           </ul>
         </section>
+        <section className="sm-home-wrap sm-home-section sm-home-process" aria-labelledby="sm-process-title"><div><p className="sm-home-kicker">A better experience</p><h2 id="sm-process-title">Care begins with the details.</h2><p>We don’t give a number before understanding the work. We review your scope, actual cleanable area, condition and availability first.</p></div><ol><li><strong>Tell us about your space</strong><span>Share your needs and preferred timing.</span></li><li><strong>Review and confirm</strong><span>We request current condition evidence and confirm your scope and individualized estimate.</span></li><li><strong>Prepare for service</strong><span>We confirm provider availability and your appointment before committing.</span></li></ol></section>
         <section className="sm-home-wrap sm-reviews" aria-label="Customer reviews">
           <a href="https://maps.google.com/?cid=926447642589325377" className="sm-rating">
             <span aria-hidden="true">★★★★★</span>
-            <strong>5.0 on Google</strong>
-            <span>See Self-Maid on Google Maps <ArrowRight size={16} aria-hidden="true" /></span>
+            <strong>Customer reviews</strong>
+            <span>Read customer reviews on Google Maps <ArrowRight size={16} aria-hidden="true" /></span>
           </a>
           <div className="sm-proof">{reviews.map(({quote,author}) =>
             <figure key={author}>
@@ -160,7 +162,7 @@ export default function Home() {
           <div>
             <Brand />
             <p>Family-owned since 2009.</p>
-            <a className="sm-home-apply" href="/apply-to-clean">Apply to Clean <ArrowRight size={14} aria-hidden="true" /></a>
+            <a className="sm-home-apply" href="https://getleadingedge.net/for-cleaners">Provider opportunities <ArrowRight size={14} aria-hidden="true" /></a>
           </div>
           <nav aria-label="Footer navigation">
             <a href="#services">Services</a><a href="#areas">Service Areas</a>
