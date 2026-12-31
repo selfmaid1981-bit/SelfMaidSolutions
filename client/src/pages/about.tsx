@@ -4,7 +4,6 @@ import { CleaningHeader, CleaningFooter } from "@/components/cleaning-public";
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Shield, Users, Leaf, Clock, Star, Phone, Heart, Award, CheckCircle } from 'lucide-react';
-import ownerImage from '@assets/808AA65C-8994-4D31-BAF3-4FDC2EC96722_1773873939311.png';
 
 const features = [
   {
@@ -89,19 +88,7 @@ export default function About() {
                 </div>
               </div>
               <div className="relative order-1 lg:order-2">
-                <div className="relative rounded-2xl overflow-hidden shadow-2xl max-w-md mx-auto lg:mx-0 lg:ml-auto">
-                  <img
-                    src={ownerImage}
-                    alt="Michelle — Owner of Self-Maid Cleaning Solutions"
-                    className="w-full h-auto object-cover"
-                    data-testid="owner-photo"
-                  />
-                  <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-6">
-                    <p className="text-white font-bold text-lg">Michelle</p>
-                    <p className="text-white/80 text-sm">Owner & Founder, Self-Maid Cleaning Solutions</p>
-                  </div>
-                </div>
-                <Card className="bg-white dark:bg-slate-800 shadow-xl mt-6">
+                <Card className="bg-white dark:bg-slate-800 shadow-xl">
                   <CardContent className="p-6">
                     <div className="flex items-center gap-4 mb-4">
                       <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
