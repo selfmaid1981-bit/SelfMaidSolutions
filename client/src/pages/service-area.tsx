@@ -121,12 +121,12 @@ const cityData: Record<string, CityData> = {
 };
 
 const services = [
-  { name: "Residential Cleaning", price: "$80", icon: "🏠" },
-  { name: "Deep Cleaning", price: "$250", icon: "✨" },
-  { name: "Commercial Cleaning", price: "$120", icon: "🏢" },
-  { name: "Airbnb Cleaning", price: "$65", icon: "🔑" },
-  { name: "Move-In/Move-Out", price: "$150", icon: "📦" },
-  { name: "Apartment Turnover", price: "$108", icon: "🏘️" },
+  { name: "Residential Cleaning", icon: "🏠" },
+  { name: "Deep Cleaning", icon: "✨" },
+  { name: "Commercial Cleaning", icon: "🏢" },
+  { name: "Airbnb Cleaning", icon: "🔑" },
+  { name: "Move-In/Move-Out", icon: "📦" },
+  { name: "Apartment Turnover", icon: "🏘️" },
 ];
 
 export default function ServiceArea() {
@@ -182,8 +182,7 @@ export default function ServiceArea() {
       "@type": "AggregateRating",
       "ratingValue": "5.0",
       "reviewCount": "500"
-    },
-    "priceRange": "$65-$400"
+    }
   };
 
   return (
@@ -214,7 +213,7 @@ export default function ServiceArea() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/quote">
               <Button size="lg" className="gold-bg text-[#1F2A37] hover:opacity-90 text-lg px-8 py-6">
-                Get Instant Quote <ArrowRight className="w-5 h-5 ml-2" />
+                Request an Estimate <ArrowRight className="w-5 h-5 ml-2" />
               </Button>
             </Link>
             <a href="tel:+13346694824">
@@ -243,7 +242,7 @@ export default function ServiceArea() {
                 <CardContent className="p-6">
                   <div className="text-3xl mb-3">{service.icon}</div>
                   <h3 className="text-xl font-bold mb-2">{service.name}</h3>
-                  <p className="text-[#C6A969] font-semibold text-lg mb-3">Starting at {service.price}</p>
+                  <p className="text-[#C6A969] font-semibold text-lg mb-3">Personalized estimate</p>
                   <Link href="/quote">
                     <Button variant="outline" className="w-full">Get Quote</Button>
                   </Link>
@@ -347,7 +346,7 @@ export default function ServiceArea() {
             Ready for a Cleaner Home in {city.name}?
           </h2>
           <p className="text-gray-600 dark:text-gray-400 text-lg mb-8 max-w-2xl mx-auto">
-            Get an instant quote in under 60 seconds, or call us directly. No obligations, no hidden fees.
+            Request an individualized estimate online, or call us directly. Final pricing is based on the actual cleanable square footage, scope and current condition evidence.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/quote">
