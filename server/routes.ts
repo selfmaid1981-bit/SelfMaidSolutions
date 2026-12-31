@@ -7,7 +7,6 @@ import { storage } from "./storage";
 import { insertContactMessageSchema, insertBookingSchema, insertUserSchema, insertQuoteSchema, insertEmailCampaignSchema } from "@shared/schema";
 import { getUncachableStripeClient } from "./stripeClient";
 import { getUncachableSendGridClient } from "./sendgrid";
-import { sendSMS } from "./twilio";
 import { publicQuoteInput, publicBookingInput } from "./public-intake-policy";
 import { sendEmail } from "./email";
 import { startWeeklyReportScheduler, sendWeeklyReport, notifyQuotePageView } from "./weekly-report";
@@ -643,55 +642,15 @@ Host: https://selfmaidllc.com`;
     }
   });
 
-  const portalRateLimit = new Map<string, { count: number; resetAt: number }>();
-  function checkPortalRateLimit(email: string): boolean {
-    const key = email.toLowerCase();
-    const now = Date.now();
-    const entry = portalRateLimit.get(key);
-    if (!entry || now > entry.resetAt) {
-      portalRateLimit.set(key, { count: 1, resetAt: now + 15 * 60 * 1000 });
-      return true;
-    }
-    entry.count++;
-    return entry.count <= 5;
-  }
-
-  function buildPortalResponse(customerBookings: any[]) {
-    const first = customerBookings[0];
-    const totalSpent = customerBookings.filter((b: any) => b.status !== "cancelled").reduce((sum: number, b: any) => sum + (b.amount || 0), 0);
-    return {
-      email: first.email, firstName: first.firstName, lastName: first.lastName, phone: first.phone,
-      totalBookings: customerBookings.length, totalSpent,
-      bookings: customerBookings.map((b: any) => ({
-        id: b.id, serviceType: b.serviceType, preferredDate: b.preferredDate, preferredTime: b.preferredTime,
-        city: b.city, state: b.state, zipCode: b.zipCode, amount: b.amount, status: b.status, createdAt: b.createdAt,
-      })),
-    };
-  }
-
-  app.post("/api/portal/login", async (req, res) => {
-    try {
-      const { email } = req.body;
-      if (!email) return res.status(400).json({ message: "Email is required" });
-      if (!checkPortalRateLimit(email)) return res.status(429).json({ message: "Too many attempts. Please try again later." });
-      const customerBookings = await db.select().from(bookings).where(sql`LOWER(${bookings.email}) = LOWER(${email})`).orderBy(sql`${bookings.createdAt} DESC`);
-      if (customerBookings.length === 0) return res.status(404).json({ message: "No bookings found for this email" });
-      res.json(buildPortalResponse(customerBookings));
-    } catch (error: any) {
-      res.status(500).json({ message: error.message });
-    }
+  // Personal booking data requires verified identity. Email text alone is not authentication.
+  // Fail closed until a verified session flow is implemented and reviewed.
+  app.post("/api/portal/login", (_req, res) => {
+    res.set("Cache-Control", "no-store");
+    res.status(503).json({ message: "Online booking history is temporarily unavailable. Contact Self-Maid for assistance." });
   });
-
-  app.get("/api/portal/customer", async (req, res) => {
-    try {
-      const email = req.query.email as string;
-      if (!email) return res.status(400).json({ message: "Email is required" });
-      const customerBookings = await db.select().from(bookings).where(sql`LOWER(${bookings.email}) = LOWER(${email})`).orderBy(sql`${bookings.createdAt} DESC`);
-      if (customerBookings.length === 0) return res.status(404).json({ message: "No bookings found" });
-      res.json(buildPortalResponse(customerBookings));
-    } catch (error: any) {
-      res.status(500).json({ message: error.message });
-    }
+  app.get("/api/portal/customer", (_req, res) => {
+    res.set("Cache-Control", "no-store");
+    res.status(503).json({ message: "Online booking history is temporarily unavailable. Contact Self-Maid for assistance." });
   });
 
   // Contact form submission
@@ -764,7 +723,9 @@ Host: https://selfmaidllc.com`;
       // Create booking
       const booking = await storage.createBooking(validatedData);
       
-      // If skipping payment, send confirmation email immediately
+      let customerNotified = false;
+      let ownerNotified = false;
+      // Transactional receipt only, not confirmed scheduling.
       if (skipPayment) {
         await storage.updateBookingStatus(booking.id, 'pending');
         
@@ -785,8 +746,8 @@ Host: https://selfmaidllc.com`;
           }
         }
         
-        // Send confirmation email to customer
-        await sendEmail({
+        // Send transactional receipt to customer
+        customerNotified = await sendEmail({
           to: booking.email,
           from: "selfmaidclean@outlook.com",
           subject: "Booking Request Received - Self-Maid Cleaning",
@@ -810,7 +771,7 @@ Host: https://selfmaidllc.com`;
         });
         
         // Send notification to business owner via email
-        await sendEmail({
+        ownerNotified = await sendEmail({
           to: OWNER_EMAILS,
           from: FROM_EMAIL,
           subject: `New Booking Request - ${booking.firstName} ${booking.lastName}`,
@@ -830,21 +791,15 @@ Host: https://selfmaidllc.com`;
           `,
         });
         
-        // Send SMS notification to business owner
-        const smsSuccess = await sendSMS(
-          '+13348779513',
-          `NEW BOOKING (Pay Later)\n${booking.firstName} ${booking.lastName}\n${booking.serviceType}\n${booking.preferredDate} at ${booking.preferredTime}\nPhone: ${booking.phone}\nPricing: pending review`
-        );
-        if (!smsSuccess) {
-          console.warn('Failed to send SMS notification for booking:', booking.id);
-        }
-
+        // Do not send customer details to a legacy, unverified SMS destination.
+        // Owner email is the existing configured transactional route.
+        
         // NOTE: Review automation is NOT sent for pay-later bookings
         // Review requests are only sent after payment is confirmed via Stripe webhook
         // This ensures customers receive review requests AFTER service is completed
       }
       
-      res.json({ success: true, bookingId: booking.id });
+      res.json({ success: true, bookingId: booking.id, customerNotified, ownerNotified });
     } catch (error: any) {
       console.error('Booking creation error:', error);
       res.status(400).json({ message: "Invalid booking data: " + error.message });
@@ -911,7 +866,7 @@ Host: https://selfmaidllc.com`;
           firstName: nameParts[0] || quote.name, lastName: nameParts.slice(1).join(" ") || "",
           email: quote.email, phone: quote.phone || undefined, source: "website",
           serviceType: quote.serviceType, pipelineStage: "quote_requested", quoteId: quote.id,
-          followUpStatus: "pending",
+          followUpStatus: "none",
           notes: `Request #${quote.id}: pending verified cleanable area, scope and current condition photos/video. Contact permission for this request only; no marketing authorization. No final price or appointment.`,
         });
         leadId = lead.id;
@@ -991,11 +946,11 @@ Host: https://selfmaidllc.com`;
         return res.status(400).json({ message: "Campaign already sent" });
       }
 
-      // Get all subscribers
+      // Only explicitly verified marketing opt-ins may be used; request contact is not consent.
       const subscribers = await storage.getAllEmailSubscribers();
       
       if (subscribers.length === 0) {
-        return res.status(400).json({ message: "No subscribers found" });
+        return res.status(400).json({ message: "No verified marketing opt-ins are available; campaign not sent." });
       }
 
       // Update campaign status to sending
