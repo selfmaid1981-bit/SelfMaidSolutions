@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {checkoutHandler} from './trio-checkout-route.mjs';
+const id='ba39bb2f-6799-4e14-9b73-031f93c17c31';
+const env={TRIO_SANDBOX_ENABLED:'true',TRIO_SANDBOX_OPERATOR_KEY:'test-only-key'};
+const run=async(brand,overrides={},body={jobId:id},auth='Bearer test-only-key')=>{let result;const res={setHeader(){},status(status){return {json(data){result={status,data};}}}};const job={id,is_test:true,brand,provider_id:'provider',state:'covered',...overrides};const h=checkoutHandler(brand,{env,dbFactory:()=>({getJob:async()=>job}),stripeFactory:()=>({checkout:async()=> 'https://checkout.stripe.com/c/pay/cs_test_example'})});await h({method:'POST',headers:{authorization:auth},body},res);return result;};
+for(const brand of ['self_maid','leading_edge','playhard'])test(brand+' brand-specific sandbox checkout',async()=>assert.equal((await run(brand)).status,200));
+test('reject wrong brand',async()=>assert.equal((await run('self_maid',{brand:'playhard'})).status,404));
+test('reject fake price',async()=>assert.equal((await run('self_maid',{}, {jobId:id,amount:1})).status,400));
+test('reject uninsured coverage state',async()=>assert.equal((await run('self_maid',{state:'coverage_pending'})).status,409));
+test('reject live job',async()=>assert.equal((await run('playhard',{is_test:false})).status,404));
+test('reject unauthorized checkout',async()=>assert.equal((await run('playhard',{}, {jobId:id},'Bearer wrong')).status,401));
