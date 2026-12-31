@@ -315,3 +315,5 @@
 .sm-home-process-grid p{margin-top:8px;color:#524b44;font-size:.95rem;line-height:1.65}
 .sm-home .sm-reviews{padding-top:clamp(24px,4vw,48px)}
 @media(max-width:650px){.sm-home-process-grid{grid-template-columns:1fr;gap:12px}.sm-home-process-grid article{padding-block:14px 4px}}
+
+@media(max-width:650px){.sm-home-hero::before{background:linear-gradient(90deg,#0b2240ed,#102744bd 65%,#10274488 100%),linear-gradient(0deg,#0b122040,transparent 66%)}.sm-home-hero-copy>p:not(.sm-home-kicker){max-width:31ch}}

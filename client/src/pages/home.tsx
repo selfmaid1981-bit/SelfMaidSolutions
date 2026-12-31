@@ -75,7 +75,7 @@ export default function Home() {
           <img className="sm-home-hero-photo" src={kitchen} alt="" width="1280" height="854" fetchPriority="high" />
           <div className="sm-home-wrap sm-home-hero-copy">
             <h1 id="sm-home-title">Leave the cleaning to us.</h1>
-            <p>Enjoy coming home to a space that feels cared for. Personalized cleaning for homes, businesses and rentals.</p>
+            <p>A space that feels cared for. Professional cleaning for homes, businesses and rentals.</p>
             <div className="sm-home-actions">
               <a className="sm-home-button" href="/quote" data-testid="hero-get-quote-btn">
                 Get a Free Quote <ArrowRight size={17} aria-hidden="true" />
