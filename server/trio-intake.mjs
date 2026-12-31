@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
+import { normalizeIntake } from './serverless-intake-policy.mjs';
 const MAX_BODY = 12000;
-const fields = ['projectType','company','budget','message','serviceType','propertySize','customSqFt','frequency','addOns','estimatedPrice','zipCode','city','state','address','requestedDate','preferredTime','specialRequests','answers','recommendedTier','quoteId','discountApplied'];
+const fields = ['projectType','company','budget','message','serviceType','propertySize','customSqFt','frequency','addOns','zipCode','city','state','address','requestedDate','preferredTime','specialRequests','answers','recommendedTier'];
 async function notifyOwner({ id, kind, name, email, phone, details, isTest }) {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
@@ -18,7 +19,7 @@ async function notifyOwner({ id, kind, name, email, phone, details, isTest }) {
     ['Requested date', details.requestedDate],
     ['Preferred time', details.preferredTime],
     ['City', details.city],
-    ['Estimate', details.estimatedPrice],
+    ['Pricing', 'Pending verified scope, size and condition; no payment due'],
   ];
   const text = [
     `${testLabel}Self-Maid received a new ${label.toLowerCase()} request (Trinity #${id}).`,
@@ -62,8 +63,11 @@ export async function intake(req,res,kind) {
   const url=process.env.TRIO_HUB_URL, key=process.env.TRIO_HUB_KEY;
   if(!url || !key) return res.status(503).json({error:'Inquiry service is temporarily unavailable'});
   try {
-    const body=typeof req.body==='string'?JSON.parse(req.body):req.body;
-    if(!body || typeof body!=='object' || Array.isArray(body) || JSON.stringify(body).length>MAX_BODY) return res.status(400).json({error:'Invalid request'});
+    const raw=typeof req.body==='string'?JSON.parse(req.body):req.body;
+    if(!raw || typeof raw!=='object' || Array.isArray(raw) || JSON.stringify(raw).length>MAX_BODY) return res.status(400).json({error:'Invalid request'});
+    const normalized=normalizeIntake(raw,kind);
+    if(normalized.error) return res.status(normalized.status).json({error:normalized.error});
+    const body=normalized.body;
     const name=String(body.name || [body.firstName,body.lastName].filter(Boolean).join(' ')).trim();
     const email=typeof body.email==='string'?body.email.trim().toLowerCase():'';
     const phone=typeof body.phone==='string'?body.phone.trim():'';
@@ -80,7 +84,7 @@ export async function intake(req,res,kind) {
     if (!(typeof id === 'string' && id.trim().length > 0) &&
        !(Number.isSafeInteger(id) && id > 0)) return res.status(502).json({error:'Inquiry was not confirmed by the receiving service'});
     if (isTest && data.lead.is_test !== true) return res.status(502).json({error:"The receiving service did not confirm test isolation"});
-    if (kind === "quote" || kind === "booking") await notifyOwner({ id, kind, name, email, phone, details, isTest });
+    if (!isTest && (kind === "quote" || kind === "booking")) await notifyOwner({ id, kind, name, email, phone, details, isTest });
     return res.status(201).json({success:true,leadId:String(id),quoteId:kind==='quote'?String(id):undefined,bookingId:kind==='booking'?String(id):undefined,message:'Request received. We will contact you to confirm details.'});
   } catch {
     return res.status(503).json({error:'Inquiry service unavailable. Please try again or call us.'});
