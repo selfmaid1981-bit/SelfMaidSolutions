@@ -302,3 +302,16 @@
 .sm-featured-review .sm-featured-review-label{color:var(--gold);font-size:.9rem;font-weight:700;line-height:1.45}
 .sm-reviews .sm-featured-review blockquote{margin:0;max-width:75ch;font:400 clamp(1.1rem,2vw,1.4rem)/1.6 Georgia,serif}
 .sm-reviews .sm-featured-review figcaption{color:var(--gold);font-size:.95rem;line-height:1.5}
+
+/* Subtle hospitality refinements, preserving the approved palette and identity. */
+.sm-home-hero-copy>p:not(.sm-home-kicker){max-width:37ch;text-shadow:0 1px 6px #0b1220;font-size:clamp(1rem,1.5vw,1.24rem)}
+.sm-home-hero::before{background:linear-gradient(90deg,#0b2240f2,#102744c5 30%,#10274442 56%,transparent 78%)}
+.sm-home-process{background:#f1eee6;border-block:1px solid #e0d6c6;padding-block:clamp(32px,5vw,61px)}
+.sm-home-process h2{font:700 clamp(28px,3.3vw,44px)/1.15 "Playfair Display",Georgia,serif;text-align:center;letter-spacing:-.025em;color:var(--night)}
+.sm-home-process-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,4vw,48px);margin-top:26px}
+.sm-home-process-grid article{border-top:1px solid #bca582;padding-block:18px 4px}
+.sm-home-process-grid article>svg{color:var(--gold-deep);stroke-width:1.55;margin-bottom:10px}
+.sm-home-process-grid h3{font:700 clamp(19px,1.8vw,25px)/1.2 "Playfair Display",Georgia,serif;color:var(--night)}
+.sm-home-process-grid p{margin-top:8px;color:#524b44;font-size:.95rem;line-height:1.65}
+.sm-home .sm-reviews{padding-top:clamp(24px,4vw,48px)}
+@media(max-width:650px){.sm-home-process-grid{grid-template-columns:1fr;gap:12px}.sm-home-process-grid article{padding-block:14px 4px}}

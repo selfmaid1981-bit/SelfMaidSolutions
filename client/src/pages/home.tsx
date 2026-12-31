@@ -75,7 +75,7 @@ export default function Home() {
           <img className="sm-home-hero-photo" src={kitchen} alt="" width="1280" height="854" fetchPriority="high" />
           <div className="sm-home-wrap sm-home-hero-copy">
             <h1 id="sm-home-title">Leave the cleaning to us.</h1>
-            <p>Book a deep clean or set up regular visits.</p>
+            <p>Enjoy coming home to a space that feels cared for. Personalized cleaning for homes, businesses and rentals.</p>
             <div className="sm-home-actions">
               <a className="sm-home-button" href="/quote" data-testid="hero-get-quote-btn">
                 Get a Free Quote <ArrowRight size={17} aria-hidden="true" />
@@ -103,6 +103,16 @@ export default function Home() {
               </li>
             ))}
           </ul>
+        </section>
+        <section className="sm-home-process" aria-labelledby="sm-home-process-title">
+          <div className="sm-home-wrap">
+            <h2 id="sm-home-process-title">A little more peace of mind.</h2>
+            <div className="sm-home-process-grid">
+              <article><MessageCircle aria-hidden="true" size={25}/><h3>Tell us about your space.</h3><p>Share the size, condition and the type of cleaning you need.</p></article>
+              <article><CalendarCheck aria-hidden="true" size={25}/><h3>Confirm your service.</h3><p>Review your personalized estimate and available scheduling before booking.</p></article>
+              <article><Sparkles aria-hidden="true" size={25}/><h3>Make room for what matters.</h3><p>Cleaning professionals take care of the approved scope, with Self-Maid coordinating your service.</p></article>
+            </div>
+          </div>
         </section>
         <section className="sm-home-wrap sm-reviews" aria-label="Customer reviews">
           <a href="https://maps.google.com/?cid=926447642589325377" className="sm-rating">
