@@ -57,71 +57,33 @@ export default function About() {
         <CleaningHeader />
         
         <section className="cleaning-intro"><div className="cleaning-public-wrap">
-          <p className="cleaning-kicker">Self-Maid Cleaning Solutions</p><h1>About Self-Maid</h1><p>Meet Michelle and the family-owned business serving Central Alabama since 2009.</p>
+          <p className="cleaning-kicker">Self-Maid Cleaning Solutions</p><h1>About Self-Maid</h1><p>A family-owned cleaning business serving Central Alabama since 2009.</p>
         </div></section>
 
-        {/* Meet Michelle - Owner Bio Section */}
+        {/* Company story and service standards */}
         <section className="py-16 bg-[var(--clean-surface)]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-              <div className="order-2 lg:order-1">
-                <div className="inline-flex items-center gap-2 text-primary font-semibold mb-4">
-                  <Star className="w-5 h-5 fill-[var(--clean-gold)]" />
-                  Meet The Owner
-                </div>
-                <h2 className="cleaning-content-title mb-6">
-                  Hi, I'm Michelle
-                </h2>
+              <div>
+                <div className="inline-flex items-center gap-2 text-primary font-semibold mb-4"><Star className="w-5 h-5 fill-[var(--clean-gold)]"/> Established 2009</div>
+                <h2 className="cleaning-content-title mb-6">A company built on care.</h2>
                 <div className="space-y-4 text-muted-foreground text-lg">
-                  <p>
-                    I built Self-Maid Cleaning Solutions from the ground up with one goal in mind: <strong>to deliver a level of cleanliness, consistency, and professionalism that clients can feel the moment they walk into their space.</strong>
-                  </p>
-                  <p>
-                    Over the years, I've worked with homes, offices, and commercial properties of all sizes, and I've learned how to tailor a cleaning plan that fits each client's lifestyle, schedule, and standards.
-                  </p>
-                  <p>
-                    I'm hands-on, detail-driven, and committed to doing things the right way the first time. My team is trained to follow the same high standards I built this business on — <strong>reliability, respect, and results you can trust.</strong>
-                  </p>
-                  <p>
-                    If you're looking for a cleaning service that's dependable, detail-oriented, and genuinely invested in your peace of mind, you're in the right place. I'd love to take care of your space so you can focus on everything else that matters.
-                  </p>
+                  <p>Self-Maid was founded to deliver a level of cleanliness, consistency and professionalism that clients can feel the moment they enter their space.</p>
+                  <p>From residential homes to rental properties and commercial spaces, each service begins with a clear understanding of the property, its condition and the customer's priorities.</p>
+                  <p>Self-Maid coordinates service with eligible cleaning professionals and confirms availability and scope before booking. Our focus is a dependable customer experience, clear communication and consistent quality.</p>
                 </div>
               </div>
-              <div className="relative order-1 lg:order-2">
-                <Card className="bg-white dark:bg-slate-800 shadow-xl">
-                  <CardContent className="p-6">
-                    <div className="flex items-center gap-4 mb-4">
-                      <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
-                        <Award className="w-6 h-6 text-primary" />
-                      </div>
-                      <div>
-                        <h3 className="text-lg font-bold text-foreground">Why Work With Me?</h3>
-                        <p className="text-muted-foreground text-sm">What sets Self-Maid apart</p>
-                      </div>
-                    </div>
-                    <ul className="space-y-3">
-                      <li className="flex items-start gap-3">
-                        <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
-                        <span className="text-foreground text-sm">A <strong>cleaning partner who treats your space like it's her own.</strong></span>
-                      </li>
-                      <li className="flex items-start gap-3">
-                        <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
-                        <span className="text-foreground text-sm"><strong>Clear communication, consistent quality, and zero shortcuts.</strong></span>
-                      </li>
-                      <li className="flex items-start gap-3">
-                        <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
-                        <span className="text-foreground text-sm">A company that's <strong>innovative, organized, and always improving.</strong></span>
-                      </li>
-                    </ul>
-                    <div className="mt-4 pt-4 border-t">
-                      <p className="text-sm text-muted-foreground italic">
-                        "I'm hands-on, detail-driven, and committed to doing things the right way the first time."
-                      </p>
-                      <p className="text-sm font-semibold text-foreground mt-1">— Michelle, Owner</p>
-                    </div>
-                  </CardContent>
-                </Card>
-              </div>
+              <Card className="bg-white dark:bg-slate-800 shadow-xl">
+                <CardContent className="p-8">
+                  <div className="flex items-center gap-4 mb-6"><div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center"><Award className="w-6 h-6 text-primary"/></div><div><h3 className="text-xl font-bold">The Self-Maid standard</h3><p className="text-muted-foreground text-sm">Care in every detail</p></div></div>
+                  <ul className="space-y-4">
+                    <li className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-primary shrink-0 mt-0.5"/><span>Personalized quotes based on actual scope, size and condition.</span></li>
+                    <li className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-primary shrink-0 mt-0.5"/><span>Provider eligibility and availability confirmed before service.</span></li>
+                    <li className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-primary shrink-0 mt-0.5"/><span>Clear expectations, attention to detail and quality-focused follow-through.</span></li>
+                  </ul>
+                  <p className="mt-6 border-t pt-4 text-primary font-serif text-xl italic">Your Mess is Our Masterpiece.</p>
+                </CardContent>
+              </Card>
             </div>
           </div>
         </section>
@@ -150,10 +112,10 @@ export default function About() {
                   Why Choose Self-Maid Cleaning?
                 </h2>
                 <p className="text-muted-foreground text-lg mb-6">
-                  With years of experience serving Alabama communities, we understand what it takes to keep your space spotless. Our team is trained, insured, and committed to exceeding your expectations.
+                  With years of experience serving Alabama communities, we understand what it takes to keep your space spotless. We confirm the scope and eligibility of the professionals who will perform each service.
                 </p>
                 <p className="text-muted-foreground text-lg mb-8">
-                  We believe cleaning shouldn't be a chore that weighs you down. That's why we've assembled a team of cleaning superheroes who bring energy, expertise, and eco-friendly solutions to every job.
+                  We believe cleaning shouldn't be a chore that weighs you down. Our aim is to make every service reliable, professional and thoughtfully coordinated.
                 </p>
                 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
@@ -225,7 +187,7 @@ export default function About() {
                 Call (334) 669-4824
               </a>
               <a 
-                href="/#contact" 
+                href="/quote" 
                 className="bg-white/10 hover:bg-white/20 text-white border border-white/20 px-8 py-4 rounded-lg text-lg font-bold transition-colors"
                 data-testid="about-cta-contact"
               >
