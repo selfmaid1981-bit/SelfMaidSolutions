@@ -35,6 +35,8 @@ export default function Booking() {
   const [serviceType, setServiceType] = useState('');
   const [propertySize, setPropertySize] = useState('');
   const [customSqFt, setCustomSqFt] = useState<number | null>(null);
+  const [condition,setCondition]=useState('');
+  const [evidenceReady,setEvidenceReady]=useState(false);
   
   // Quote data from URL params
   const [quoteData, setQuoteData] = useState<any>(null);
@@ -90,7 +92,7 @@ export default function Booking() {
         phone,
         serviceType: quoteData?.serviceType || serviceType,
         propertySize: quoteData?.propertySize || propertySize || null,
-        customSqFt: quoteData?.customSqFt || customSqFt || null,
+        customSqFt, condition, evidenceReady,
         address,
         city,
         state,
@@ -136,7 +138,7 @@ export default function Booking() {
       return;
     }
 
-    if (!serviceType || !firstName || !lastName || !email || !phone || !address || !city || !zipCode || !preferredDate || !preferredTime) {
+    if (!Number.isSafeInteger(customSqFt) || !customSqFt || customSqFt<=0 || customSqFt>100000 || !condition || !evidenceReady || !serviceType || !firstName || !lastName || !email || !phone || !address || !city || !zipCode || !preferredDate || !preferredTime) {
       toast({
         title: 'Missing Information',
         description: 'Please fill in all required fields.',
@@ -251,7 +253,10 @@ export default function Booking() {
                     </div>
                   </div>
 
-                  {/* Service Address */}
+                  <div className="space-y-3"><Label htmlFor="booking-sqft">Actual cleanable square footage *</Label><Input id="booking-sqft" type="number" min="1" max="100000" step="1" required value={customSqFt ?? ''} onChange={e=>setCustomSqFt(e.target.value ? Number(e.target.value) : null)} />
+ <Label htmlFor="booking-condition">Current condition *</Label><select className="block w-full rounded-md border bg-background p-3" id="booking-condition" required value={condition} onChange={e=>setCondition(e.target.value)}><option value="">Select condition</option><option value="maintained">Regularly maintained</option><option value="moderate">Moderate buildup</option><option value="heavy">Heavy buildup</option><option value="specialty">Specialty / unusual conditions</option></select>
+ <label className="flex items-start gap-2 text-sm"><input type="checkbox" required checked={evidenceReady} onChange={e=>setEvidenceReady(e.target.checked)}/>I understand photos or video are required before final pricing.</label></div>
+ {/* Service Address */}
                   <div className="space-y-4">
                     <h3 className="font-semibold text-foreground">Service Address</h3>
                     <div>

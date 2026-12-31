@@ -17,6 +17,10 @@ export default function Quote() {
   const [service, setService] = useState('');
   const [frequency, setFrequency] = useState('onetime');
   const [size, setSize] = useState('');
+  const [condition, setCondition] = useState('');
+  const [scopeNotes, setScopeNotes] = useState('');
+  const [evidenceReady, setEvidenceReady] = useState(false);
+  const validArea = /^[1-9]\d*$/.test(size) && Number.isSafeInteger(Number(size)) && Number(size) <= 100000;
   const [bedrooms, setBedrooms] = useState('');
   const [bathrooms, setBathrooms] = useState('');
   const [selected, setSelected] = useState<string[]>([]);
@@ -38,13 +42,14 @@ export default function Quote() {
 
   const mutation = useMutation({
     mutationFn: async () => {
-      const area = parseSqFt(size);
+      if (!validArea || !condition || !evidenceReady) throw new Error('Enter actual cleanable square footage, condition and confirm evidence readiness.');
+      const area = Number(size);
       const details = [area > 0 ? `${area} sq ft (customer-reported, unverified)` : 'Cleanable area not yet verified',
         bedrooms ? `${bedrooms} bedrooms` : '', bathrooms ? `${bathrooms} bathrooms` : ''].filter(Boolean).join(' · ');
       const res = await apiRequest('POST', '/api/quotes', {
         name: name.trim(), email: email.trim(), phone: phone.trim() || null,
         serviceType: serviceTypes.find(s => s.value === service)?.label || service,
-        propertySize: details, customSqFt: area > 0 ? area : null,
+        propertySize: details, customSqFt: area, bedrooms, bathrooms, condition, scopeNotes, evidenceReady,
         frequency: frequencyOptions.find(f => f.value === frequency)?.label || frequency,
         addOns: selected.map(id => addOns.find(a => a.id === id)?.label || id),
         contactAllowed: consent
@@ -81,7 +86,7 @@ export default function Quote() {
                 ) : (
                   <form className="space-y-6" onSubmit={e => {
                     e.preventDefault();
-                    if (!service || !name.trim() || !email.trim() || !consent || mutation.isPending) return;
+                    if (!service || !validArea || !condition || !evidenceReady || !name.trim() || !email.trim() || !consent || mutation.isPending) return;
                     mutation.mutate();
                   }}>
                     <fieldset className="space-y-4">
@@ -102,10 +107,13 @@ export default function Quote() {
                         <div><Label htmlFor="bedrooms">Bedrooms (optional)</Label><Input id="bedrooms" type="number" min="0" max="100" value={bedrooms} onChange={e => setBedrooms(e.target.value)} data-testid="quote-bedrooms-input" /></div>
                         <div><Label htmlFor="bathrooms">Bathrooms (optional)</Label><Input id="bathrooms" type="number" min="0" max="100" step="0.5" value={bathrooms} onChange={e => setBathrooms(e.target.value)} data-testid="quote-bathrooms-input" /></div>
                       </div>
-                      <div className="space-y-2"><Label htmlFor="sqft">Cleanable square footage (if known)</Label>
-                        <Input id="sqft" type="number" min="1" step="1" placeholder="Leave blank if unsure" value={size} onChange={e => setSize(e.target.value)} data-testid="quote-sqft-input" />
-                        <p className="text-xs text-muted-foreground">Enter only the areas to be cleaned. We verify the size before final pricing; no room-count estimate is substituted for measurements.</p>
+                      <div className="space-y-2"><Label htmlFor="sqft">Cleanable square footage *</Label>
+                        <Input id="sqft" type="number" min="1" max="100000" step="1" required placeholder="e.g. 2500" value={size} onChange={e => setSize(e.target.value)} data-testid="quote-sqft-input" />
+                        <p className="text-xs text-muted-foreground">Enter actual square footage of all areas to be cleaned, not an estimate based on bedrooms. If unsure, check your property records or measure first.</p>
                       </div>
+                      <div className="space-y-2"><Label htmlFor="condition">Current property condition *</Label><select id="condition" required className="w-full rounded-md border bg-background p-3" value={condition} onChange={e=>setCondition(e.target.value)}><option value="">Choose the most accurate description</option><option value="maintained">Regularly maintained; light buildup</option><option value="moderate">Moderate dust, grease or soap buildup</option><option value="heavy">Heavy buildup, neglected areas or significant pet hair</option><option value="specialty">Post-construction, extensive clutter or unusual conditions</option></select></div>
+                      <div><Label htmlFor="scope-notes">Anything else we should know?</Label><textarea id="scope-notes" maxLength={1500} className="w-full rounded-md border bg-background p-3" value={scopeNotes} onChange={e=>setScopeNotes(e.target.value)} placeholder="Occupancy, pets, buildup, additional rooms, special surfaces or areas excluded" /></div>
+                      <label className="flex items-start gap-3 rounded-lg border p-3 text-sm"><input type="checkbox" required checked={evidenceReady} onChange={e=>setEvidenceReady(e.target.checked)} className="mt-1" />I understand current photos or a video of the cleaning areas are required before pricing can be confirmed. I will provide them via the requested submission method.</label>
                       <div className="space-y-2"><p className="font-medium">Additional services (optional)</p>
                         {addOns.map(a => <label key={a.id} className="flex items-start gap-3 text-sm"><input type="checkbox" checked={selected.includes(a.id)} onChange={() => setSelected(prev => prev.includes(a.id) ? prev.filter(id => id !== a.id) : [...prev, a.id])} className="mt-0.5 h-4 w-4" data-testid={`addon-${a.id}`} />{a.label}</label>)}
                       </div>
@@ -117,7 +125,7 @@ export default function Quote() {
                       <div><Label htmlFor="customer-phone">Phone (optional)</Label><Input id="customer-phone" type="tel" autoComplete="tel" value={phone} onChange={e => setPhone(e.target.value)} data-testid="input-customer-phone" /></div>
                       <label className="flex items-start gap-3 rounded-lg border p-3 text-sm"><input type="checkbox" className="mt-1 h-4 w-4" checked={consent} required onChange={e => setConsent(e.target.checked)} />I agree to be contacted about this estimate request. This does not authorize unrelated marketing.</label>
                     </fieldset>
-                    <Button type="submit" className="sm-estimate-primary w-full" disabled={!service || !consent || mutation.isPending} data-testid="button-save-quote">{mutation.isPending ? 'Submitting…' : 'Request personalized estimate'}</Button>
+                    <Button type="submit" className="sm-estimate-primary w-full" disabled={!service || !validArea || !condition || !evidenceReady || !consent || mutation.isPending} data-testid="button-save-quote">{mutation.isPending ? 'Submitting…' : 'Request personalized estimate'}</Button>
                   </form>
                 )}
               </CardContent>
@@ -128,7 +136,7 @@ export default function Quote() {
                 <ol className="space-y-4 list-decimal pl-5">
                   <li><strong>Review your request.</strong> We verify what you need cleaned and the actual cleanable square footage.</li>
                   <li><strong>Confirm condition.</strong> We'll ask for current photos or a video of the requested areas, including any heavy buildup. Please avoid sending sensitive images until we confirm the submission method.</li>
-                  <li><strong>Receive your quote.</strong> We confirm scope and price, then discuss availability. Your request is not a booking or a payment commitment.</li>
+                  <li><strong>Receive your quote.</strong> We calculate required labor using the applicable service rate, confirm scope and price, then discuss availability. Inaccurate details or changed conditions may require a revised quote or rescheduling. Your request is not a booking or a payment commitment.</li>
                 </ol>
                 <a href="tel:+13346694824" className="flex items-center gap-2 text-primary font-semibold"><Phone className="h-4 w-4" aria-hidden="true" />Questions? (334) 669-4824</a>
               </CardContent>

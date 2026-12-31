@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { normalizeIntake } from './serverless-intake-policy.mjs';
 const MAX_BODY = 12000;
-const fields = ['projectType','company','budget','message','serviceType','propertySize','customSqFt','frequency','addOns','zipCode','city','state','address','requestedDate','preferredTime','specialRequests','answers','recommendedTier'];
+const fields = ['projectType','company','budget','message','serviceType','propertySize','customSqFt','frequency','addOns','zipCode','city','state','address','requestedDate','preferredTime','specialRequests','answers','recommendedTier','bedrooms','bathrooms','condition','scopeNotes','evidenceReady'];
 async function notifyOwner({ id, kind, name, email, phone, details, isTest }) {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
@@ -19,6 +19,10 @@ async function notifyOwner({ id, kind, name, email, phone, details, isTest }) {
     ['Requested date', details.requestedDate],
     ['Preferred time', details.preferredTime],
     ['City', details.city],
+    ['Cleanable square footage', details.customSqFt],
+    ['Condition', details.condition],
+    ['Room count', [details.bedrooms,details.bathrooms].filter(Boolean).join(' / ')],
+    ['Scope notes', details.scopeNotes],
     ['Pricing', 'Pending verified scope, size and condition; no payment due'],
   ];
   const text = [
