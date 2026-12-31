@@ -9,9 +9,7 @@ const serviceDetails = [
   {
     id: 'residential',
     title: 'Residential Cleaning',
-    description: 'Complete home cleaning services tailored to your schedule and preferences. Serving Montgomery, Prattville, Selma, Homewood, and Clanton homes with professional care.',
-    pricing: 'Starting at $80',
-    features: [
+    description: 'Complete home cleaning services tailored to your schedule and preferences. Serving Montgomery, Prattville, Selma, Homewood, and Clanton homes with professional care.',    features: [
       'Living rooms and bedrooms',
       'Kitchen cleaning and sanitization',
       'Bathroom deep cleaning',
@@ -33,9 +31,7 @@ const serviceDetails = [
   {
     id: 'deep',
     title: 'Deep Cleaning Service',
-    description: 'Our most intensive cleaning service - a comprehensive top-to-bottom transformation of your entire home. Perfect for spring cleaning, post-renovation, or when your home needs extra attention. Priced based on square footage for fair, accurate quotes.',
-    pricing: 'Starting at $250 (based on square footage)',
-    features: [
+    description: 'Our most intensive cleaning service - a comprehensive top-to-bottom transformation of your entire home. Perfect for spring cleaning, post-renovation, or when your home needs extra attention. Priced based on square footage for fair, accurate quotes.',    features: [
       'KITCHEN: Clean inside/outside all appliances (oven, microwave, refrigerator), degrease cabinets, scrub countertops & backsplash, sanitize sink & faucets',
       'BATHROOMS: Scrub tile & grout, descale shower doors, deep clean toilets, disinfect all surfaces, polish fixtures & mirrors',
       'BEDROOMS: Dust ceiling fans & light fixtures, wipe baseboards & door frames, vacuum under furniture, organize closets (optional)',
@@ -57,9 +53,7 @@ const serviceDetails = [
   {
     id: 'commercial',
     title: 'Commercial & Office Cleaning',
-    description: 'Professional cleaning services to maintain a clean and productive workplace in Montgomery, Prattville, Selma, Homewood, and Clanton business districts.',
-    pricing: 'Starting at $120',
-    features: [
+    description: 'Professional cleaning services to maintain a clean and productive workplace in Montgomery, Prattville, Selma, Homewood, and Clanton business districts.',    features: [
       'Office spaces and workstations',
       'Conference rooms',
       'Reception areas',
@@ -81,9 +75,7 @@ const serviceDetails = [
   {
     id: 'airbnb',
     title: 'Airbnb Cleaning',
-    description: 'Fast and thorough turnover cleaning to keep your Montgomery, Prattville, Selma, or Clanton rental property booking-ready with same-day service.',
-    pricing: 'Starting at $65',
-    features: [
+    description: 'Fast and thorough turnover cleaning to keep your Montgomery, Prattville, Selma, or Clanton rental property booking-ready with same-day service.',    features: [
       'Same-day turnaround service',
       'Complete sanitization',
       'Linen changes and washing',
@@ -105,9 +97,7 @@ const serviceDetails = [
   {
     id: 'moveout',
     title: 'Move In/Out Cleaning',
-    description: 'Comprehensive deep cleaning for moving day to ensure you get your deposit back.',
-    pricing: 'Starting at $150',
-    features: [
+    description: 'Comprehensive deep cleaning for moving day to ensure you get your deposit back.',    features: [
       'Deep clean all rooms',
       'Inside appliance cleaning',
       'Cabinet and drawer cleaning',
@@ -129,9 +119,7 @@ const serviceDetails = [
   {
     id: 'apartment',
     title: 'Apartment Turnover',
-    description: 'Professional turnover cleaning for property managers and landlords in Montgomery, Prattville, Selma, Homewood, and Clanton.',
-    pricing: 'Starting at $108',
-    features: [
+    description: 'Professional turnover cleaning for property managers and landlords in Montgomery, Prattville, Selma, Homewood, and Clanton.',    features: [
       'Same-day or next-day service',
       'Make-ready deep cleaning',
       'All rooms sanitized',
@@ -153,9 +141,7 @@ const serviceDetails = [
   {
     id: 'dorm',
     title: 'Student Dorm Turnover',
-    description: 'Quick and efficient cleaning between semesters and student moves.',
-    pricing: 'Call for pricing',
-    features: [
+    description: 'Quick and efficient cleaning between semesters and student moves.',    features: [
       'Fast 2-4 hour turnaround',
       'Student-friendly pricing',
       'Sanitization and disinfection',
@@ -206,7 +192,7 @@ export default function Services() {
                     <div>
                       <h2 className="text-3xl font-bold text-foreground mb-4">{service.title}</h2>
                       <p className="text-muted-foreground text-lg mb-4">{service.description}</p>
-                      <div className="text-2xl font-bold text-primary mb-4">{service.pricing}</div>
+                      <p className="text-primary font-semibold mb-4">Personalized estimate based on scope, square footage and condition.</p>
                       
                       <div className="bg-primary/5 border border-primary/20 rounded-lg p-4">
                         <div className="flex items-start gap-3">
@@ -305,7 +291,7 @@ export default function Services() {
                     How do I get a quote for my property in Montgomery or Prattville?
                   </h3>
                   <p className="text-muted-foreground">
-                    Getting a quote is easy! Use our online quote calculator for instant pricing based on your property size and service needs. You can also call us at (334) 669-4824 for a free phone estimate, or schedule an in-person assessment for larger commercial properties or special projects.
+                    Request a personalized estimate online or call (334) 669-4824. We use actual cleanable square footage, requested scope and current photos or video of the property condition to confirm your final quote. Larger or complex properties may require additional assessment.
                   </p>
                 </CardContent>
               </Card>
