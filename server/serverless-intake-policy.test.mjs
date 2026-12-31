@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { normalizeIntake } from './serverless-intake-policy.mjs';
+const quote={name:'Sample',email:'sample@example.invalid',serviceType:'Deep'};
+const booking={firstName:'Sample',lastName:'Customer',email:'sample@example.invalid',serviceType:'Deep',address:'Sample',city:'Sample',state:'AL',zipCode:'00000',preferredDate:'2027-01-01',preferredTime:'10:00 AM'};
+test('quote requires explicit request consent',()=>assert.equal(normalizeIntake(quote,'quote').status,400));
+test('quote drops price, marketing and worker injection',()=>{const x=normalizeIntake({...quote,contactAllowed:true,estimatedPrice:100,assignedCleanerId:'x',marketing:true},'quote').body;assert.equal(x.contactAllowed,true);for (const k of ['estimatedPrice','assignedCleanerId','marketing']) assert.equal(k in x,false);});
+test('booking rejects payment and missing acknowledgment',()=>{assert.equal(normalizeIntake({...booking,skipPayment:false,agreedToTerms:true},'booking').status,400);assert.equal(normalizeIntake({...booking,skipPayment:true},'booking').status,400);});
+test('booking only forwards request fields, no unverified quote linkage or client payment',()=>{const x=normalizeIntake({...booking,skipPayment:true,agreedToTerms:true,amount:100,quoteId:'other',discountApplied:20,paymentIntentId:'pi_x'},'booking').body; assert.equal(x.contactAllowed,true);assert.equal(x.requestedDate,booking.preferredDate);for(const k of ['amount','quoteId','discountApplied','paymentIntentId'])assert.equal(k in x,false);});
+test('invalid square footage and non-string fields rejected',()=>{assert.equal(normalizeIntake({...quote,contactAllowed:true,customSqFt:-1},'quote').status,400);assert.equal(normalizeIntake({...quote,contactAllowed:true,serviceType:{}},'quote').status,400);});
