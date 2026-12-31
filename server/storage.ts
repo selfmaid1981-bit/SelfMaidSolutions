@@ -176,45 +176,9 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getAllEmailSubscribers(): Promise<{ email: string; name: string; source: string }[]> {
-    const contactEmails = await db
-      .selectDistinct({
-        email: contactMessages.email,
-        name: sql<string>`${contactMessages.firstName} || ' ' || ${contactMessages.lastName}`,
-        source: sql<string>`'contact'`,
-      })
-      .from(contactMessages);
-
-    const bookingEmails = await db
-      .selectDistinct({
-        email: bookings.email,
-        name: sql<string>`${bookings.firstName} || ' ' || ${bookings.lastName}`,
-        source: sql<string>`'booking'`,
-      })
-      .from(bookings);
-
-    const quoteEmails = await db
-      .selectDistinct({
-        email: quotes.email,
-        name: quotes.name,
-        source: sql<string>`'quote'`,
-      })
-      .from(quotes);
-
-    const allEmails = [...contactEmails, ...bookingEmails, ...quoteEmails];
-    const uniqueEmailMap = new Map<string, { email: string; name: string; source: string }>();
-
-    allEmails.forEach(item => {
-      const normalizedEmail = item.email.toLowerCase().trim();
-      if (!uniqueEmailMap.has(normalizedEmail)) {
-        uniqueEmailMap.set(normalizedEmail, {
-          email: normalizedEmail,
-          name: item.name,
-          source: item.source
-        });
-      }
-    });
-
-    return Array.from(uniqueEmailMap.values());
+    // Contact, booking and estimate records are transactional; none proves consent
+    // to unrelated marketing. Fail closed until a verified opt-in register exists.
+    return [];
   }
 
   async getEmailCampaigns(): Promise<EmailCampaign[]> {
